@@ -152,6 +152,185 @@
     .btn { min-height: 38px; }
     .hintbar { display: none; }
   }
+  /* ===================== v2: profesjonalny interfejs ===================== */
+  :root { --radius: 10px; --shadow-1: 0 1px 2px rgba(20,24,32,.06), 0 1px 1px rgba(20,24,32,.04); --shadow-2: 0 6px 24px rgba(20,24,32,.12), 0 2px 6px rgba(20,24,32,.06); --focus: color-mix(in srgb, var(--gold) 55%, transparent); --bar: #fbfaf7; --accent-bg: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bar: #201f1c; --navy: #d8c49a; --shadow-2: 0 8px 28px rgba(0,0,0,.45); } }
+  :root[data-theme="dark"] { --bar: #201f1c; --navy: #d8c49a; --shadow-2: 0 8px 28px rgba(0,0,0,.45); }
+  :root[data-theme="dark"] .btn.primary, :root[data-theme="dark"] .btn.on, :root[data-theme="dark"] .toolbar .grp .btn.on { color: #1b1a18; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary, :root:not([data-theme="light"]) .btn.on, :root:not([data-theme="light"]) .toolbar .grp .btn.on { color: #1b1a18; } }
+  body { font-size: 13.5px; }
+  .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-1); transition: background .12s, border-color .12s, color .12s, box-shadow .12s; text-decoration: none; color: var(--ink); line-height: 1.2; }
+  .btn.primary { color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--navy) 88%, #000); }
+  .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn.ghost:hover { background: var(--hover); }
+  .btn.icon { padding: 7px; }
+  .btn.small .ic { width: 14px; height: 14px; }
+  .pill { background: color-mix(in srgb, #fff 22%, transparent); border-radius: 999px; padding: 1px 7px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  kbd { font: 600 11px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; background: var(--card); color: var(--muted); }
+  /* nagłówek */
+  header.appbar { background: var(--bar); border-bottom: 1px solid var(--line); padding: 10px 18px; gap: 10px 18px; flex-wrap: wrap; }
+  header .brand { flex: 1 1 280px; }
+  header .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #1e2a3a, #3a4a60); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+  header .logo .ic { width: 18px; height: 18px; color: #e9d3a4; }
+  header .ttl { min-width: 0; }
+  header h1 { font-size: 17px; cursor: text; border-radius: 6px; padding: 1px 4px; margin-left: -4px; }
+  header h1:hover { background: var(--hover); }
+  header .sub { display: flex; gap: 6px; align-items: center; }
+  header .sub .sep { opacity: .5; }
+  #saveState::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
+  .meta .chip { background: var(--card); padding: 4px 10px; color: var(--muted); }
+  .meta .chip b { color: var(--ink); }
+  .meta .chip.led b { color: var(--gold); }
+  .hdr-actions { display: flex; gap: 6px; align-items: center; }
+  /* pasek komend */
+  .cmdbar { padding: 10px 18px 6px; position: relative; }
+  .cmdbar .field { position: relative; border-radius: 12px; box-shadow: var(--shadow-1); padding: 4px 4px 4px 12px; }
+  .cmdbar .prompt { width: 17px; height: 17px; color: var(--gold); }
+  .kbdhint { margin-right: 2px; }
+  .cmdbar .field:focus-within .kbdhint { display: none; }
+  #cmdMsg { padding: 0 4px; }
+  #cmdSug { position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2); z-index: 40; max-height: 320px; overflow-y: auto; }
+  #cmdSug li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 10px; border-radius: 8px; cursor: pointer; align-items: baseline; }
+  #cmdSug li code { font: 12.5px ui-monospace, Menlo, monospace; color: var(--ink); }
+  #cmdSug li span { font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46ch; }
+  #cmdSug li[aria-selected="true"], #cmdSug li:hover { background: var(--hover); }
+  /* widok */
+  #viewport { border-top: 1px solid var(--line); }
+  .toolbar { top: 12px; left: 12px; right: 12px; }
+  .toolbar .grp { box-shadow: var(--shadow-1); border-radius: 10px; backdrop-filter: blur(8px); }
+  .toolbar .grp .btn { box-shadow: none; padding: 7px 10px; }
+  .toolbar .grp .btn.icon { padding: 7px 8px; }
+  .toolbar .grp .btn:first-child { border-radius: 10px 0 0 10px; } .toolbar .grp .btn:last-child { border-radius: 0 10px 10px 0; } .toolbar .grp .btn:only-child { border-radius: 10px; }
+  .statusbar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; flex-wrap: wrap; }
+  #selInfo:empty { display: none; }
+  #selInfo { background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; box-shadow: var(--shadow-1); }
+  :root[data-theme="dark"] #selInfo { color: #1b1a18; }
+  .statusbar .hintbar { position: static; }
+  #busy { top: 62px; display: none; align-items: center; gap: 8px; box-shadow: var(--shadow-2); }
+  #busy.on { display: flex; }
+  .spin { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #dropHint { position: absolute; inset: 12px; border: 2px dashed var(--gold); border-radius: 16px; background: color-mix(in srgb, var(--card) 80%, transparent); display: none; place-items: center; font-weight: 600; font-size: 15px; z-index: 30; pointer-events: none; }
+  #viewport.dragging #dropHint { display: grid; }
+  .marker { width: 22px; height: 22px; font-size: 11px; line-height: 22px; transition: transform .1s; }
+  .marker:hover { transform: scale(1.15); }
+  #labels.mk-room .marker.out { display: none; }
+  .roomlabel { border-radius: 10px; padding: 5px 10px; }
+  /* panel boczny */
+  aside { background: var(--panel); box-shadow: -1px 0 0 var(--line); }
+  .tabs { padding: 6px 8px 0; gap: 2px; scrollbar-width: none; background: var(--bar); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 8px 8px; font-size: 11.5px; min-width: 56px; border-radius: 8px 8px 0 0; }
+  .tabs button .ic { width: 18px; height: 18px; }
+  .tabs button:hover { color: var(--ink); background: var(--hover); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); font-weight: 600; }
+  .tabs button[data-tab="shop"] .ic { color: var(--gold); }
+  .panel { padding: 16px 16px 28px; }
+  .panel h2 { margin: 22px 0 10px; }
+  .panel h2.ph { font-size: 16px; text-transform: none; letter-spacing: -.01em; color: var(--ink); margin: 0 0 4px; font-weight: 700; }
+  .lead { margin-bottom: 14px; }
+  .h2val { text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .sublbl { font-size: 12px; font-weight: 600; margin: 12px 0 6px; }
+  .card { border-radius: 12px; box-shadow: var(--shadow-1); }
+  .list li { border: 1px solid transparent; }
+  .list li.selected { background: var(--accent-bg); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+  select, input[type=number], input[type=text] { padding: 7px 9px; border-radius: 8px; transition: border-color .12s, box-shadow .12s; }
+  select:focus, input[type=number]:focus, input[type=text]:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
+  .form label small { font-weight: 400; color: var(--muted); }
+  .tblwrap { overflow-x: auto; }
+  details.fold { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 14px 0; padding: 0 12px; }
+  details.fold > summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 13px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: '+'; color: var(--muted); font-size: 18px; font-weight: 400; }
+  details.fold[open] > summary::after { content: '–'; }
+  details.fold[open] { padding-bottom: 10px; }
+  .startgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+  .startcard { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px; cursor: pointer; display: grid; gap: 3px; box-shadow: var(--shadow-1); transition: border-color .12s, transform .12s; }
+  .startcard:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .startcard .ic { width: 20px; height: 20px; color: var(--gold); margin-bottom: 4px; }
+  .startcard b { font-size: 13.5px; } .startcard span { font-size: 12px; color: var(--muted); }
+  .examples { display: grid; gap: 6px; margin: 8px 0; }
+  .examples .btn { justify-content: flex-start; text-align: left; white-space: normal; font-weight: 400; color: var(--muted); }
+  /* wgrywanie projektu */
+  .dropzone { border: 1.5px dashed color-mix(in srgb, var(--gold) 60%, var(--line)); border-radius: 14px; background: var(--card); padding: 16px; display: flex; gap: 14px; align-items: center; cursor: pointer; transition: background .12s, border-color .12s; }
+  .dropzone:hover, .dropzone.over { background: var(--accent-bg); border-color: var(--gold); }
+  .dropzone.busy { opacity: .7; pointer-events: none; }
+  .dropzone img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .dz-body { display: grid; gap: 3px; } .dz-body b { font-size: 14px; } .dz-body span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .dz-ic { width: 26px; height: 26px; color: var(--gold); }
+  .dropzone img:not([hidden]) + .dz-body .dz-ic { display: none; }
+  .dz-opts { margin-top: 10px; }
+  .planstatus { font-size: 12.5px; line-height: 1.5; margin: 8px 0 4px; color: var(--muted); min-height: 0; }
+  .planstatus:empty { display: none; }
+  .planstatus.ok { color: var(--ok); } .planstatus.err { color: var(--err); }
+  /* meble */
+  .quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+  .qcard { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 9px 10px; text-align: left; cursor: pointer; display: grid; gap: 2px; box-shadow: var(--shadow-1); transition: border-color .12s, background .12s; }
+  .qcard:hover { border-color: var(--gold); background: var(--accent-bg); }
+  .qcard b { font-size: 12.5px; font-weight: 600; } .qcard span { font-size: 11px; color: var(--muted); }
+  .qcard .plus { color: var(--gold); font-weight: 700; }
+  #catSearch { margin-bottom: 8px; }
+  .catgroup .t { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .catalog .btn { box-shadow: none; }
+  .catalog .btn.hide { display: none; }
+  .catgroup.hide { display: none; }
+  /* lista zakupów */
+  .shopacts { gap: 8px; }
+  .shopacts .btn.primary { flex: 1 1 260px; }
+  .shopacts .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .opts { gap: 4px 16px; }
+  .shopgrp { margin-top: 16px; }
+  .shopgrp > .gh { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; padding: 0 2px 6px; border-bottom: 1px solid var(--line); }
+  .shopgrp > .gh b { color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+  .sline { display: grid; grid-template-columns: 22px 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+  .sline input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; }
+  .sline .th { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: #fff center / contain no-repeat; display: grid; place-items: center; color: #b5ae9f; font-size: 18px; }
+  .sline .nm { font-weight: 600; font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  .sline .nm a { color: inherit; text-decoration: none; } .sline .nm a:hover { text-decoration: underline; }
+  .sline .why { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .sline .na { color: var(--err); font-size: 11px; font-weight: 600; margin-left: 4px; }
+  .sline .q { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sline .q b { display: block; font-size: 13px; } .sline .q span { font-size: 11.5px; color: var(--muted); }
+  .sline.done { opacity: .55; } .sline.done .nm { text-decoration: line-through; }
+  .notes { margin-top: 14px; display: grid; gap: 6px; }
+  .notes div { font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; background: var(--accent-bg); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+  .empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--line); border-radius: 12px; }
+  .empty b { display: block; color: var(--ink); margin-bottom: 4px; }
+  .kpi { box-shadow: var(--shadow-1); }
+  .kpi.hl { background: var(--navy); border-color: var(--navy); color: #fff; } .kpi.hl .l { color: color-mix(in srgb, #fff 70%, transparent); }
+  :root[data-theme="dark"] .kpi.hl { color: #1b1a18; } :root[data-theme="dark"] .kpi.hl .l { color: rgba(0,0,0,.6); }
+  /* powiadomienia, dialog */
+  #toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 100; pointer-events: none; }
+  .toast { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: var(--shadow-2); max-width: 360px; animation: tin .18s ease-out; }
+  .toast.ok { border-left-color: var(--ok); } .toast.err { border-left-color: var(--err); }
+  @keyframes tin { from { transform: translateY(8px); opacity: 0; } }
+  dialog#keys { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); padding: 18px 20px; box-shadow: var(--shadow-2); width: min(440px, calc(100vw - 32px)); }
+  dialog#keys::backdrop { background: rgba(20,22,28,.35); }
+  dialog#keys h3 { margin: 0 0 10px; font-size: 15px; }
+  @media (max-width: 960px) {
+    header.appbar { padding: 10px 14px; }
+    .meta { order: 3; flex-basis: 100%; }
+    .hdr-actions .btn.primary span:first-of-type { display: none; }
+    .cmdbar { padding: 8px 14px 4px; }
+    .kbdhint { display: none; }
+    .toolbar .btn span { display: none; }
+    .toolbar .grp .btn { padding: 9px; }
+    #wallModes .btn { font-size: 12px; }
+    #wallModes { display: none; }
+    .statusbar { display: none; }
+    .startgrid { grid-template-columns: 1fr; }
+    .tabs button { min-width: 62px; }
+    #toasts { left: 16px; }
+  }
+  @media print {
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; color: #000; font: 11pt/1.4 Inter, Arial, sans-serif; }
+    #printArea table { width: 100%; border-collapse: collapse; } #printArea td, #printArea th { border-bottom: 1px solid #ccc; padding: 4px; text-align: left; } #printArea .r { text-align: right; }
+  }
+  #printArea { display: none; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -160,116 +339,183 @@
 </script>
 </head>
 <body>
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9M12 3v18M12 15h9"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 19v2M18 19v2"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><circle cx="14.5" cy="12" r=".9"/></symbol>
+    <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  </defs>
+</svg>
+<header class="appbar">
   <div class="brand">
-    <div class="logo">M</div>
-    <div style="min-width:0">
-      <h1 id="title">Mieszkanie</h1>
-      <div class="sub">Plan 2D, wizualizacja 3D, umeblowanie i kosztorys. Wpisz komendę lub opisz mieszkanie słowami.</div>
+    <div class="logo" aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></div>
+    <div class="ttl">
+      <h1 id="title" title="Kliknij, aby zmienić nazwę projektu">Mieszkanie</h1>
+      <div class="sub"><span id="saveState">Zapisano w przeglądarce</span><span class="sep">·</span>Kreator mieszkania 3D</div>
     </div>
   </div>
   <div class="meta" id="meta"></div>
+  <div class="hdr-actions">
+    <button class="btn ghost icon" id="bKeys" type="button" title="Skróty klawiszowe (?)" aria-label="Skróty klawiszowe"><svg class="ic"><use href="#i-kbd"/></svg></button>
+    <button class="btn primary" id="bShop" type="button"><svg class="ic"><use href="#i-cart"/></svg><span>Lista zakupów</span><span class="pill" id="shopCount">0</span></button>
+  </div>
 </header>
 <div class="cmdbar">
   <div class="field">
-    <span class="prompt">›</span>
-    <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="np. „dodaj kanapę w salonie”, „podłoga kuchnia gres”, „drzwi salon sypialnia”… (pomoc)" aria-label="Komenda">
-    <button class="btn" id="mic" type="button" title="Dyktuj">🎤</button>
-    <button class="btn primary" id="cmdRun" type="button">Wykonaj</button>
+    <svg class="ic prompt"><use href="#i-term"/></svg>
+    <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Wpisz komendę, np. „dodaj kanapę w salonie”, „led salon sufit”, „lista zakupów”…" aria-label="Komenda" aria-autocomplete="list" aria-controls="cmdSug">
+    <kbd class="kbdhint">/</kbd>
+    <button class="btn ghost icon" id="mic" type="button" title="Dyktuj" aria-label="Dyktuj"><svg class="ic"><use href="#i-mic"/></svg></button>
+    <button class="btn primary" id="cmdRun" type="button"><span>Wykonaj</span><svg class="ic"><use href="#i-send"/></svg></button>
+    <ul id="cmdSug" role="listbox" hidden></ul>
   </div>
-  <div id="cmdMsg"></div>
+  <div id="cmdMsg" aria-live="polite"></div>
 </div>
 <main>
   <div id="viewport">
     <div id="labels"></div>
     <canvas id="plan"></canvas>
-    <div id="busy">Projektuję mieszkanie…</div>
+    <div id="busy"><span class="spin"></span>Pracuję…</div>
     <div class="toolbar">
-      <div class="grp"><button class="btn" id="v3d" type="button">3D</button><button class="btn" id="v2d" type="button">Plan 2D</button></div>
-      <div class="grp" id="wallModes"><button class="btn" data-m="auto" type="button" title="Ściany wewnętrzne obniżone, zewnętrzne od strony kamery wycięte">Przekrój auto</button><button class="btn" data-m="low" type="button">Niskie</button><button class="btn" data-m="full" type="button">Pełne</button></div>
-      <div class="grp"><button class="btn" id="bTop" type="button">Z góry</button><button class="btn" id="bReset" type="button">Całość</button><button class="btn" id="bEnter" type="button" title="Wejdź do zaznaczonego pokoju">Wejdź</button></div>
+      <div class="grp seg"><button class="btn" id="v3d" type="button" title="Widok 3D (3)"><svg class="ic"><use href="#i-cube"/></svg><span>3D</span></button><button class="btn" id="v2d" type="button" title="Plan 2D (2)"><svg class="ic"><use href="#i-grid"/></svg><span>Plan 2D</span></button></div>
+      <div class="grp seg" id="wallModes"><button class="btn" data-m="auto" type="button" title="Ściany wewnętrzne obniżone, zewnętrzne od strony kamery wycięte">Przekrój</button><button class="btn" data-m="low" type="button" title="Wszystkie ściany niskie">Niskie</button><button class="btn" data-m="full" type="button" title="Pełna wysokość ścian">Pełne</button></div>
+      <div class="grp"><button class="btn icon" id="bTop" type="button" title="Widok z góry" aria-label="Widok z góry"><svg class="ic"><use href="#i-top"/></svg></button><button class="btn icon" id="bReset" type="button" title="Pokaż całe mieszkanie" aria-label="Całość"><svg class="ic"><use href="#i-max"/></svg></button><button class="btn" id="bEnter" type="button" title="Wejdź do zaznaczonego pokoju"><svg class="ic"><use href="#i-door"/></svg><span>Wejdź</span></button></div>
       <div class="spacer"></div>
-      <div class="grp"><button class="btn" id="bUndo" type="button" title="Cofnij (Ctrl+Z)">↶</button><button class="btn" id="bRedo" type="button" title="Ponów (Ctrl+Y)">↷</button></div>
-      <div class="grp"><button class="btn" id="bLabels" type="button">Etykiety</button><button class="btn" id="bPng" type="button">PNG</button></div>
+      <div class="grp"><button class="btn icon" id="bUndo" type="button" title="Cofnij (Ctrl+Z)" aria-label="Cofnij"><svg class="ic"><use href="#i-undo"/></svg></button><button class="btn icon" id="bRedo" type="button" title="Ponów (Ctrl+Y)" aria-label="Ponów"><svg class="ic"><use href="#i-redo"/></svg></button></div>
+      <div class="grp"><button class="btn icon on" id="bLabels" type="button" title="Etykiety pomieszczeń" aria-label="Etykiety"><svg class="ic"><use href="#i-tag"/></svg></button><button class="btn" id="bMarkers" type="button" title="Numery mebli: tylko w wybranym pokoju / wszystkie / ukryte"><svg class="ic"><use href="#i-hash"/></svg><span id="mkLabel">Pokój</span></button><button class="btn icon" id="bPng" type="button" title="Zapisz obraz PNG" aria-label="PNG"><svg class="ic"><use href="#i-image"/></svg></button></div>
     </div>
-    <div class="hintbar" id="hintbar"></div>
+    <div class="statusbar" id="statusbar"><span id="selInfo"></span><span class="hintbar" id="hintbar"></span></div>
+    <div id="dropHint">Upuść projekt (PNG, JPG, PDF), aby go odczytać</div>
   </div>
   <aside>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="proj" aria-selected="true">Projekt</button>
-      <button role="tab" data-tab="rooms">Pomieszczenia</button>
-      <button role="tab" data-tab="furn">Wyposażenie</button>
-      <button role="tab" data-tab="mat">Materiały</button>
-      <button role="tab" data-tab="light">Oświetlenie</button>
-      <button role="tab" data-tab="cost">Zestawienie</button>
-      <button role="tab" data-tab="cmds">Komendy</button>
-    </div>
+    <nav class="tabs" role="tablist" aria-label="Etapy projektu">
+      <button role="tab" data-tab="proj" aria-selected="true"><svg class="ic"><use href="#i-spark"/></svg><span>Start</span></button>
+      <button role="tab" data-tab="rooms"><svg class="ic"><use href="#i-layout"/></svg><span>Układ</span></button>
+      <button role="tab" data-tab="furn"><svg class="ic"><use href="#i-sofa"/></svg><span>Meble</span></button>
+      <button role="tab" data-tab="mat"><svg class="ic"><use href="#i-palette"/></svg><span>Wykończenie</span></button>
+      <button role="tab" data-tab="light"><svg class="ic"><use href="#i-bulb"/></svg><span>Światło</span></button>
+      <button role="tab" data-tab="shop"><svg class="ic"><use href="#i-cart"/></svg><span>Zakupy</span></button>
+      <button role="tab" data-tab="cost"><svg class="ic"><use href="#i-calc"/></svg><span>Kosztorys</span></button>
+      <button role="tab" data-tab="cmds"><svg class="ic"><use href="#i-term"/></svg><span>Komendy</span></button>
+    </nav>
     <section class="panel on" data-panel="proj">
+      <div class="lead"><h2 class="ph">Zacznij projekt</h2><p class="hint">Trzy sposoby: wgraj rzut, opisz mieszkanie słowami albo wybierz szablon. Potem dopracuj układ, meble, wykończenie i oświetlenie — na końcu dostaniesz listę zakupów.</p></div>
+      <div class="startgrid">
+        <button class="startcard" type="button" data-go="plan"><svg class="ic"><use href="#i-up"/></svg><b>Wgraj projekt</b><span>PNG, JPG lub PDF — także szkic odręczny</span></button>
+        <button class="startcard" type="button" data-go="list"><svg class="ic"><use href="#i-layout"/></svg><b>Lista wymiarów</b><span>„Salon 4,2 x 5,1” — pokój w linii</span></button>
+      </div>
       <h2>Mieszkanie z opisu <span class="badge" id="aiBadge">offline</span></h2>
       <p class="hint" id="aiHint"></p>
       <textarea id="desc" placeholder="np. Mieszkanie 3-pokojowe ok. 62 m², salon z aneksem kuchennym i balkonem, dwie sypialnie, łazienka z wanną i osobne WC. Styl skandynawski, dąb bielony, czarna armatura."></textarea>
-      <div class="row"><button class="btn primary" id="bGen" type="button">Generuj mieszkanie</button><button class="btn" id="bGenEdit" type="button">Zmień obecny projekt</button></div>
-      <div class="row" id="examples"></div>
-      <h2>Szablony</h2>
+      <div class="row"><button class="btn primary" id="bGen" type="button"><svg class="ic"><use href="#i-spark"/></svg>Generuj mieszkanie</button><button class="btn" id="bGenEdit" type="button">Zmień obecny projekt</button></div>
+      <div class="examples" id="examples"></div>
+      <h2>Szablony i style</h2>
       <div class="row" id="templates"></div>
-      <h2>Ustawienia</h2>
+      <h2>Ustawienia projektu</h2>
       <div class="form">
         <label class="span2">Nazwa projektu<input type="text" id="pName"></label>
-        <label>Wys. [mm]<input type="number" id="pH" min="2300" max="3600" step="10"></label>
+        <label>Wysokość [mm]<input type="number" id="pH" min="2300" max="3600" step="10"></label>
         <label>Ściany [mm]<input type="number" id="pT" min="80" max="300" step="10"></label>
       </div>
       <label class="check"><input type="checkbox" id="themeDark"> Ciemny interfejs</label>
-      <h2>Projekty</h2>
+      <h2>Zapisane projekty</h2>
       <div class="row"><input type="text" id="projName" placeholder="Nazwa zapisu" style="flex:1;width:auto"><button class="btn" id="bSave" type="button">Zapisz</button></div>
       <ul id="projects" class="list"></ul>
       <div class="row">
-        <button class="btn" id="bExport" type="button">Eksport JSON</button>
-        <button class="btn" id="bImport" type="button">Import JSON</button>
+        <button class="btn" id="bExport" type="button"><svg class="ic"><use href="#i-down"/></svg>Eksport JSON</button>
+        <button class="btn" id="bImport" type="button"><svg class="ic"><use href="#i-up"/></svg>Import JSON</button>
         <input type="file" id="fileImport" accept=".json,application/json" hidden>
       </div>
     </section>
     <section class="panel" data-panel="rooms">
+      <div class="dropzone" id="planDrop" tabindex="0" role="button" aria-label="Wgraj projekt mieszkania">
+        <img id="planThumb" alt="" hidden>
+        <div class="dz-body">
+          <svg class="ic dz-ic"><use href="#i-up"/></svg>
+          <b>Wgraj projekt mieszkania</b>
+          <span>Zdjęcie, skan lub szkic odręczny — PNG, JPG albo PDF. Przeciągnij tutaj lub kliknij.</span>
+        </div>
+        <input type="file" id="planFile" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf,.png,.jpg,.jpeg" hidden>
+      </div>
+      <div class="form two dz-opts">
+        <label>Szerokość mieszkania [mm] <small>(opcjonalnie)</small><input type="number" id="planWidth" min="2000" max="60000" step="10" placeholder="np. 11800"></label>
+        <label class="check" style="align-self:end"><input type="checkbox" id="planFurnish" checked> Umebluj po odczytaniu</label>
+      </div>
+      <p class="planstatus" id="planStatus"></p>
       <div id="roomEditor"></div>
+      <h2>Pomieszczenia</h2>
+      <ul id="roomList" class="list"></ul>
       <h2>Dodaj pomieszczenie</h2>
       <div class="form">
         <label class="span2">Typ<select id="newRoomType"></select></label>
         <label>Obok<select id="newRoomSide"><option value="right">z prawej</option><option value="left">z lewej</option><option value="top">u góry</option><option value="bottom">u dołu</option></select></label>
-        <label>&nbsp;<button class="btn primary" id="bAddRoom" type="button">Dodaj</button></label>
+        <label>&nbsp;<button class="btn primary" id="bAddRoom" type="button"><svg class="ic"><use href="#i-plus"/></svg>Dodaj</button></label>
       </div>
-      <h2>Pomieszczenia</h2>
-      <ul id="roomList" class="list"></ul>
-      <h2>Wgraj własne pomieszczenia</h2>
-      <p class="hint">Jedno pomieszczenie w linii: nazwa i wymiary w świetle (m, cm lub mm). Opcjonalnie pozycja narożnika „@ x z” w mm. Możesz też wgrać plik CSV/TXT (nazwa;szer;dł[;x;z]) albo JSON z projektem.</p>
-      <textarea id="importText" placeholder="Salon z aneksem 5,2 x 4,1&#10;Sypialnia 3,4 x 3,6&#10;Łazienka 210 x 250 cm&#10;Przedpokój 1,4 x 4&#10;Kuchnia 2.8x3.2 @ 5320 0"></textarea>
-      <div class="row">
-        <button class="btn primary" id="bImportRooms" type="button">Zbuduj mieszkanie z listy</button>
-        <button class="btn" id="bAppendRooms" type="button">Dopisz do obecnego</button>
-        <button class="btn" id="bRoomsFile" type="button">Wgraj plik…</button>
-        <input type="file" id="roomsFile" accept=".csv,.txt,.json,text/plain,text/csv,application/json" hidden>
-      </div>
-      <label class="check"><input type="checkbox" id="importFurnish" checked> Umebluj automatycznie</label>
-      <h2>Podkład z rzutu (obraz)</h2>
-      <p class="hint">Wgraj zdjęcie lub skan rzutu, ustaw jego rzeczywistą szerokość i odrysuj pomieszczenia na planie 2D (przeciąganie i zmiana krawędzi).</p>
-      <div class="row"><button class="btn" id="bUnderlay" type="button">Wgraj obraz rzutu…</button><button class="btn small danger" id="bUnderlayDel" type="button">Usuń podkład</button><input type="file" id="underlayFile" accept="image/*" hidden></div>
-      <div class="form">
-        <label class="span2">Szerokość obrazu [mm]<input type="number" id="ulW" min="1000" max="60000" step="10"></label>
-        <label>X [mm]<input type="number" id="ulX" step="10"></label>
-        <label>Z [mm]<input type="number" id="ulZ" step="10"></label>
-      </div>
-      <div class="fld"><span>Krycie</span><input type="range" id="ulOp" min="0.1" max="1" step="0.05"><output id="ulOpOut"></output></div>
+      <details class="fold" id="foldList">
+        <summary>Lista wymiarów (tekst, CSV)</summary>
+        <p class="hint">Jedno pomieszczenie w linii: nazwa i wymiary w świetle (m, cm lub mm). Opcjonalnie pozycja narożnika „@ x z” w mm. Plik CSV/TXT: nazwa;szer;dł[;x;z]. JSON: cały projekt.</p>
+        <textarea id="importText" placeholder="Salon z aneksem 5,2 x 4,1&#10;Sypialnia 3,4 x 3,6&#10;Łazienka 210 x 250 cm&#10;Przedpokój 1,4 x 4&#10;Kuchnia 2.8x3.2 @ 5320 0"></textarea>
+        <div class="row">
+          <button class="btn primary" id="bImportRooms" type="button">Zbuduj z listy</button>
+          <button class="btn" id="bAppendRooms" type="button">Dopisz do obecnego</button>
+          <button class="btn" id="bRoomsFile" type="button"><svg class="ic"><use href="#i-file"/></svg>Plik…</button>
+          <input type="file" id="roomsFile" accept=".csv,.txt,.json,text/plain,text/csv,application/json" hidden>
+        </div>
+        <label class="check"><input type="checkbox" id="importFurnish" checked> Umebluj automatycznie</label>
+      </details>
+      <details class="fold" id="foldUL">
+        <summary>Podkład z rzutu — skala i położenie</summary>
+        <p class="hint">Podkład wgrywa się razem z projektem powyżej. Ustaw rzeczywistą szerokość obrazu, by skala się zgadzała, i odrysuj pomieszczenia na planie 2D.</p>
+        <div class="row"><button class="btn small" id="bUnderlay" type="button">Tylko podkład (obraz)…</button><button class="btn small danger" id="bUnderlayDel" type="button">Usuń podkład</button><input type="file" id="underlayFile" accept="image/*" hidden></div>
+        <div class="form">
+          <label class="span2">Szerokość obrazu [mm]<input type="number" id="ulW" min="1000" max="60000" step="10"></label>
+          <label>X [mm]<input type="number" id="ulX" step="10"></label>
+          <label>Z [mm]<input type="number" id="ulZ" step="10"></label>
+        </div>
+        <div class="fld"><span>Krycie</span><input type="range" id="ulOp" min="0.1" max="1" step="0.05"><output id="ulOpOut"></output></div>
+      </details>
     </section>
     <section class="panel" data-panel="furn">
       <div id="itemEditor"></div>
-      <h2>Katalog <span class="badge" id="catRoom"></span></h2>
+      <h2>Podstawowe meble <span class="badge" id="catRoom"></span></h2>
+      <div id="furnQuick" class="quick"></div>
+      <h2>Katalog</h2>
+      <input type="text" id="catSearch" placeholder="Szukaj mebla: sofa, łóżko, krzesło…" aria-label="Szukaj w katalogu">
       <div id="catalog"></div>
       <h2>Elementy w pomieszczeniu</h2>
       <ul id="itemList" class="list"></ul>
     </section>
     <section class="panel" data-panel="mat">
-      <h2>Pomieszczenie: <span id="matRoom" style="text-transform:none;letter-spacing:0;color:var(--ink)"></span></h2>
-      <div class="t" style="font-size:12px;font-weight:600;margin-bottom:6px">Podłoga</div>
+      <h2>Pomieszczenie: <span id="matRoom" class="h2val"></span></h2>
+      <div class="sublbl">Podłoga</div>
       <div class="swatches" data-cat="floor"></div>
-      <div class="t" style="font-size:12px;font-weight:600;margin:12px 0 6px">Ściany</div>
+      <div class="sublbl">Ściany</div>
       <div class="swatches" data-cat="walls"></div>
       <div class="form two" style="margin-top:10px">
         <label>Ściana akcentowa<select id="accWall"></select></label>
@@ -277,17 +523,17 @@
       </div>
       <div class="row"><button class="btn small" id="bFloorAll" type="button">Ta podłoga we wszystkich pokojach suchych</button><button class="btn small" id="bWallsAll" type="button">Te ściany wszędzie poza łazienkami</button></div>
       <h2>Całe mieszkanie</h2>
-      <div class="t" style="font-size:12px;font-weight:600;margin-bottom:6px">Armatura, uchwyty, oprawy</div><div class="swatches" data-cat="metal"></div>
-      <div class="t" style="font-size:12px;font-weight:600;margin:12px 0 6px">Meble (fronty, blaty, stoły)</div><div class="swatches" data-cat="wood"></div>
-      <div class="t" style="font-size:12px;font-weight:600;margin:12px 0 6px">Tkaniny (sofy, łóżka, dywany)</div><div class="swatches" data-cat="textile"></div>
-      <div class="t" style="font-size:12px;font-weight:600;margin:12px 0 6px">Ceramika sanitarna</div><div class="swatches" data-cat="ceramic"></div>
-      <div class="t" style="font-size:12px;font-weight:600;margin:12px 0 6px">Szkło kabin</div><div class="swatches" data-cat="glass"></div>
-      <h2>Światło</h2>
+      <div class="sublbl">Armatura, uchwyty, oprawy</div><div class="swatches" data-cat="metal"></div>
+      <div class="sublbl">Meble (fronty, blaty, stoły)</div><div class="swatches" data-cat="wood"></div>
+      <div class="sublbl">Tkaniny (sofy, łóżka, dywany)</div><div class="swatches" data-cat="textile"></div>
+      <div class="sublbl">Ceramika sanitarna</div><div class="swatches" data-cat="ceramic"></div>
+      <div class="sublbl">Szkło kabin</div><div class="swatches" data-cat="glass"></div>
+      <h2>Światło w wizualizacji</h2>
       <div class="row" id="lightTemps"></div>
       <div class="fld"><span>Jasność</span><input type="range" id="lightPower" min="0.3" max="2" step="0.05"><output id="lightPowerOut"></output></div>
     </section>
     <section class="panel" data-panel="light">
-      <p class="hint">Oprawy, taśmy, profile i zasilacze pochodzą wyłącznie z <a href="https://www.wlaczswiatlo.pl" target="_blank" rel="noopener">wlaczswiatlo.pl</a> (ceny ze sklepu, stan na <span id="wsDate"></span> — przed zakupem sprawdź aktualną cenę).</p>
+      <p class="hint src">Oprawy, taśmy, profile i zasilacze pochodzą wyłącznie z <a href="https://www.wlaczswiatlo.pl" target="_blank" rel="noopener">wlaczswiatlo.pl</a> (ceny ze sklepu, stan na <span id="wsDate"></span>).</p>
       <h2>Kalkulator taśmy LED</h2>
       <div class="form two">
         <label class="span2">Taśma<select id="ledTape"></select></label>
@@ -296,54 +542,91 @@
         <label>Rezerwa mocy zasilacza [%]<input type="number" id="ledMargin" min="0" max="50" step="5"></label>
       </div>
       <div class="row"><button class="btn small" id="ledAllCove" type="button">Sufit (obwód) w pokojach</button><button class="btn small" id="ledKitchen" type="button">Pod szafkami w kuchni</button><button class="btn small danger" id="ledClear" type="button">Wyczyść LED</button></div>
-      <table class="tbl" id="tblLedRooms"></table>
+      <div class="tblwrap"><table class="tbl" id="tblLedRooms"></table></div>
       <div class="kpis" id="ledKpis" style="margin-top:12px"></div>
-      <h2>Lista zakupów LED</h2>
-      <table class="tbl" id="tblLedBuy"></table>
+      <h2>Taśmy, profile i zasilacze</h2>
+      <div class="tblwrap"><table class="tbl" id="tblLedBuy"></table></div>
       <p class="hint" id="ledNotes"></p>
+      <div class="row"><button class="btn" type="button" data-goto="shop"><svg class="ic"><use href="#i-cart"/></svg>Pełna lista zakupów z dodatkami</button></div>
       <h2>Katalog oświetlenia <span class="badge" id="wsRoom"></span></h2>
-      <div class="row" id="wsCats"></div>
+      <div class="row chips" id="wsCats"></div>
       <input type="text" id="wsSearch" placeholder="Szukaj: np. BOOM, plafon 36W, czarny, 4000K…">
       <div id="wsGrid" class="wsgrid"></div>
-      <h2>Produkt spoza listy (tylko wlaczswiatlo.pl)</h2>
-      <div class="form two">
-        <label class="span2">Link do produktu<input type="text" id="cuUrl" placeholder="https://www.wlaczswiatlo.pl/products/…"></label>
-        <label class="span2">Nazwa<input type="text" id="cuName"></label>
-        <label>Kategoria<select id="cuCat"></select></label>
-        <label>Cena [zł]<input type="number" id="cuPrice" min="0" step="0.01"></label>
-        <label>Moc [W lub W/m]<input type="number" id="cuW" min="0" step="0.1"></label>
-        <label>Napięcie / długość<input type="text" id="cuVL" placeholder="np. 24V 5m"></label>
+      <details class="fold">
+        <summary>Produkt spoza listy (tylko wlaczswiatlo.pl)</summary>
+        <div class="form two">
+          <label class="span2">Link do produktu<input type="text" id="cuUrl" placeholder="https://www.wlaczswiatlo.pl/products/…"></label>
+          <label class="span2">Nazwa<input type="text" id="cuName"></label>
+          <label>Kategoria<select id="cuCat"></select></label>
+          <label>Cena [zł]<input type="number" id="cuPrice" min="0" step="0.01"></label>
+          <label>Moc [W lub W/m]<input type="number" id="cuW" min="0" step="0.1"></label>
+          <label>Napięcie / długość<input type="text" id="cuVL" placeholder="np. 24V 5m"></label>
+        </div>
+        <div class="row"><button class="btn primary small" id="cuAdd" type="button">Dodaj do katalogu</button></div>
+      </details>
+    </section>
+    <section class="panel" data-panel="shop">
+      <div class="lead"><h2 class="ph">Lista zakupów</h2><p class="hint">Tylko oświetlenie, zasilacze i niezbędne dodatki montażowe z <a href="https://www.wlaczswiatlo.pl" target="_blank" rel="noopener">wlaczswiatlo.pl</a>. Ilości liczone z projektu i kalkulatora LED. Odhaczaj kupione pozycje.</p></div>
+      <div class="kpis" id="shopKpis"></div>
+      <div class="row shopacts">
+        <a class="btn primary" id="shopCart" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cart"/></svg>Dodaj wszystko do koszyka w sklepie</a>
+        <button class="btn" id="shopCopy" type="button"><svg class="ic"><use href="#i-copy"/></svg>Kopiuj</button>
+        <button class="btn" id="shopCsv" type="button"><svg class="ic"><use href="#i-down"/></svg>CSV</button>
+        <button class="btn" id="shopPrint" type="button"><svg class="ic"><use href="#i-print"/></svg>Drukuj / PDF</button>
       </div>
-      <div class="row"><button class="btn primary small" id="cuAdd" type="button">Dodaj do katalogu</button></div>
+      <div class="row opts">
+        <label class="check"><input type="checkbox" id="shopCable"> Przewód zasilający (rolka 100 m)</label>
+        <label class="check"><input type="checkbox" id="shopOpt"> Dodaj ściemniacze / włączniki</label>
+        <button class="btn small ghost" id="shopReset" type="button">Wyczyść odhaczenia</button>
+      </div>
+      <div id="shopList"></div>
+      <div id="shopNotes" class="notes"></div>
+      <p class="hint">Ceny orientacyjne z dnia <span id="shopDate"></span> — przycisk koszyka otwiera wlaczswiatlo.pl z produktami i ilościami; tam sprawdzisz dostępność i aktualną cenę przed zamówieniem.</p>
     </section>
     <section class="panel" data-panel="cost">
       <div class="kpis" id="kpis"></div>
       <h2>Powierzchnie i wykończenie</h2>
-      <table class="tbl" id="tblRooms"></table>
+      <div class="tblwrap"><table class="tbl" id="tblRooms"></table></div>
       <h2>Materiały <span class="badge">ceny przykładowe — kliknij, by zmienić</span></h2>
-      <table class="tbl" id="tblMat"></table>
+      <div class="tblwrap"><table class="tbl" id="tblMat"></table></div>
       <h2>Wyposażenie</h2>
-      <table class="tbl" id="tblItems"></table>
+      <div class="tblwrap"><table class="tbl" id="tblItems"></table></div>
       <h2>Taśmy LED (wlaczswiatlo.pl)</h2>
-      <table class="tbl" id="tblLedCost"></table>
-      <div class="row"><button class="btn" id="bCsv" type="button">Eksport CSV</button></div>
+      <div class="tblwrap"><table class="tbl" id="tblLedCost"></table></div>
+      <div class="row"><button class="btn" id="bCsv" type="button"><svg class="ic"><use href="#i-down"/></svg>Eksport CSV</button></div>
       <p class="hint">Szacunek orientacyjny: ceny materiałów bez robocizny, z zapasem 10% na podłogi i okładziny. Ściany liczone netto (bez otworów).</p>
     </section>
     <section class="panel" data-panel="cmds">
       <h2>Konsola</h2>
       <div id="log"></div>
       <h2>Lista komend</h2>
-      <p class="hint">Kliknij komendę, aby wstawić ją do paska. ↑/↓ — historia. Polskie znaki są opcjonalne. Pomieszczenie wskazujesz nazwą („salon”, „sypialnia 2”) lub numerem („p3”).</p>
+      <p class="hint">Kliknij komendę, aby wstawić ją do paska. ↑/↓ — historia, Tab — podpowiedź. Polskie znaki są opcjonalne. Pomieszczenie wskazujesz nazwą („salon”, „sypialnia 2”) lub numerem („p3”).</p>
       <table class="help" id="helpTable"></table>
     </section>
   </aside>
 </main>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="keys">
+  <h3>Skróty klawiszowe</h3>
+  <table class="help">
+    <tr><td><kbd>/</kbd> lub <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Pasek komend</td></tr>
+    <tr><td><kbd>2</kbd> / <kbd>3</kbd></td><td>Plan 2D / widok 3D</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Cofnij / ponów</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Obróć zaznaczony mebel o 90°</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Usuń zaznaczenie</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Odznacz</td></tr>
+    <tr><td><kbd>Z</kbd></td><td>Lista zakupów</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Ta pomoc</td></tr>
+  </table>
+  <form method="dialog" class="row" style="justify-content:flex-end"><button class="btn primary">Zamknij</button></form>
+</dialog>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 /* =========================================================================
    1. TEKSTURY PROCEDURALNE
@@ -498,7 +781,11 @@ const WS_IMG = 'https://cdn.shopify.com/s/files/1/0986/8371/5908/files/';
 const WS_URL = 'https://www.wlaczswiatlo.pl/products/';
 const WS_RE = /^https:\/\/(www\.)?wlaczswiatlo\.pl\/products\/([a-z0-9][a-z0-9-]{0,120})\/?(\?.*)?$/i;
 const WS = [{"id":"domeno-1751","c":"tape","n":"Taśma LED COB 7W SL-528D7W-24V FREECUT 3000K CRI 90 - 1m.","p":30.4,"i":"domeno-1751-0.jpg","w":7.0,"v":24,"k":3000,"l":1,"ip":20},{"id":"domeno-1750","c":"tape","n":"Taśma LED COB 7W SL-528D7W-24V FREECUT 4000K CRI 90 - 1m.","p":30.4,"i":"domeno-1750-0.jpg","w":7.0,"v":24,"k":4000,"l":1,"ip":20},{"id":"domeno-1249","c":"tape","n":"Taśma LED COB 24V 13W 528LED/m FREECUT 4000K CRI 90 - 1m","p":31.16,"i":"domeno-1249-0.jpg","w":13.0,"v":24,"k":4000,"l":1,"ip":20},{"id":"domeno-1248","c":"tape","n":"Taśma LED COB 24V 13W 528LED/m FREECUT 3000K CRI 90 - 1m.","p":31.16,"i":"domeno-1248-0.jpg","w":13.0,"v":24,"k":3000,"l":1,"ip":20},{"id":"idealed-id-2700-1m","c":"tape","n":"LED NEON FLEX 24V DC 2700K 6*12mm 9W/m 1m","p":20.0,"i":"id-2700-1m-1.jpg","w":9.0,"v":24,"k":2700,"l":1,"ip":20},{"id":"idealed-id-2263","c":"tape","n":"Taśma LED COB 320 3000K 12V 10W/m IP20","p":40.0,"i":"id-2263.jpg","w":10.0,"v":12,"k":3000,"l":5,"ip":20},{"id":"idealed-id-2265","c":"tape","n":"Taśma LED COB 320 4000K 12V 10W/m IP20","p":40.0,"i":"id-2265.jpg","w":10.0,"v":12,"k":4000,"l":5,"ip":20},{"id":"idealed-id-2264","c":"tape","n":"Taśma LED COB 320 6000K 12V 10W/m IP20","p":40.0,"i":"id-2264.jpg","w":10.0,"v":12,"k":6000,"l":5,"ip":20},{"id":"idealed-id-2264-50m","c":"tape","n":"Taśma LED COB 320 6000K 12V 10W/m IP20 rolka 50m","p":400.0,"i":"id-2264-50m.jpg","w":10.0,"v":12,"k":6000,"l":50,"ip":20},{"id":"idealed-id-2276","c":"tape","n":"Taśma LED COB 400 SMD 6000K 12V 5mm 11W/m","p":99.0,"i":"id-2276.jpg","w":11.0,"v":12,"k":6000,"l":5,"ip":20},{"id":"idealed-id-2235-10m","c":"tape","n":"Taśma LED COB 400SMD 3000K 12V 5mm 12W/m Slim","p":199.0,"i":"id-2235-10m.jpg","w":12.0,"v":12,"k":3000,"l":10,"ip":20},{"id":"idealed-id-2238-10m","c":"tape","n":"Taśma LED COB 400SMD 4000K 12V 5mm 12W/m Slim","p":199.0,"i":"id-2238-10m.jpg","w":12.0,"v":12,"k":4000,"l":10,"ip":20},{"id":"idealed-id-2236-10m","c":"tape","n":"Taśma LED COB 400SMD 6000K 12V 5mm 12W/m Slim","p":199.0,"i":"id-2236-10m.jpg","w":12.0,"v":12,"k":6000,"l":10,"ip":20},{"id":"idealed-id-2296","c":"tape","n":"Taśma LED COB 480 2080K 12V 11W/m IP20","p":60.0,"i":"id-2296.jpg","w":11.0,"v":12,"k":2080,"l":5,"ip":20},{"id":"idealed-id-2297","c":"tape","n":"Taśma LED COB 480 2700K 12V 11W/m IP20","p":55.01,"i":"id-2297.jpg","w":11.0,"v":12,"k":2700,"l":5,"ip":20},{"id":"idealed-id-2298-20m","c":"tape","n":"Taśma LED COB 480 2700K 12V 11W/m IP67 8mm Termococon 20m","p":599.99,"i":"id-2298-20m.jpg","w":11.0,"v":12,"k":2700,"l":20,"ip":67},{"id":"idealed-id-2266-50m","c":"tape","n":"Taśma LED COB 480 3000K 12V 4,9W/m IP20 rolka 50m","p":700.01,"i":"id-2266-50m.jpg","w":4.9,"v":12,"k":3000,"l":50,"ip":20},{"id":"idealed-id-2290-20m","c":"tape","n":"Taśma LED COB 480 3000K 12V 11W/m IP678mm Termococon 20m","p":599.99,"i":"id-2290-20m.jpg","w":11.0,"v":12,"k":3000,"l":20,"ip":67},{"id":"idealed-id-2268-50m","c":"tape","n":"Taśma LED COB 480 4000K 12V 4,9W/m IP20 rolka 50m","p":700.01,"i":"id-2268-50m.jpg","w":4.9,"v":12,"k":4000,"l":50,"ip":20},{"id":"idealed-id-2292-20m","c":"tape","n":"Taśma LED COB 480 4000K 12V 11W/m IP678mm Termococon 20m","p":599.99,"i":"id-2292-20m.jpg","w":11.0,"v":12,"k":4000,"l":20,"ip":67},{"id":"idealed-id-2267","c":"tape","n":"Taśma LED COB 480 6000K 12V 4,9W/m IP20","p":70.0,"i":"id-2267.jpg","w":4.9,"v":12,"k":6000,"l":5,"ip":20},{"id":"idealed-id-2267-50m","c":"tape","n":"Taśma LED COB 480 6000K 12V 4,9W/m IP20 rolka 50m","p":700.01,"i":"id-2267-50m.jpg","w":4.9,"v":12,"k":6000,"l":50,"ip":20},{"id":"idealed-id-2291-20m","c":"tape","n":"Taśma LED COB 480 6000K 12V 11W/m IP678mm Termococon 20m","p":599.99,"i":"id-2291-20m.jpg","w":11.0,"v":12,"k":6000,"l":20,"ip":67},{"id":"idealed-id-2270","c":"tape","n":"Taśma LED COB 480 SMD 3000K 12V 8mm11W/m rolka 5m","p":75.01,"i":"id-2270.jpg","w":11.0,"v":12,"k":3000,"l":5,"ip":20},{"id":"idealed-id-2272","c":"tape","n":"Taśma LED COB 480 SMD 4000K 12V 8mm11W/m rolka 5m","p":75.01,"i":"id-2272.jpg","w":11.0,"v":12,"k":4000,"l":5,"ip":20},{"id":"idealed-id-2272-50m","c":"tape","n":"Taśma LED COB 480 SMD 4000K 12V 8mm11W/m rolka 50m","p":799.0,"i":"id-2272-50m.jpg","w":11.0,"v":12,"k":4000,"l":50,"ip":20},{"id":"idealed-id-2271","c":"tape","n":"Taśma LED COB 480 SMD 6000K 12V 8mm11W/m rolka 5m","p":75.01,"i":"id-2271.jpg","w":11.0,"v":12,"k":6000,"l":5,"ip":20},{"id":"idealed-id-2271-50m","c":"tape","n":"Taśma LED COB 480 SMD 6000K 12V 8mm11W/m rolka 50m","p":799.0,"i":"id-2271-50m.jpg","w":11.0,"v":12,"k":6000,"l":50,"ip":20},{"id":"idealed-id-2363-50m","c":"tape","n":"Taśma LED COB 320 3000K 24V 10W/m IP20 rolka 50m","p":400.0,"i":"id-2363-50m-1.jpg","w":10.0,"v":24,"k":3000,"l":50,"ip":20},{"id":"idealed-id-2365-50m","c":"tape","n":"Taśma LED COB 320 4000K 24V 10W/m IP20rolka 50m","p":400.0,"i":"id-2365-50m-1.jpg","w":10.0,"v":24,"k":4000,"l":50,"ip":20},{"id":"idealed-id-2364","c":"tape","n":"Taśma LED COB 320 6000K 24V 10W/m IP20","p":40.0,"i":"id-2364-1.jpg","w":10.0,"v":24,"k":6000,"l":5,"ip":20},{"id":"idealed-id-2364-50m","c":"tape","n":"Taśma LED COB 320 6000K 24V 10W/m IP20 rolka 50m","p":400.0,"i":"id-2364-50m-1.jpg","w":10.0,"v":24,"k":6000,"l":50,"ip":20},{"id":"idealed-id-2466-20m","c":"tape","n":"Taśma LED COB 320SMD 3000K 24V 5W/m IP67 rolka 20m","p":300.0,"i":"id-2466-20m-1.jpg","w":5.0,"v":24,"k":3000,"l":20,"ip":67},{"id":"idealed-id-2467-20m","c":"tape","n":"Taśma LED COB 320SMD 6000K 24V 5W/m IP67 rolka 20m","p":300.0,"i":"id-2467-20m-1.jpg","w":5.0,"v":24,"k":6000,"l":20,"ip":67},{"id":"idealed-id-2380","c":"tape","n":"Taśma LED COB 480 3000K 24V 4,9W/m IP20","p":100.0,"i":"id-2380-1.jpg","w":4.9,"v":24,"k":3000,"l":5,"ip":20},{"id":"idealed-10-0011-20","c":"profile","n":"Profil A nawierzch biały lak 2m","p":55.77,"i":"10-0011-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0011-30","c":"profile","n":"Profil A nawierzch biały lak 3m","p":83.65,"i":"10-0011-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0012-10","c":"profile","n":"Profil A nawierzch czarny anod 1m","p":30.26,"i":"10-0012-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0012-20","c":"profile","n":"Profil A nawierzch czarny anod 2m","p":60.52,"i":"10-0012-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0012-30","c":"profile","n":"Profil A nawierzch czarny anod 3m","p":90.77,"i":"10-0012-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0013-10","c":"profile","n":"Profil A nawierzch INOX 1m","p":30.26,"i":"10-0013-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0014-10","c":"profile","n":"Profil A nawierzch srebrny anod 1m","p":25.69,"i":"10-0014-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0014-20","c":"profile","n":"Profil A nawierzch srebrny anod 2m","p":51.39,"i":"10-0014-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0014-30","c":"profile","n":"Profil A nawierzch srebrny anod 3m","p":77.08,"i":"10-0014-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0010-30","c":"profile","n":"Profil A nawierzch surowy 3m","p":54.65,"i":"10-0010-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0041-20","c":"profile","n":"Profil D nawierzch biały lak 2m","p":51.07,"i":"10-0041-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0041-30","c":"profile","n":"Profil D nawierzch biały lak 3m","p":76.6,"i":"10-0041-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0042-20","c":"profile","n":"Profil D nawierzch czarny anod 2m","p":55.4,"i":"10-0042-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0042-30","c":"profile","n":"Profil D nawierzch czarny anod 3m","p":83.1,"i":"10-0042-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0043-10","c":"profile","n":"Profil D nawierzch INOX anod 1m","p":27.7,"i":"10-0043-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0043-20","c":"profile","n":"Profil D nawierzch INOX anod 2m","p":55.4,"i":"10-0043-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0044-20","c":"profile","n":"Profil D nawierzch srebrny anod 2m","p":42.09,"i":"10-0044-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0044-30","c":"profile","n":"Profil D nawierzch srebrny anod 3m","p":63.14,"i":"10-0044-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0040-20","c":"profile","n":"Profil D nawierzch surowy 2m","p":31.24,"i":"10-0040-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0040-30","c":"profile","n":"Profil D nawierzch surowy 3m","p":46.86,"i":"10-0040-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0081-20","c":"profile","n":"Profil X nawierzch biały lak 2m","p":41.84,"i":"10-0081-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0082-10","c":"profile","n":"Profil X nawierzch czarny anod 1m","p":22.68,"i":"10-0082-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0082-20","c":"profile","n":"Profil X nawierzch czarny anod 2m","p":45.36,"i":"10-0082-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0082-30","c":"profile","n":"Profil X nawierzch czarny anod 3m","p":68.04,"i":"10-0082-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0084-30","c":"profile","n":"Profil X nawierzch srebrny anod 3m","p":59.08,"i":"10-0084-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0080-10","c":"profile","n":"Profil X nawierzch surowy 1m","p":15.24,"i":"10-0080-10.jpg","l":1,"s":"nawierzchniowy"},{"id":"idealed-10-0080-20","c":"profile","n":"Profil X nawierzch surowy 2m","p":30.48,"i":"10-0080-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0080-30","c":"profile","n":"Profil X nawierzch surowy 3m","p":45.72,"i":"10-0080-30.jpg","l":3,"s":"nawierzchniowy"},{"id":"idealed-10-0091-20","c":"profile","n":"Profil Y nawierzch biały lak 2m","p":86.22,"i":"10-0091-20.jpg","l":2,"s":"nawierzchniowy"},{"id":"idealed-10-0021-10","c":"profile","n":"Profil B wpuszcz biały lak 1m","p":29.59,"i":"10-0021-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0021-20","c":"profile","n":"Profil B wpuszcz biały lak 2m","p":59.19,"i":"10-0021-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0021-30","c":"profile","n":"Profil B wpuszcz biały lak 3m","p":88.78,"i":"10-0021-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0022-10","c":"profile","n":"Profil B wpuszcz czarny anod 1m","p":32.1,"i":"10-0022-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0022-20","c":"profile","n":"Profil B wpuszcz czarny anod 2m","p":64.21,"i":"10-0022-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0022-30","c":"profile","n":"Profil B wpuszcz czarny anod 3m","p":96.31,"i":"10-0022-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0024-20","c":"profile","n":"Profil B wpuszcz srebrny anod 2m","p":54.54,"i":"10-0024-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0024-30","c":"profile","n":"Profil B wpuszcz srebrny anod 3m","p":81.81,"i":"10-0024-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0020-10","c":"profile","n":"Profil B wpuszcz surowy 1m","p":19.84,"i":"10-0020-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0071-10","c":"profile","n":"Profil G wpuszcz biały lak 1m","p":48.45,"i":"10-0071-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0071-20","c":"profile","n":"Profil G wpuszcz biały lak 2m","p":96.9,"i":"10-0071-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0071-30","c":"profile","n":"Profil G wpuszcz biały lak 3m","p":145.35,"i":"10-0071-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0072-10","c":"profile","n":"Profil G wpuszcz czarny anod 1m","p":52.61,"i":"10-0072-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0072-20","c":"profile","n":"Profil G wpuszcz czarny anod 2m","p":105.21,"i":"10-0072-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0072-30","c":"profile","n":"Profil G wpuszcz czarny anod 3m","p":157.82,"i":"10-0072-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0073-20","c":"profile","n":"Profil G wpuszcz INOX 2m","p":105.21,"i":"10-0073-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0074-10","c":"profile","n":"Profil G wpuszcz srebrny anod 1m","p":43.01,"i":"10-0074-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0070-20","c":"profile","n":"Profil G wpuszcz surowy 2m","p":56.9,"i":"10-0070-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0070-30","c":"profile","n":"Profil G wpuszcz surowy 3m","p":85.35,"i":"10-0070-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0101-20","c":"profile","n":"Profil Z wpuszcz biały lak 2m","p":53.01,"i":"10-0101-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0101-30","c":"profile","n":"Profil Z wpuszcz biały lak 3m","p":79.52,"i":"10-0101-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0102-10","c":"profile","n":"Profil Z wpuszcz czarny anod 1m","p":28.73,"i":"10-0102-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0102-20","c":"profile","n":"Profil Z wpuszcz czarny anod 2m","p":57.47,"i":"10-0102-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0102-30","c":"profile","n":"Profil Z wpuszcz czarny anod 3m","p":86.2,"i":"10-0102-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0104-10","c":"profile","n":"Profil Z wpuszcz srebrny anod 1m","p":24.01,"i":"10-0104-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0104-20","c":"profile","n":"Profil Z wpuszcz srebrny anod 2m","p":48.02,"i":"10-0104-20.jpg","l":2,"s":"wpuszczany"},{"id":"idealed-10-0104-30","c":"profile","n":"Profil Z wpuszcz srebrny anod 3m","p":72.03,"i":"10-0104-30.jpg","l":3,"s":"wpuszczany"},{"id":"idealed-10-0100-10","c":"profile","n":"Profil Z wpuszcz surowy 1m","p":17.06,"i":"10-0100-10.jpg","l":1,"s":"wpuszczany"},{"id":"idealed-10-0031-10","c":"profile","n":"Profil C kątowy biały lak 1m","p":35.58,"i":"10-0031-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-10-0031-20","c":"profile","n":"Profil C kątowy biały lak 2m","p":71.17,"i":"10-0031-20.jpg","l":2,"s":"kątowy"},{"id":"idealed-10-0031-30","c":"profile","n":"Profil C kątowy biały lak 3m","p":106.75,"i":"10-0031-30.jpg","l":3,"s":"kątowy"},{"id":"idealed-10-0032-10","c":"profile","n":"Profil C kątowy czarny anod 1m","p":38.63,"i":"10-0032-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-10-0032-20","c":"profile","n":"Profil C kątowy czarny anod 2m","p":77.27,"i":"10-0032-20.jpg","l":2,"s":"kątowy"},{"id":"idealed-10-0032-30","c":"profile","n":"Profil C kątowy czarny anod 3m","p":115.9,"i":"10-0032-30.jpg","l":3,"s":"kątowy"},{"id":"idealed-10-0033-10","c":"profile","n":"Profil C kątowy INOX 1m","p":38.63,"i":"10-0033-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-10-0034-10","c":"profile","n":"Profil C kątowy srebrny anod 1m","p":33.74,"i":"10-0034-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-10-0034-20","c":"profile","n":"Profil C kątowy srebrny anod 2m","p":67.48,"i":"10-0034-20.jpg","l":2,"s":"kątowy"},{"id":"idealed-10-0034-30","c":"profile","n":"Profil C kątowy srebrny anod 3m","p":101.22,"i":"10-0034-30.jpg","l":3,"s":"kątowy"},{"id":"idealed-10-0030-10","c":"profile","n":"Profil C kątowy surowy 1m","p":25.37,"i":"10-0030-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-10-0030-20","c":"profile","n":"Profil C kątowy surowy 2m","p":50.75,"i":"10-0030-20.jpg","l":2,"s":"kątowy"},{"id":"idealed-10-0030-30","c":"profile","n":"Profil C kątowy surowy 3m","p":76.12,"i":"10-0030-30.jpg","l":3,"s":"kątowy"},{"id":"idealed-10-0454-10","c":"profile","n":"Profil H kątowy srebrny anod 1m","p":36.8,"i":"10-0454-10.jpg","l":1,"s":"kątowy"},{"id":"idealed-id-3231","c":"psu","n":"Komp. do puszki 0,63A 15W 24V DCwodoodporny","p":25.01,"i":"id-3231-2.jpg","w":15.0,"v":24,"ip":67},{"id":"idealed-id-3265","c":"psu","n":"Komp. ULTRA SLIM 24V DC IP20 200W8,33A","p":70.0,"i":"id-3265.jpg","v":24,"ip":20,"w":200.0},{"id":"idealed-id-3341","c":"psu","n":"Komp. ULTRA SLIM PRO 24V DC 1,5A 36W konfigurowalny z funkcją z SOFT START","p":49.0,"i":"id-3341-1.jpg","w":36.0,"v":24,"ip":20},{"id":"idealed-id-3323","c":"psu","n":"Komp. ULTRA SLIM PRO 24V IP20 4,16A 100W","p":65.01,"i":"id-3323-1.jpg","w":100.0,"v":24,"ip":20},{"id":"idealed-id-3324","c":"psu","n":"Komp. ULTRA SLIM PRO 24V IP20 6,25A 150W","p":75.01,"i":"id-3324-1.jpg","w":150.0,"v":24,"ip":20},{"id":"idealed-id-3325","c":"psu","n":"Komp. ULTRA SLIM PRO 24V IP20 8,33A 200W","p":79.0,"i":"id-3325-1.jpg","w":200.0,"v":24,"ip":20},{"id":"idealed-id-3208","c":"psu","n":"Komp. zasilania 24V DC 1,5A 36W","p":23.0,"i":"id-3208.jpg","w":36.0,"v":24,"ip":20},{"id":"idealed-id-3207","c":"psu","n":"Komp. zasilania 24V DC 1A 25W","p":21.0,"i":"id-3207.jpg","w":25.0,"v":24,"ip":20},{"id":"idealed-id-3253","c":"psu","n":"Komp. zasilania SLIM meblowy 24V DC 48W","p":31.0,"i":"id-3253-1.jpg","w":48.0,"v":24,"ip":20},{"id":"idealed-id-3240","c":"psu","n":"Komp. zasilania wodoodp. IP67 1,25A 30W24V DC","p":37.99,"i":"id-3240-1.jpg","v":24,"ip":67,"w":30.0},{"id":"idealed-id-3241","c":"psu","n":"Komp. zasilania wodoodp. IP67 1,88A 45W24V DC","p":49.9,"i":"id-3241-1.jpg","v":24,"ip":67,"w":45.0},{"id":"idealed-id-3245","c":"psu","n":"Komp. zasilania wodoodp. IP67 8,3A 200W24V DC","p":165.0,"i":"id-3245.jpg","v":24,"ip":67,"w":200.0},{"id":"idealed-id-3354","c":"psu","n":"Ultrakompaktowy zasilacz UCD LED 6,25A 150W 24V DC IP20","p":60.0,"i":"","w":150.0,"v":24,"ip":20},{"id":"idealed-id-3355","c":"psu","n":"Ultrakompaktowy zasilacz UCD LED 8,3A 200W 24V DC IP20","p":65.01,"i":"id-3355-1.jpg","w":200.0,"v":24,"ip":20},{"id":"idealed-id-3262","c":"psu","n":"Komp. ULTRA SLIM 24V DC IP20 2,5A 60W","p":41.0,"i":"id-3262.jpg","w":60.0,"v":24,"ip":20},{"id":"idealed-id-3322","c":"psu","n":"Komp. ULTRA SLIM PRO 24V DC 2,5A 60W","p":52.0,"i":"id-3322-1.jpg","w":60.0,"v":24,"ip":20},{"id":"idealed-id-3342","c":"psu","n":"Komp. ULTRA SLIM PRO 24V DC 2,5A 60W konfigurowalny z funkcją z SOFT START","p":69.0,"i":"id-3342-1.jpg","w":60.0,"v":24,"ip":20},{"id":"idealed-id-3327","c":"psu","n":"Komp. ULTRA SLIM PRO 24V DC 12,5A 300W","p":109.0,"i":"id-3327-1.jpg","w":300.0,"v":24,"ip":20},{"id":"idealed-id-3321","c":"psu","n":"Komp. ULTRA SLIM PRO 24V DC IP20 1,5A36W","p":35.01,"i":"id-3321-1.jpg","w":36.0,"v":24,"ip":20},{"id":"idealed-id-3264","c":"psu","n":"Komp. zasilania 24V DC IP20 150W ULTRASLIM 6,25A","p":57.0,"i":"id-3264.jpg","w":150.0,"v":24,"ip":20},{"id":"idealed-id-3236","c":"psu","n":"Komp. zasilania do puszki 0,83A 20Wwodoodporny 24V DC","p":32.0,"i":"id-3236-0.jpg","v":24,"ip":67,"w":20.0},{"id":"idealed-id-3313","c":"psu","n":"Komp. ULTRA SLIM PRO 12V 8,3A 100W","p":65.01,"i":"id-3313-1.jpg","w":100.0,"v":12,"ip":20},{"id":"idealed-id-3314","c":"psu","n":"Komp. ULTRA SLIM PRO 12V 12,5A 150W","p":75.01,"i":"id-3314-3.jpg","w":150.0,"v":12,"ip":20},{"id":"idealed-id-3315","c":"psu","n":"Komp. ULTRA SLIM PRO 12V 16,67A 200W","p":79.0,"i":"id-3315-1.jpg","w":200.0,"v":12,"ip":20},{"id":"idealed-id-3317","c":"psu","n":"Komp. ULTRA SLIM PRO 12V DC 25A 300W","p":109.0,"i":"id-3317-1.jpg","w":300.0,"v":12,"ip":20},{"id":"idealed-id-3065","c":"psu","n":"Komp. zas. SLIM 12V DC IP20 16,67A 200W","p":59.0,"i":"id-3065.jpg","w":200.0,"v":12,"ip":20},{"id":"idealed-id-3067","c":"psu","n":"Komp. zas. SLIM 12V DC IP20 20,83A 360W","p":89.0,"i":"id-3067.png","w":360.0,"v":12,"ip":20},{"id":"idealed-id-3010","c":"psu","n":"Komp. Zasilania 12V DC 1,5A 18W b.","p":16.0,"i":"id-3010.png","w":18.0,"v":12,"ip":20},{"id":"idealed-id-3009","c":"psu","n":"Komp. zasilania 12V DC 1,5A 18W cz.wtyczkowy","p":15.01,"i":"id-3009.png","w":18.0,"v":12,"ip":20},{"id":"idealed-id-3011","c":"psu","n":"Komp. zasilania 12V DC 2A 24W czarnywtyczkowy","p":15.01,"i":"id-3011.png","w":24.0,"v":12,"ip":20},{"id":"idealed-id-3013","c":"psu","n":"Komp. zasilania 12V DC 2A 24W desktopwtyczkowy","p":15.01,"i":"id-3013.png","w":24.0,"v":12,"ip":20},{"id":"idealed-id-3019","c":"psu","n":"Komp. zasilania 12V DC 3A 36W desktopwtyczkowy","p":27.0,"i":"id-3019.png","w":36.0,"v":12,"ip":20},{"id":"idealed-id-3014","c":"psu","n":"Komp. zasilania 12V DC 5A 60W desktopwtyczkowy","p":30.0,"i":"id-3014.png","w":60.0,"v":12,"ip":20},{"id":"idealed-id-3016","c":"psu","n":"Komp. zasilania 12V DC 8A 96W desktopwtyczkowy","p":52.0,"i":"id-3016.png","w":96.0,"v":12,"ip":20},{"id":"idealed-id-3002","c":"psu","n":"Komp. zasilania 12V DC IP20 6,25A 75W","p":35.01,"i":"id-3002.png","w":75.0,"v":12,"ip":20},{"id":"idealed-id-3036","c":"psu","n":"Komp. zasilania do puszki 1,67A 20Wwodoodporny 12V DC","p":27.99,"i":"id-3036.jpg","v":12,"ip":67,"w":20.0},{"id":"idealed-id-3050","c":"psu","n":"Komp. zasilania SLIM meblowy 12V DC 12W","p":12.5,"i":"id-3050.jpg","w":12.0,"v":12,"ip":20},{"id":"idealed-id-3051","c":"psu","n":"Komp. zasilania SLIM meblowy 12V DC 24W","p":17.0,"i":"id-3051.jpg","w":24.0,"v":12,"ip":20},{"id":"idealed-id-3052","c":"psu","n":"Komp. zasilania SLIM meblowy 12V DC 36W","p":24.0,"i":"id-3052.jpg","w":36.0,"v":12,"ip":20},{"id":"idealed-id-3053","c":"psu","n":"Komp. zasilania SLIM meblowy 12V DC 48W","p":31.0,"i":"id-3053.jpg","w":48.0,"v":12,"ip":20},{"id":"idealed-id-3054","c":"psu","n":"Komp. zasilania SLIM meblowy 12V DC 60W","p":35.01,"i":"id-3054.jpg","w":60.0,"v":12,"ip":20},{"id":"idealed-id-3042","c":"psu","n":"Komp. zasilania wodoodp IP67 5A 60W SLIM12V DC","p":67.0,"i":"id-3042.jpg","w":60.0,"v":12,"ip":67},{"id":"idealed-id-3043","c":"psu","n":"Komp. zasilania wodoodp. 8,3A 100W SLIMIP67 12V DC","p":99.0,"i":"id-3043.jpg","w":100.0,"v":12,"ip":67},{"id":"idealed-id-3039","c":"psu","n":"Komp. zasilania wodoodp. IP67 1,67A 20W 12V DC","p":27.0,"i":"id-3039.jpg","w":20.0,"v":12,"ip":67},{"id":"idealed-id-3040","c":"psu","n":"Komp. zasilania wodoodp. IP67 2,5A 30W12V DC","p":37.99,"i":"id-3040.png","v":12,"ip":67,"w":30.0},{"id":"idealed-id-3041","c":"psu","n":"Komp. zasilania wodoodp. IP67 3,75A 45W12V DC","p":49.9,"i":"id-3041.png","v":12,"ip":67,"w":45.0},{"id":"idealed-id-3004","c":"psu","n":"Komp.Zasilania 12V DC IP20 12,5A 150W","p":46.0,"i":"id-3004.png","w":150.0,"v":12,"ip":20},{"id":"idealed-zndr-6w","c":"psu","n":"Zasilacz LED driver ZNDR 6W 12V 1,3A","p":22.5,"i":"zndr-6w.jpg","w":6.0,"v":12,"ip":20},{"id":"idealed-zndr-30w","c":"psu","n":"Zasilacz LED driver ZNDR 30W 12V 4,17A","p":52.0,"i":"zndr-30w.jpg","w":30.0,"v":12,"ip":20},{"id":"emibig-7330","c":"pendant","n":"ASCOT 1 BEIGE","p":259.0,"i":"1423_1-1.jpg","q":1},{"id":"emibig-7333","c":"pendant","n":"ASCOT 1 GRAY","p":259.0,"i":"1424_1-1.jpg","q":1},{"id":"emibig-7331","c":"pendant","n":"ASCOT 3 BEIGE","p":649.0,"i":"1423_3-1.jpg","q":3},{"id":"emibig-7334","c":"pendant","n":"ASCOT 3 GRAY","p":649.0,"i":"1424_3-1.jpg","q":3},{"id":"emibig-7336","c":"pendant","n":"ASCOT 3 MIX","p":649.0,"i":"1425_3-1.jpg","q":3},{"id":"emibig-7332","c":"pendant","n":"ASCOT 4 BEIGE","p":869.0,"i":"1423_4-1.jpg","q":4},{"id":"emibig-7335","c":"pendant","n":"ASCOT 4 GRAY","p":869.0,"i":"1424_4-1.jpg","q":4},{"id":"emibig-7337","c":"pendant","n":"ASCOT 4 MIX","p":869.0,"i":"1425_4-1.jpg","q":4},{"id":"emibig-8539","c":"pendant","n":"AZURA 6 CORAL OPAL","p":829.0,"i":"1831_6-1.jpg","q":6},{"id":"emibig-8538","c":"pendant","n":"AZURA 6 DUSTY BLUE OPAL","p":829.0,"i":"1830_6-1.jpg","q":6},{"id":"emibig-7848","c":"pendant","n":"AZURA 6 MOKKA AMBER","p":749.0,"i":"1638_6-1.jpg","q":6},{"id":"emibig-7846","c":"pendant","n":"AZURA 6 MOKKA OPAL","p":749.0,"i":"1637_6-1.jpg","q":6},{"id":"emibig-8540","c":"pendant","n":"AZURA 6 OLIVE GREEN OPAL","p":829.0,"i":"1832_6-1.jpg","q":6},{"id":"emibig-8542","c":"pendant","n":"AZURA 8 CORAL OPAL","p":928.99,"i":"1831_8-1.jpg","q":8},{"id":"emibig-8541","c":"pendant","n":"AZURA 8 DUSTY BLUE OPAL","p":928.99,"i":"1830_8-1.jpg","q":8},{"id":"emibig-7847","c":"pendant","n":"AZURA 8 MOKKA OPAL","p":849.0,"i":"1637_8-1.jpg","q":8},{"id":"emibig-8543","c":"pendant","n":"AZURA 8 OLIVE GREEN OPAL","p":928.99,"i":"1832_8-1.jpg","q":8},{"id":"emibig-7849","c":"pendant","n":"AZURA 9 MOKKA AMBER","p":849.0,"i":"1638_8-1.jpg","q":9},{"id":"emibig-7800","c":"pendant","n":"BABEL 1 BLACK","p":246.0,"i":"1622_1-1.jpg","q":1},{"id":"emibig-7806","c":"pendant","n":"BABEL 1 BURGUNDY BL","p":246.0,"i":"1622_6-1.jpg","q":1},{"id":"emibig-7804","c":"pendant","n":"BABEL 1 MOKKA","p":246.0,"i":"1622_4-1.jpg","q":1},{"id":"emibig-7805","c":"pendant","n":"BABEL 1 MOKKA BL","p":246.0,"i":"1622_5-1.jpg","q":1},{"id":"emibig-7802","c":"pendant","n":"BABEL 1 WHITE","p":246.0,"i":"1622_2-1.jpg","q":1},{"id":"emibig-7803","c":"pendant","n":"BABEL 1 WHITE BL","p":246.0,"i":"1622_3-1.jpg","q":1},{"id":"emibig-7543","c":"pendant","n":"BOOM 4 BLACK","p":553.0,"i":"1589_4-1.jpg","q":4},{"id":"emibig-8545","c":"pendant","n":"BOOM 4 CORAL","p":599.0,"i":"1834_4-1.jpg","q":4},{"id":"emibig-8548","c":"pendant","n":"BOOM 4 CORAL","p":898.99,"i":"1834_6-1.jpg","q":4},{"id":"emibig-8544","c":"pendant","n":"BOOM 4 DUSTY BLUE","p":599.0,"i":"1833_4-1.jpg","q":4},{"id":"emibig-7545","c":"pendant","n":"BOOM 4 MOKKA","p":553.0,"i":"1590_4-1.jpg","q":4},{"id":"emibig-8546","c":"pendant","n":"BOOM 4 OLIVE GREEN","p":599.0,"i":"1835_4-1.jpg","q":4},{"id":"emibig-8549","c":"pendant","n":"BOOM 4 OLIVE GREEN","p":898.99,"i":"1835_6-1.jpg","q":4},{"id":"emibig-7547","c":"pendant","n":"BOOM 4 ORANGE","p":553.0,"i":"1591_4-1.jpg","q":4},{"id":"emibig-7549","c":"pendant","n":"BOOM 4 WHITE","p":553.0,"i":"1592_4-1.jpg","q":4},{"id":"emibig-7544","c":"pendant","n":"BOOM 6 BLACK","p":825.0,"i":"1589_6-1.jpg","q":6},{"id":"emibig-8547","c":"pendant","n":"BOOM 6 DUSTY BLUE","p":898.99,"i":"1833_6-1.jpg","q":6},{"id":"emibig-7546","c":"pendant","n":"BOOM 6 MOKKA","p":825.0,"i":"1590_6-1.jpg","q":6},{"id":"emibig-7548","c":"pendant","n":"BOOM 6 ORANGE","p":825.0,"i":"1591_6-1.jpg","q":6},{"id":"emibig-7550","c":"pendant","n":"BOOM 6 WHITE","p":825.0,"i":"1592_6-1.jpg","q":6},{"id":"emibig-7647","c":"pendant","n":"DRUMZ 4 BLACK","p":629.0,"i":"1562_4-1.jpg","q":4},{"id":"emibig-7650","c":"pendant","n":"DRUMZ 4 BROWN","p":629.0,"i":"1563_4-1.jpg","q":4},{"id":"emibig-7651","c":"pendant","n":"DRUMZ 4 GRAY","p":629.0,"i":"1564_4-1.jpg","q":4},{"id":"emibig-7656","c":"pendant","n":"DRUMZ 4 MIX1","p":629.0,"i":"1566_4-1.jpg","q":4},{"id":"emibig-7657","c":"pendant","n":"DRUMZ 4 MIX2","p":629.0,"i":"1567_4-1.jpg","q":4},{"id":"emibig-7652","c":"pendant","n":"DRUMZ 4 RATTAN","p":629.0,"i":"1565_4-1.jpg","q":4},{"id":"emibig-7648","c":"pendant","n":"DRUMZ 6 BLACK","p":876.01,"i":"1562_6-1.jpg","q":6},{"id":"emibig-7649","c":"pendant","n":"DRUMZ 6 BROWN","p":876.01,"i":"1563_6-1.jpg","q":6},{"id":"emibig-7653","c":"pendant","n":"DRUMZ 6 GRAY","p":876.01,"i":"1564_6-1.jpg","q":6},{"id":"emibig-7655","c":"pendant","n":"DRUMZ 6 MIX1","p":876.01,"i":"1566_6-1.jpg","q":6},{"id":"emibig-3423","c":"pendant","n":"ABRAMO 1 BLACK","p":179.0,"i":"160_1-1.jpg","q":1},{"id":"emibig-8382","c":"pendant","n":"ABRAMO 1 BURGUNDY","p":213.0,"i":"1787_1-1.jpg","q":1},{"id":"emibig-8379","c":"pendant","n":"ABRAMO 1 MOKKA","p":213.0,"i":"1786_1-1.jpg","q":1},{"id":"emibig-3424","c":"pendant","n":"ABRAMO 1 WHITE","p":179.0,"i":"159_1-1.jpg","q":1},{"id":"emibig-5549","c":"pendant","n":"ASTON 1 BLACK/GOLD","p":189.0,"i":"1148_1-1.jpg","q":1},{"id":"emibig-5541","c":"pendant","n":"ASTON 1 CORK","p":189.0,"i":"1150_1-1.jpg","q":1},{"id":"emibig-5537","c":"pendant","n":"ASTON 1 RATTAN","p":189.0,"i":"1149_1-1.jpg","q":1},{"id":"emibig-5545","c":"pendant","n":"ASTON 1 WHITE/GOLD","p":189.0,"i":"1147_1-1.jpg","q":1},{"id":"emibig-3962","c":"pendant","n":"BOLERO 1 BLACK","p":149.0,"i":"442_1-1.jpg","q":1},{"id":"emibig-3963","c":"pendant","n":"BOLERO 1 WHITE","p":149.0,"i":"443_1-1.jpg","q":1},{"id":"emibig-7407","c":"pendant","n":"BOLX 1 BL","p":179.0,"i":"1441_1-1.jpg","q":1},{"id":"emibig-8245","c":"pendant","n":"CANVA 1 BLACK GOLD","p":465.0,"i":"1708_1-1.png","q":1},{"id":"emibig-8246","c":"pendant","n":"CANVA 1 BLACK NATURAL","p":399.0,"i":"1709_1-1.png","q":1},{"id":"emibig-8249","c":"pendant","n":"CANVA 1 MOKKA RATTAN","p":399.0,"i":"1712_1-1.png","q":1},{"id":"emibig-8247","c":"pendant","n":"CANVA 1 WHITE GOLD","p":465.0,"i":"1710_1-1.png","q":1},{"id":"emibig-8248","c":"pendant","n":"CANVA 1 WHITE NATURAL","p":399.0,"i":"1711_1-1.png","q":1},{"id":"emibig-3537","c":"pendant","n":"COSMO 1 BL GRAFIT","p":149.0,"i":"712_1-1.jpg","q":1},{"id":"domeno-411","c":"plafon","n":"LAMPA SUFITOWA PLAFON LED LINIE I KWADRATY 88W + PILOT DL-G04 QUADRA","p":678.88,"i":"domeno-411-0.jpg","w":88.0},{"id":"idealed-id-4726","c":"plafon","n":"Plafon LED Artesia 92W czarny CCT pilot","p":269.0,"i":"id-4726.jpg","w":92.0,"k":0},{"id":"idealed-id-4724-02","c":"plafon","n":"Plafon LED Austin 48W chrom 4000K","p":229.0,"i":"id-4724-02-1.jpg","w":48.0,"k":4000},{"id":"idealed-id-4724-01","c":"plafon","n":"Plafon LED Austin 48W czarny 4000K","p":189.0,"i":"id-4724-01-1.jpg","w":48.0,"k":4000},{"id":"idealed-id-4727","c":"plafon","n":"Plafon LED Casper 24W czarny 4000K","p":89.0,"i":"id-4727.jpg","w":24.0,"k":4000},{"id":"idealed-id-4600-00","c":"plafon","n":"Plafon LED DENVER 18W IP20 3CCT 22CM 3000/4000/6000K biały","p":49.0,"i":"id-4600-00-1.jpg","w":18.0,"k":6000},{"id":"idealed-id-4600-01","c":"plafon","n":"Plafon LED DENVER 18W IP20 3CCT 22CM 3000/4000/6000K czarny","p":49.0,"i":"id-4600-01-1.jpg","w":18.0,"k":6000},{"id":"idealed-id-4601-00","c":"plafon","n":"Plafon LED DENVER 24W IP20 3CCT 29CM3000/4000/6000K biały","p":59.0,"i":"id-4601-00-1.jpg","w":24.0,"k":6000},{"id":"idealed-id-4601-01","c":"plafon","n":"Plafon LED DENVER 24W IP20 3CCT 29CM3000/4000/6000K czarny","p":59.0,"i":"id-4601-01-1.jpg","w":24.0,"k":6000},{"id":"idealed-id-4602-00","c":"plafon","n":"Plafon LED DENVER 36W IP20 3CCT 39CM 3000/4000/6000K biały","p":85.01,"i":"id-4602-00-1.jpg","w":36.0,"k":6000},{"id":"idealed-id-4602-01","c":"plafon","n":"Plafon LED DENVER 36W IP20 3CCT 39CM 3000/4000/6000K czarny","p":85.01,"i":"id-4602-01-1.jpg","w":36.0,"k":6000},{"id":"idealed-id-4620-00","c":"plafon","n":"Plafon LED DENVER RADAR 24W IP20 4000K biały","p":69.0,"i":"id-4620-00-1.jpg","w":24.0,"k":4000},{"id":"idealed-id-4761","c":"plafon","n":"Plafon LED HOLLYWOOD 24W 4000K biały","p":139.0,"i":"id-4761.png","w":24.0,"k":4000},{"id":"idealed-id-4751","c":"plafon","n":"Plafon LED HOLLYWOOD 24W 4000K czarny","p":139.0,"i":"id-4751.png","w":24.0,"k":4000},{"id":"idealed-id-4762","c":"plafon","n":"Plafon LED HOLLYWOOD 36W 4000K biały","p":189.0,"i":"id-4762.png","w":36.0,"k":4000},{"id":"idealed-id-4752","c":"plafon","n":"Plafon LED HOLLYWOOD 36W 4000K czarny","p":189.0,"i":"id-4752.png","w":36.0,"k":4000},{"id":"idealed-id-4764","c":"plafon","n":"Plafon LED HOLLYWOOD 60W 4000K biały","p":369.0,"i":"id-4764.png","w":60.0,"k":4000},{"id":"idealed-id-4754","c":"plafon","n":"Plafon LED HOLLYWOOD 60W 4000K czarny","p":369.0,"i":"id-4754.png","w":60.0,"k":4000},{"id":"idealed-id-4711","c":"plafon","n":"Plafon LED HOUSTON 24W 4000K biały","p":109.0,"i":"id-4711.png","w":24.0,"k":4000},{"id":"idealed-id-4701","c":"plafon","n":"Plafon LED HOUSTON 24W 4000K czarny","p":109.0,"i":"id-4701.png","w":24.0,"k":4000},{"id":"idealed-id-4712","c":"plafon","n":"Plafon LED HOUSTON 36W 4000K biały","p":169.0,"i":"id-4712.png","w":36.0,"k":4000},{"id":"idealed-id-4702","c":"plafon","n":"Plafon LED HOUSTON 36W 4000K czarny","p":169.0,"i":"id-4702.png","w":36.0,"k":4000},{"id":"idealed-id-4704","c":"plafon","n":"Plafon LED HOUSTON 60W 4000K czarny","p":369.0,"i":"id-4704.png","w":60.0,"k":4000},{"id":"idealed-id-4715","c":"plafon","n":"Plafon LED HOUSTON 80W 4000K biały","p":599.0,"i":"id-4715.png","w":80.0,"k":4000},{"id":"idealed-id-4705","c":"plafon","n":"Plafon LED HOUSTON 80W 4000K czarny","p":599.0,"i":"id-4705.png","w":80.0,"k":4000},{"id":"idealed-id-4723","c":"plafon","n":"Plafon LED Jasper zwis 51W Czarny 4000K","p":225.0,"i":"id-4723.jpg","w":51.0,"k":4000},{"id":"idealed-id-4733","c":"plafon","n":"Plafon LED ONTARIO 36W czarno-złota 4000K","p":499.0,"i":"id-4733-1.jpg","w":36.0,"k":4000},{"id":"idealed-id-1068","c":"spot","n":"Oprawa AQUA okrągła biała IP44","p":19.9,"i":"id-1068.jpg"},{"id":"idealed-id-1016","c":"spot","n":"Oprawa AURIGA kwadrat ruchoma biała","p":19.9,"i":"id-1016.jpg"},{"id":"idealed-id-1017","c":"spot","n":"Oprawa AURIGA kwadrat ruchoma czarna","p":19.9,"i":"id-1017.jpg"},{"id":"idealed-id-1015","c":"spot","n":"Oprawa AURIGA okrągła ruchoma czarna","p":19.9,"i":"id-1015.jpg"},{"id":"idealed-id-1005","c":"spot","n":"Oprawa CLARO kwadratowa biała","p":25.01,"i":"id-1005.jpg"},{"id":"idealed-id-1006","c":"spot","n":"Oprawa CLARO kwadratowa czarna","p":25.01,"i":"id-1006.jpg"},{"id":"idealed-id-1066","c":"spot","n":"Oprawa COLOSEUM okrągła biała","p":35.01,"i":"id-1066.jpg"},{"id":"idealed-id-1067","c":"spot","n":"Oprawa COLOSEUM okrągła biało-czarna","p":35.01,"i":"id-1067.jpg"},{"id":"idealed-id-1010","c":"spot","n":"Oprawa CRATER okrągła ruchoma biała","p":15.01,"i":"id-1010.jpg"},{"id":"idealed-id-1011","c":"spot","n":"Oprawa CRATER okrągła ruchoma czarna","p":15.01,"i":"id-1011.jpg"},{"id":"idealed-id-1012","c":"spot","n":"Oprawa CYGNUS kwadrat ruchoma biała","p":15.01,"i":"id-1012.jpg"},{"id":"idealed-id-1013","c":"spot","n":"Oprawa CYGNUS kwadrat ruchoma czarna","p":15.01,"i":"id-1013.jpg"},{"id":"idealed-id-1001","c":"spot","n":"Oprawa GEMINUS kwadratowa ruchoma podw.biało-czarna","p":36.0,"i":"id-1001.jpg"},{"id":"idealed-id-1002","c":"spot","n":"Oprawa GEMINUS kwadratowa ruchoma potr.biało-czarna","p":59.0,"i":"id-1002.jpg"},{"id":"idealed-id-1000","c":"spot","n":"Oprawa GEMINUS kwadratowa ruchomabiało-czarna","p":18.91,"i":"id-1000.jpg"},{"id":"idealed-id-1065","c":"spot","n":"Oprawa hermet AQUA kwadrat czarna IP44","p":19.9,"i":"id-1065.png"},{"id":"idealed-id-1069","c":"spot","n":"Oprawa hermet AQUA kwadratowa biała IP44","p":19.9,"i":"id-1069.jpg"},{"id":"idealed-id-1064","c":"spot","n":"Oprawa hermet AQUA okrągła czarna IP44","p":19.9,"i":"id-1064.png"},{"id":"idealed-id-1070","c":"spot","n":"Oprawa kwadratowa stała biała - odlew","p":6.9,"i":"id-1070-0.jpg"},{"id":"idealed-id-1071","c":"spot","n":"Oprawa kwadratowa stała mosiądz - odlew","p":6.9,"i":"id-1071-0.jpg"},{"id":"idealed-id-1072","c":"spot","n":"Oprawa kwadratowa stała satyna - odlew","p":6.9,"i":"id-1072-0.jpg"},{"id":"idealed-id-1003","c":"spot","n":"Oprawa TRIBUS okrągła biała","p":25.01,"i":"id-1003.jpg"},{"id":"idealed-id-1004","c":"spot","n":"Oprawa TRIBUS okrągła czarna","p":25.01,"i":"id-1004.jpg"},{"id":"idealed-id-1081","c":"spot","n":"Oprawka kwadratowa ruchom satyna - odlew","p":10.9,"i":"id-1081.png"},{"id":"idealed-id-1079","c":"spot","n":"Oprawka kwadratowa ruchoma biała - odlew","p":10.9,"i":"id-1079.png"},{"id":"idealed-id-1025","c":"spot","n":"Oprawka kwadratowa szczotkowana czarnaruchoma","p":12.99,"i":"id-1025.png"},{"id":"idealed-id-1021","c":"spot","n":"Oprawka kwadratowa szczotkowana czarnaruchoma","p":11.0,"i":"id-1021.png"},{"id":"idealed-id-1020","c":"spot","n":"Oprawka kwadratowa szczotkowana srebrnaruchoma","p":11.0,"i":"id-1020.jpg"},{"id":"domeno-1087","c":"sconce","n":"Kinkiet LED łazienkowy120cm 22W czarny 4000K UNO-BH-003 IP44","p":270.62,"i":"domeno-1087-0.jpg","w":22.0,"k":4000},{"id":"idealed-id-9073","c":"sconce","n":"Kinkiet ścienny SELENA 100 cm czarny CCT 3000-6000K ciepła, neutralna, zimna","p":269.0,"i":"id-9073.jpg","k":6000},{"id":"idealed-id-9067","c":"sconce","n":"Kinkiet ścienny ASTER IP54 2x16W 90 cmczarny 4200K","p":349.0,"i":"id-9067.jpg","w":16.0,"k":4200},{"id":"idealed-id-9071-nw","c":"sconce","n":"Kinkiet ścienny LUNA 4200K IP54 12W 90 cm czarny","p":179.0,"i":"id-9071-nw-0.jpg","w":12.0,"k":4200},{"id":"idealed-id-9072-nw","c":"sconce","n":"Kinkiet ścienny LUNA 4200K IP54 18W 120 cm czarny","p":229.0,"i":"id-9072-nw-0.jpg","w":18.0,"k":4200},{"id":"idealed-id-9071","c":"sconce","n":"Kinkiet ścienny LUNA CCT IP54 12W 90 cm czarny","p":199.0,"i":"id-9071.jpg","w":12.0,"k":0},{"id":"idealed-id-9060","c":"sconce","n":"Lampa nad lustro LOVIS 12W 60cm czarna4200K","p":199.0,"i":"id-9060.jpg","w":12.0,"k":4200},{"id":"idealed-id-9062","c":"sconce","n":"Lampa nad lustro LOVIS 24W 120cm czarna4200K","p":299.0,"i":"id-9062.jpg","w":24.0,"k":4200},{"id":"idealed-id-9065","c":"sconce","n":"Kinkiet ścienny ASTER IP54 2x4W 30 cmczarny 4200K","p":149.0,"i":"id-9065.jpg","w":4.0,"k":4200},{"id":"candellux-21-54036","c":"sconce","n":"Kinkiet łazienkowy listwa LED 12W 4000K IP44 62cm Universe Candellux 21-54036","p":336.99,"i":"5906714854036.jpg","w":12.0,"k":4000},{"id":"domeno-533","c":"sconce","n":"Kinkiet Led brązowy 20W 4000K A6(HJK)-Z","p":169.72,"i":"domeno-533-0.jpg","w":20.0,"k":4000},{"id":"domeno-1334","c":"sconce","n":"Kinkiet LED łazienkowy 50cm 12W Biały 4000K UNO-BH-046","p":188.38,"i":"pol_po_Kinkiet-LED-lazienkowy-50cm-12W-Bialy-4000K-UNO-BH-046-1334_1.jpg","w":12.0,"k":4000},{"id":"domeno-1335","c":"sconce","n":"Kinkiet LED łazienkowy 60cm 14W Biały 4000K UNO-BH-047","p":208.46,"i":"pol_po_Kinkiet-LED-lazienkowy-60cm-14W-Bialy-4000K-UNO-BH-047-1335_2.jpg","w":14.0,"k":4000},{"id":"domeno-1332","c":"sconce","n":"Kinkiet LED łazienkowy 120cm 22W Biały 4000K UNO-BH-003","p":266.56,"i":"domeno-1332-0.jpg","w":22.0,"k":4000},{"id":"domeno-359","c":"sconce","n":"KINKIET ŁAZIENKOWY LOT 8W 4000K 40CM BIAŁY UNO-BH-008","p":111.66,"i":"domeno-359-0.jpg","w":8.0,"k":4000},{"id":"domeno-358","c":"sconce","n":"KINKIET ŁAZIENKOWY LOT 8W 4000K 40CM CZARNY UNO-BH-008","p":111.66,"i":"domeno-358-0.jpg","w":8.0,"k":4000},{"id":"domeno-360","c":"sconce","n":"KINKIET ŁAZIENKOWY LOT 10W 4000K 50CM CZARNY UNO-BH-010","p":138.96,"i":"domeno-360-0.jpg","w":10.0,"k":4000},{"id":"domeno-1333","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 9W 40CM Biały 4000K UNO-BH-045","p":163.46,"i":"domeno-1333-0.jpg","w":9.0,"k":4000},{"id":"domeno-365","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 9W 40CM CHROM 4000K","p":185.2,"i":"domeno-365-0.jpg","w":9.0,"k":4000},{"id":"domeno-364","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 9W 40CM CZARNY 4000K","p":159.36,"i":"domeno-364-0.jpg","w":9.0,"k":4000},{"id":"domeno-367","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 12W 50CM CHROM 4000K","p":204.92,"i":"domeno-367-0.jpg","w":12.0,"k":4000},{"id":"domeno-366","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 12W 50CM CZARNY 4000K","p":178.6,"i":"domeno-366-0.jpg","w":12.0,"k":4000},{"id":"domeno-369","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 14W 60CM CHROM 4000K","p":228.5,"i":"domeno-369-0.jpg","w":14.0,"k":4000},{"id":"domeno-368","c":"sconce","n":"KINKIET ŁAZIENKOWY PROSTY 14W 60CM CZARNY 4000K","p":197.48,"i":"domeno-368-0.jpg","w":14.0,"k":4000},{"id":"domeno-1053","c":"sconce","n":"Kinkiet łazienkowy Slim chrom 53 cm 12W 4000K UNO-BH-001","p":147.4,"i":"domeno-1053-0.jpg","w":12.0,"k":4000},{"id":"domeno-1054","c":"sconce","n":"Kinkiet łazienkowy Slim chrom 80cm 18W 4000K UNO-BH-002","p":222.42,"i":"domeno-1054-0.jpg","w":18.0,"k":4000},{"id":"domeno-1375","c":"sconce","n":"Kinkiet reflektor DD-02 10W 3000K biały","p":191.84,"i":"pol_po_Kinkiet-reflektor-DD-02-10W-3000K-bialy-1375_1.jpg","w":10.0,"k":3000},{"id":"domeno-1373","c":"sconce","n":"Kinkiet reflektor DD-02 10W 3000K czarny","p":192.28,"i":"pol_po_Kinkiet-reflektor-DD-02-10W-3000K-czarny-1373_3.jpg","w":10.0,"k":3000},{"id":"domeno-1374","c":"sconce","n":"Kinkiet reflektor DD-02 10W 4000K biały","p":191.84,"i":"pol_po_Kinkiet-reflektor-DD-02-10W-4000K-bialy-1374_1.jpg","w":10.0,"k":4000},{"id":"domeno-1372","c":"sconce","n":"Kinkiet reflektor DD-02 10W 4000K czarny","p":192.28,"i":"pol_po_Kinkiet-reflektor-DD-02-10W-4000K-czarny-1372_2.webp","w":10.0,"k":4000},{"id":"domeno-598","c":"sconce","n":"Kinkiet ścienny 6W 4000K biały A6(HJK)","p":126.26,"i":"pol_po_Kinkiet-scienny-6W-4000K-bialy-A6-HJK-598_2.jpg","w":6.0,"k":4000},{"id":"domeno-1243","c":"sconce","n":"Kinkiet Ścienny AM205 2xG9 Czarny GARDA","p":120.66,"i":"domeno-1243-0.jpg"},{"id":"domeno-1244","c":"sconce","n":"Kinkiet Ścienny AM206 2xG9 Złote klosze GARDA","p":130.72,"i":"domeno-1244-0.jpg"},{"id":"domeno-1250","c":"sconce","n":"Kinkiet Ścienny BALI UNO-BH-006 13W 4000K","p":215.44,"i":"domeno-1250-0.jpg","w":13.0,"k":4000},{"id":"domeno-601","c":"sconce","n":"Kinkiet ścienny biały 9w A6005-3B 4000K","p":149.38,"i":"pol_po_Kinkiet-scienny-bialy-9w-A6005-3B-4000K-601_1.jpg","k":4000},{"id":"domeno-1657","c":"sconce","n":"Kinkiet ścienny GU10 ESLA S1004 biały","p":106.66,"i":"domeno-1657-0.jpg"},{"id":"domeno-1658","c":"sconce","n":"Kinkiet ścienny GU10 ESLA S1004 oliwkowy","p":106.66,"i":"domeno-1658-0.jpg"},{"id":"domeno-1640","c":"sconce","n":"Kinkiet ścienny KONA UNO-BH-013 6W CCT biały","p":146.96,"i":"domeno-1640-0.jpg","w":6.0,"k":0},{"id":"emibig-7477","c":"floorlamp","n":"ARCOS LP1 BL BLACK oprawa oświetleniowa","p":439.0,"i":"1468_lp1-1.jpg"},{"id":"emibig-7783","c":"floorlamp","n":"ARCOS LP1 BURGUNDY","p":439.0,"i":"1614_lp1-1.jpg"},{"id":"emibig-8046","c":"floorlamp","n":"ARCOS LP1 MOKKA","p":439.0,"i":"1696_lp1-1.jpg"},{"id":"emibig-7478","c":"floorlamp","n":"ARCOS LP1 OR ORANGE oprawa oświetleniowa","p":439.0,"i":"1469_lp1-1.jpg"},{"id":"emibig-7479","c":"floorlamp","n":"ARCOS LP1 WH WHITE oprawa oświetleniowa","p":439.0,"i":"1470_lp1-1.jpg"},{"id":"emibig-6845","c":"floorlamp","n":"ASPEN LP1 BLACK/GOLD","p":499.0,"i":"1323_lp1-1.jpg"},{"id":"emibig-6846","c":"floorlamp","n":"ASPEN LP1 BLACK/RATTAN","p":499.0,"i":"1324_lp1-1.jpg"},{"id":"emibig-6844","c":"floorlamp","n":"ASPEN LP1 BLACK/WHITE","p":499.0,"i":"1322_lp1-1.jpg"},{"id":"emibig-5552","c":"floorlamp","n":"ASTON LP1 BLACK/GOLD","p":549.0,"i":"1148_lp1-1.jpg"},{"id":"emibig-5544","c":"floorlamp","n":"ASTON LP1 CORK","p":549.0,"i":"1150_lp3-1.jpg"},{"id":"emibig-5540","c":"floorlamp","n":"ASTON LP1 RATTAN","p":549.0,"i":"1149_lp1-1.jpg"},{"id":"emibig-5548","c":"floorlamp","n":"ASTON LP1 WHITE/GOLD","p":549.0,"i":"1147_lp1-1.jpg"},{"id":"emibig-6169","c":"floorlamp","n":"BARI LP WH","p":589.0,"i":"1236_lp1-1.jpg"},{"id":"emibig-6168","c":"floorlamp","n":"BARI LP1 BL","p":589.0,"i":"1235_lp1-1.jpg"},{"id":"emibig-8252","c":"floorlamp","n":"CANVA LP1 BLACK GOLD","p":659.0,"i":"1708_lp1-1.png"},{"id":"emibig-8254","c":"floorlamp","n":"CANVA LP1 BLACK NATURAL","p":599.0,"i":"1709_lp1-1.png"},{"id":"emibig-8250","c":"floorlamp","n":"CANVA LP1 MOKKA RATTAN","p":599.0,"i":"1712_lp1-1.png"},{"id":"emibig-8253","c":"floorlamp","n":"CANVA LP1 WHITE GOLD","p":659.0,"i":"1710_lp1-1.png"},{"id":"emibig-8251","c":"floorlamp","n":"CANVA LP1 WHITE NATURAL","p":599.0,"i":"1711_lp1-1.jpg"},{"id":"emibig-7688","c":"floorlamp","n":"DELULU LP2 BLACK","p":646.0,"i":"1600_lp2-1.jpg"},{"id":"emibig-7690","c":"floorlamp","n":"DELULU LP2 ORANGE","p":646.0,"i":"1602_lp2-1.jpg"},{"id":"emibig-7689","c":"floorlamp","n":"DELULU LP2 WHITE","p":646.0,"i":"1601_lp2-1.jpg"},{"id":"emibig-7659","c":"floorlamp","n":"DRUMZ LP3 BLACK","p":642.0,"i":"1562_lp3-1.jpg"},{"id":"emibig-7660","c":"floorlamp","n":"DRUMZ LP3 BROWN","p":642.0,"i":"1563_lp3-1.jpg"},{"id":"emibig-7661","c":"floorlamp","n":"DRUMZ LP3 GRAY","p":642.0,"i":"1564_lp3-1.jpg"},{"id":"emibig-7663","c":"floorlamp","n":"DRUMZ LP3 MIX1","p":642.0,"i":"1566_lp3-1.jpg"},{"id":"emibig-7664","c":"floorlamp","n":"DRUMZ LP3 MIX2","p":642.0,"i":"1567_lp3-1.jpg"},{"id":"emibig-7662","c":"floorlamp","n":"DRUMZ LP3 RATTAN","p":642.0,"i":"1565_lp3-1.jpg"},{"id":"emibig-7922","c":"floorlamp","n":"ECO LP1 BL BLACK","p":499.0,"i":"1655_lp1-1.jpg"},{"id":"emibig-7932","c":"floorlamp","n":"ECO LP1 BL BROWN","p":499.0,"i":"1657_lp1-1.jpg"}];
-const WS_BY_ID = Object.fromEntries(WS.map(p => [p.id, p]));
+/* Dodatki niezbędne do montażu (zaślepki, uchwyty, złączki, żarówki, przewód, ściemniacze) — także wyłącznie wlaczswiatlo.pl */
+const WS_ACC = [{"id":"idealed-12-0011-01","c":"acc","sub":"cap","n":"Zaślepka ABS A biała","p":1.4,"i":"12-0011-01.jpg","fam":"A","col":1,"hole":0},{"id":"idealed-12-0011-00","c":"acc","sub":"cap","n":"Zaślepka ABS A biała z otw","p":1.4,"i":"12-0011-00.jpg","fam":"A","col":1,"hole":1},{"id":"idealed-12-0012-00","c":"acc","sub":"cap","n":"Zaślepka ABS A czarna z otw","p":1.4,"i":"12-0012-00.jpg","fam":"A","col":2,"hole":1},{"id":"idealed-12-0013-00","c":"acc","sub":"cap","n":"Zaślepka ABS A inox z otw","p":1.4,"i":"12-0013-00.jpg","fam":"A","col":3,"hole":1},{"id":"idealed-12-0014-01","c":"acc","sub":"cap","n":"Zaślepka ABS A szara","p":1.4,"i":"12-0014-01.jpg","fam":"A","col":4,"hole":0},{"id":"idealed-12-0014-00","c":"acc","sub":"cap","n":"Zaślepka ABS A szara z otw","p":1.4,"i":"12-0014-00.jpg","fam":"A","col":4,"hole":1},{"id":"idealed-12-0151-00","c":"acc","sub":"cap","n":"Zaślepka ABS B biała z otw","p":1.4,"i":"12-0151-00.jpg","fam":"B","col":1,"hole":1},{"id":"idealed-12-0153-00","c":"acc","sub":"cap","n":"Zaślepka ABS B inox z otw","p":1.4,"i":"12-0153-00.jpg","fam":"B","col":3,"hole":1},{"id":"idealed-12-0154-00","c":"acc","sub":"cap","n":"Zaślepka ABS B szara z otw","p":1.4,"i":"12-0154-00.jpg","fam":"B","col":4,"hole":1},{"id":"idealed-12-0041-01","c":"acc","sub":"cap","n":"Zaślepka ABS C biała","p":1.4,"i":"12-0041-01.jpg","fam":"C","col":1,"hole":0},{"id":"idealed-12-0041-00","c":"acc","sub":"cap","n":"Zaślepka ABS C biała z otw","p":1.4,"i":"12-0041-00.jpg","fam":"C","col":1,"hole":1},{"id":"idealed-12-0042-01","c":"acc","sub":"cap","n":"Zaślepka ABS C czarna","p":1.4,"i":"12-0042-01.jpg","fam":"C","col":2,"hole":0},{"id":"idealed-12-0042-00","c":"acc","sub":"cap","n":"Zaślepka ABS C czarna z otw","p":1.4,"i":"12-0042-00.jpg","fam":"C","col":2,"hole":1},{"id":"idealed-12-0043-01","c":"acc","sub":"cap","n":"Zaślepka ABS C inox","p":1.4,"i":"12-0043-01.jpg","fam":"C","col":3,"hole":0},{"id":"idealed-12-0043-00","c":"acc","sub":"cap","n":"Zaślepka ABS C inox z otw","p":1.4,"i":"12-0043-00.jpg","fam":"C","col":3,"hole":1},{"id":"idealed-12-0044-01","c":"acc","sub":"cap","n":"Zaślepka ABS C szara","p":1.4,"i":"12-0044-01.jpg","fam":"C","col":4,"hole":0},{"id":"idealed-12-0044-00","c":"acc","sub":"cap","n":"Zaślepka ABS C szara z otw","p":1.4,"i":"12-0044-00.jpg","fam":"C","col":4,"hole":1},{"id":"idealed-12-0051-01","c":"acc","sub":"cap","n":"Zaślepka ABS D biała","p":1.4,"i":"12-0051-01.jpg","fam":"D","col":1,"hole":0},{"id":"idealed-12-0051-00","c":"acc","sub":"cap","n":"Zaślepka ABS D biała z otw","p":1.4,"i":"12-0051-00.jpg","fam":"D","col":1,"hole":1},{"id":"idealed-12-0052-01","c":"acc","sub":"cap","n":"Zaślepka ABS D czarna","p":1.4,"i":"12-0052-01.jpg","fam":"D","col":2,"hole":0},{"id":"idealed-12-0052-00","c":"acc","sub":"cap","n":"Zaślepka ABS D czarnaz otw","p":1.4,"i":"12-0052-00.jpg","fam":"D","col":2,"hole":1},{"id":"idealed-12-0053-01","c":"acc","sub":"cap","n":"Zaślepka ABS D inox","p":1.4,"i":"12-0053-01.jpg","fam":"D","col":3,"hole":0},{"id":"idealed-12-0054-01","c":"acc","sub":"cap","n":"Zaślepka ABS D szara","p":1.4,"i":"12-0054-01.jpg","fam":"D","col":4,"hole":0},{"id":"idealed-12-0054-00","c":"acc","sub":"cap","n":"Zaślepka ABS D szara z otw","p":1.4,"i":"12-0054-00.jpg","fam":"D","col":4,"hole":1},{"id":"idealed-12-0074-00","c":"acc","sub":"cap","n":"Zaślepka ABS G szara","p":1.4,"i":"12-0074-00.jpg","fam":"G","col":4,"hole":0},{"id":"idealed-12-0944-01","c":"acc","sub":"cap","n":"Zaślepka ABS H szara lewa","p":1.4,"i":"12-0944-01.jpg","fam":"H","col":4,"hole":0},{"id":"idealed-12-0954-01","c":"acc","sub":"cap","n":"Zaślepka ABS H szara pr","p":1.4,"i":"12-0954-01.jpg","fam":"H","col":4,"hole":0},{"id":"idealed-12-0081-01","c":"acc","sub":"cap","n":"Zaślepka ABS X biała","p":1.4,"i":"12-0081-01.jpg","fam":"X","col":1,"hole":0},{"id":"idealed-12-0081-00","c":"acc","sub":"cap","n":"Zaślepka ABS X biała z otw","p":1.4,"i":"12-0081-00.jpg","fam":"X","col":1,"hole":1},{"id":"idealed-12-0084-01","c":"acc","sub":"cap","n":"Zaślepka ABS X szara","p":1.4,"i":"12-0084-01.jpg","fam":"X","col":4,"hole":0},{"id":"idealed-12-0084-00","c":"acc","sub":"cap","n":"Zaślepka ABS X szara z otw","p":1.4,"i":"12-0084-00.jpg","fam":"X","col":4,"hole":1},{"id":"idealed-12-0091-01","c":"acc","sub":"cap","n":"Zaślepka ABS Y biała","p":1.4,"i":"12-0091-01.jpg","fam":"Y","col":1,"hole":0},{"id":"idealed-12-0091-00","c":"acc","sub":"cap","n":"Zaślepka ABS Y biała z otw","p":1.4,"i":"12-0091-00.jpg","fam":"Y","col":1,"hole":1},{"id":"idealed-12-0092-01","c":"acc","sub":"cap","n":"Zaślepka ABS Y czarna","p":1.4,"i":"12-0092-01.jpg","fam":"Y","col":2,"hole":0},{"id":"idealed-12-0092-00","c":"acc","sub":"cap","n":"Zaślepka ABS Y czarna z otw","p":1.4,"i":"12-0092-00.jpg","fam":"Y","col":2,"hole":1},{"id":"idealed-12-0093-01","c":"acc","sub":"cap","n":"Zaślepka ABS Y inox","p":1.4,"i":"12-0093-01.jpg","fam":"Y","col":3,"hole":0},{"id":"idealed-12-0093-00","c":"acc","sub":"cap","n":"Zaślepka ABS Y inox z otw","p":1.4,"i":"12-0093-00.jpg","fam":"Y","col":3,"hole":1},{"id":"idealed-12-0094-01","c":"acc","sub":"cap","n":"Zaślepka ABS Y szara","p":1.4,"i":"12-0094-01.jpg","fam":"Y","col":4,"hole":0},{"id":"idealed-12-0094-00","c":"acc","sub":"cap","n":"Zaślepka ABS Y szara z otw","p":1.4,"i":"12-0094-00.jpg","fam":"Y","col":4,"hole":1},{"id":"idealed-13-0110-02","c":"acc","sub":"clip","n":"Uchwyt metalowy do profilu A","p":3.19,"i":"13-0110-02.jpg","na":1,"fam":"A"},{"id":"idealed-13-0120-02","c":"acc","sub":"clip","n":"Uchwyt metalowy do profilu C H","p":3.19,"i":"13-0120-02.jpg","na":1,"fam":"C H"},{"id":"idealed-13-0140-02","c":"acc","sub":"clip","n":"Uchwyt metalowy do profilu D","p":3.19,"i":"13-0140-02.jpg","na":1,"fam":"D"},{"id":"idealed-13-0160-02","c":"acc","sub":"clip","n":"Uchwyt metalowy do profilu X","p":3.19,"i":"13-0160-02.jpg","na":1,"fam":"X"},{"id":"idealed-13-0170-02","c":"acc","sub":"clip","n":"Uchwyt metalowy do profilu Y","p":3.19,"i":"13-0170-02.jpg","na":1,"fam":"Y"},{"id":"domeno-1326","c":"acc","sub":"conn","n":"Łącznik Prosty Do Taśmy LED COB 24V LHV-5050-XX","p":4.3,"i":"domeno-1326-0.jpg","kind":"join","tk":"dcob"},{"id":"domeno-1327","c":"acc","sub":"conn","n":"Narożnik Do Taśmy LED COB 24V LHV-5730-XX","p":6.82,"i":"domeno-1327-0.jpg","kind":"corner","tk":"dcob"},{"id":"idealed-id-0180","c":"acc","sub":"conn","n":"Zaślepka Neon FLEX 6*12mm","p":0.6,"i":"id-0180-1.jpg","kind":"endcap","tk":"neon"},{"id":"idealed-id-0115","c":"acc","sub":"conn","n":"Złączka dwustrona 8 mm COB CLICKz przewod","p":4.0,"i":"id-0115.jpg","kind":"corner","tk":"8"},{"id":"idealed-id-0148","c":"acc","sub":"conn","n":"Złączka dwustronna 5 mm COB CLICK z przewód","p":4.0,"i":"id-0148-1.jpg","kind":"corner","tk":"5"},{"id":"idealed-id-0114","c":"acc","sub":"conn","n":"Złączka jednostronna 8 mm COB CLICK z przewod","p":3.0,"i":"id-0114.jpg","na":1,"kind":"feed","tk":"8"},{"id":"idealed-id-0149","c":"acc","sub":"conn","n":"Złączka jednostronna 10 mm COB CLICK z przewod","p":5.01,"i":"id-0149.jpg","kind":"feed","tk":"10"},{"id":"idealed-id-0182","c":"acc","sub":"conn","n":"Złączka jednostronna Neon FLEX 6*12mm z przewodem 15cm","p":4.5,"i":"id-0182-1.jpg","kind":"feed","tk":"neon"},{"id":"idealed-id-0123","c":"acc","sub":"conn","n":"Złączka kątowa L 10 mm COB","p":6.0,"i":"id-0123.png","kind":"corner","tk":"10"},{"id":"idealed-id-0146","c":"acc","sub":"conn","n":"Złączka prosta 5 mm COB CLICK","p":2.0,"i":"id-0146-1.jpg","kind":"join","tk":"5"},{"id":"idealed-id-0113","c":"acc","sub":"conn","n":"Złączka prosta 8 mm COB CLICK","p":2.0,"i":"id-0113.jpg","kind":"join","tk":"8"},{"id":"idealed-id-0155","c":"acc","sub":"conn","n":"Złączka prosta 10 mm COB CLICK","p":2.0,"i":"id-0155-1.jpg","kind":"join","tk":"10"},{"id":"domeno-1328","c":"acc","sub":"conn","n":"Końcówka Zasilająca Do Taśmy LED COB 24V LHV-3535-XX","p":5.84,"i":"domeno-1328-0.jpg","kind":"feed","tk":"dcob"},{"id":"idealed-id-0147","c":"acc","sub":"conn","n":"Złączka jednostronna 5 mm COB CLICK z przewod","p":3.0,"i":"id-0147-1.jpg","na":1,"kind":"feed","tk":"5"},{"id":"domeno-1416","c":"acc","sub":"bulb","n":"Żarówka LED GX53 8W 3000K LB-A2","p":12.52,"i":"domeno-1416-0.jpg","sock":"GX53","k":3000},{"id":"domeno-1415","c":"acc","sub":"bulb","n":"Żarówka LED GX53 8W 4000K LB-A2","p":12.52,"i":"domeno-1415-0.jpg","sock":"GX53","k":4000},{"id":"idealed-id-4100","c":"acc","sub":"bulb","n":"E14 LED SMD 2835 4W","p":6.0,"i":"id-4100.jpg","sock":"E14","k":4000},{"id":"domeno-1714","c":"acc","sub":"bulb","n":"Żarówka E27 A60 Philips 8W 2700K","p":13.12,"i":"domeno-1714-0.jpg","sock":"E27","k":2700},{"id":"domeno-1715","c":"acc","sub":"bulb","n":"Żarówka E27 A60 Philips 8W 4000K","p":13.12,"i":"domeno-1715-0.jpg","sock":"E27","k":4000},{"id":"domeno-1701","c":"acc","sub":"bulb","n":"Żarówka GU10 4.9W 550 lm 3000K Philips","p":14.84,"i":"domeno-1701-0.png","sock":"GU10","k":3000},{"id":"domeno-1702","c":"acc","sub":"bulb","n":"Żarówka GU10 4.9W 550 lm 4000K Philips","p":14.84,"i":"domeno-1702-0.png","sock":"GU10","k":4000},{"id":"domeno-1395","c":"acc","sub":"bulb","n":"Żarówka LED E27 mleczna 10W barwa biała Ciepła 3000K","p":8.44,"i":"domeno-1395-0.jpg","sock":"E27","k":3000},{"id":"idealed-id-2083","c":"acc","sub":"dim","n":"Ściemniacz LED RF 72W mini","p":23.0,"i":"id-2083.png"},{"id":"idealed-id-0232","c":"acc","sub":"dim","n":"Włącznik dotykowy ze ściemniaczem biały 60/100W 12-24V","p":29.0,"i":"id-0232-1.jpg"},{"id":"idealed-id-0231","c":"acc","sub":"dim","n":"Włącznik dotykowy ze ściemniaczem czarny60/100W 12-24V","p":29.0,"i":"id-0231.jpg"},{"id":"idealed-v0300-050","c":"acc","sub":"cable","n":"Przewód głośnikowy CCA 2x0,5mm2 (rolka 100 m)","p":72.0,"i":"v0300-050.jpg"}];
+/* Identyfikatory wariantów Shopify: pozwalają otworzyć koszyk wlaczswiatlo.pl z całą listą (link /cart/wariant:ilość) */
+const WS_VAR = {"domeno-1751":57451374575940,"domeno-1750":57451374346564,"domeno-1249":57451369890116,"domeno-1248":57451369759044,"idealed-id-2700-1m":57412039835972,"idealed-id-2263":57412122149188,"idealed-id-2265":57412113629508,"idealed-id-2264":57412122739012,"idealed-id-2264-50m":57412039344452,"idealed-id-2276":57412033478980,"idealed-id-2235-10m":57412031185220,"idealed-id-2238-10m":57412032725316,"idealed-id-2236-10m":57412031938884,"idealed-id-2296":57412019487044,"idealed-id-2297":57412012867908,"idealed-id-2298-20m":57411999990084,"idealed-id-2266-50m":57412041277764,"idealed-id-2290-20m":57412050649412,"idealed-id-2268-50m":57412043145540,"idealed-id-2292-20m":57412052287812,"idealed-id-2267":57412044259652,"idealed-id-2267-50m":57412045308228,"idealed-id-2291-20m":57412051501380,"idealed-id-2270":57412030267716,"idealed-id-2272":57412031971652,"idealed-id-2272-50m":57412046455108,"idealed-id-2271":57412031119684,"idealed-id-2271-50m":57412045668676,"idealed-id-2363-50m":57412084793668,"idealed-id-2365-50m":57412086530372,"idealed-id-2364":57412088004932,"idealed-id-2364-50m":57412085645636,"idealed-id-2466-20m":57412029251908,"idealed-id-2467-20m":57412030169412,"idealed-id-2380":57412073488708,"idealed-10-0011-20":57412023288132,"idealed-10-0011-30":57412024402244,"idealed-10-0012-10":57412025352516,"idealed-10-0012-20":57412026368324,"idealed-10-0012-30":57412027187524,"idealed-10-0013-10":57412028268868,"idealed-10-0014-10":57412019355972,"idealed-10-0014-20":57412020306244,"idealed-10-0014-30":57412021289284,"idealed-10-0010-30":57412018241860,"idealed-10-0041-20":57412038623556,"idealed-10-0041-30":57412039737668,"idealed-10-0042-20":57412041703748,"idealed-10-0042-30":57412042916164,"idealed-10-0043-10":57412043899204,"idealed-10-0043-20":57412044980548,"idealed-10-0044-20":57412035477828,"idealed-10-0044-30":57412036690244,"idealed-10-0040-20":57412032528708,"idealed-10-0040-30":57412033413444,"idealed-10-0081-20":57412053991748,"idealed-10-0082-10":57412055793988,"idealed-10-0082-20":57412056711492,"idealed-10-0082-30":57412057661764,"idealed-10-0084-30":57412052156740,"idealed-10-0080-10":57412047208772,"idealed-10-0080-20":57412048191812,"idealed-10-0080-30":57412049076548,"idealed-10-0091-20":57412068409668,"idealed-10-0021-10":57412090429764,"idealed-10-0021-20":57412091380036,"idealed-10-0021-30":57412092526916,"idealed-10-0022-10":57412093411652,"idealed-10-0022-20":57412094394692,"idealed-10-0022-30":57412095443268,"idealed-10-0024-20":57412088365380,"idealed-10-0024-30":57412089348420,"idealed-10-0020-10":57412084334916,"idealed-10-0071-10":57412106322244,"idealed-10-0071-20":57412107206980,"idealed-10-0071-30":57412108321092,"idealed-10-0072-10":57412109205828,"idealed-10-0072-20":57412110156100,"idealed-10-0072-30":57412111040836,"idealed-10-0073-20":57412113039684,"idealed-10-0074-10":57412102652228,"idealed-10-0070-20":57412100424004,"idealed-10-0070-30":57412101636420,"idealed-10-0101-20":57412121067844,"idealed-10-0101-30":57412121952580,"idealed-10-0102-10":57412122640708,"idealed-10-0102-20":57412123263300,"idealed-10-0102-30":57412124049732,"idealed-10-0104-10":57412117627204,"idealed-10-0104-20":57412118511940,"idealed-10-0104-30":57412119363908,"idealed-10-0100-10":57412114907460,"idealed-10-0031-10":57412129390916,"idealed-10-0031-20":57412129784132,"idealed-10-0031-30":57412130341188,"idealed-10-0032-10":57412130799940,"idealed-10-0032-20":57412131225924,"idealed-10-0032-30":57412131520836,"idealed-10-0033-10":57412131881284,"idealed-10-0034-10":57412128014660,"idealed-10-0034-20":57412128440644,"idealed-10-0034-30":57412128932164,"idealed-10-0030-10":57412126540100,"idealed-10-0030-20":57412127031620,"idealed-10-0030-30":57412127490372,"idealed-10-0454-10":57412135485764,"idealed-id-3231":57412036264260,"idealed-id-3265":57412136534340,"idealed-id-3341":57412049011012,"idealed-id-3323":57412007788868,"idealed-id-3324":57412081713476,"idealed-id-3325":57412008640836,"idealed-id-3208":57412083056964,"idealed-id-3207":57412083974468,"idealed-id-3253":57412095181124,"idealed-id-3240":57412039672132,"idealed-id-3241":57412040425796,"idealed-id-3245":57412043374916,"idealed-id-3354":57412091478340,"idealed-id-3355":57412101177668,"idealed-id-3262":57412136010052,"idealed-id-3322":57412007100740,"idealed-id-3342":57412049862980,"idealed-id-3327":57412009296196,"idealed-id-3321":57412065100100,"idealed-id-3264":57412136370500,"idealed-id-3236":57412055433540,"idealed-id-3313":57412104159556,"idealed-id-3314":57412080927044,"idealed-id-3315":57412105044292,"idealed-id-3317":57412106453316,"idealed-id-3065":57412129915204,"idealed-id-3067":57412137353540,"idealed-id-3010":57412057170244,"idealed-id-3009":57412052582724,"idealed-id-3011":57412039442756,"idealed-id-3013":57412051632452,"idealed-id-3019":57412080140612,"idealed-id-3014":57412055269700,"idealed-id-3016":57412056285508,"idealed-id-3002":57411999662404,"idealed-id-3036":57412124442948,"idealed-id-3050":57412136960324,"idealed-id-3051":57412137124164,"idealed-id-3052":57412137189700,"idealed-id-3053":57412137255236,"idealed-id-3054":57412005560644,"idealed-id-3042":57412107141444,"idealed-id-3043":57412107960644,"idealed-id-3039":57412006510916,"idealed-id-3040":57412038590788,"idealed-id-3041":57412079157572,"idealed-id-3004":57412001595716,"idealed-zndr-6w":57412047307076,"idealed-zndr-30w":57412048814404,"emibig-7330":57418908467524,"emibig-7333":57418910761284,"emibig-7331":57418909253956,"emibig-7334":57418911547716,"emibig-7336":57418913546564,"emibig-7332":57418910007620,"emibig-7335":57418912497988,"emibig-7337":57418914464068,"emibig-8539":57418910105924,"emibig-8538":57418909155652,"emibig-7848":57418908533060,"emibig-7846":57418906304836,"emibig-8540":57418910826820,"emibig-8542":57418912530756,"emibig-8541":57418911809860,"emibig-7847":57418907353412,"emibig-8543":57418913415492,"emibig-7849":57418909614404,"emibig-7800":57418926358852,"emibig-7806":57418928357700,"emibig-7804":57418927669572,"emibig-7805":57418927997252,"emibig-7802":57418926883140,"emibig-7803":57418927309124,"emibig-7543":57418917609796,"emibig-8545":57418915086660,"emibig-8548":57418917871940,"emibig-8544":57418914300228,"emibig-7545":57418919313732,"emibig-8546":57418915938628,"emibig-8549":57418918625604,"emibig-7547":57418921017668,"emibig-7549":57418922492228,"emibig-7544":57418918494532,"emibig-8547":57418916790596,"emibig-7546":57418920132932,"emibig-7548":57418921771332,"emibig-7550":57418923180356,"emibig-7647":57418924196164,"emibig-7650":57418925998404,"emibig-7651":57418872881476,"emibig-7656":57418877927748,"emibig-7657":57418878878020,"emibig-7652":57418873962820,"emibig-7648":57418924753220,"emibig-7649":57418925375812,"emibig-7653":57418874913092,"emibig-7655":57418876977476,"emibig-3423":57418870849860,"emibig-8382":57418895130948,"emibig-8379":57418892935492,"emibig-3424":57418872848708,"emibig-5549":57418898014532,"emibig-5541":57418891592004,"emibig-5537":57418888020292,"emibig-5545":57418894672196,"emibig-3962":57418875830596,"emibig-3963":57418876682564,"emibig-7407":57418923573572,"emibig-8245":57418900701508,"emibig-8246":57418901356868,"emibig-8249":57418903519556,"emibig-8247":57418902044996,"emibig-8248":57418902700356,"emibig-3537":57418894049604,"domeno-411":57451367924036,"idealed-id-4726":57412108353860,"idealed-id-4724-02":57412103897412,"idealed-id-4724-01":57412103110980,"idealed-id-4727":57412106387780,"idealed-id-4600-00":57412097605956,"idealed-id-4600-01":57412098621764,"idealed-id-4601-00":57412099539268,"idealed-id-4601-01":57412100489540,"idealed-id-4602-00":57412101701956,"idealed-id-4602-01":57412102586692,"idealed-id-4620-00":57412103569732,"idealed-id-4761":57412077912388,"idealed-id-4751":57412076896580,"idealed-id-4762":57412079878468,"idealed-id-4752":57412078928196,"idealed-id-4764":57412082041156,"idealed-id-4754":57412080992580,"idealed-id-4711":57412069720388,"idealed-id-4701":57412068606276,"idealed-id-4712":57412071653700,"idealed-id-4702":57412070736196,"idealed-id-4704":57412072669508,"idealed-id-4715":57412075913540,"idealed-id-4705":57412074963268,"idealed-id-4723":57412094263620,"idealed-id-4733":57412027777348,"idealed-id-1068":57412120969540,"idealed-id-1016":57412073521476,"idealed-id-1017":57412074406212,"idealed-id-1015":57412072702276,"idealed-id-1005":57412118872388,"idealed-id-1006":57412119626052,"idealed-id-1066":57412121657668,"idealed-id-1067":57412122280260,"idealed-id-1010":57412059464004,"idealed-id-1011":57412060414276,"idealed-id-1012":57412061495620,"idealed-id-1013":57412062445892,"idealed-id-1001":57412115824964,"idealed-id-1002":57412116513092,"idealed-id-1000":57412115104068,"idealed-id-1065":57412032463172,"idealed-id-1069":57412120346948,"idealed-id-1064":57412031480132,"idealed-id-1070":57412072997188,"idealed-id-1071":57412074012996,"idealed-id-1072":57412075061572,"idealed-id-1003":57412117365060,"idealed-id-1004":57412118118724,"idealed-id-1081":57412026007876,"idealed-id-1079":57412066083140,"idealed-id-1025":57412002709828,"idealed-id-1021":57412135289156,"idealed-id-1020":57412135059780,"domeno-1087":57451382767940,"idealed-id-9073":57412064674116,"idealed-id-9067":57412021485892,"idealed-id-9071-nw":57412109828420,"idealed-id-9072-nw":57412110745924,"idealed-id-9071":57412018635076,"idealed-id-9060":57412016898372,"idealed-id-9062":57412017848644,"idealed-id-9065":57412020502852,"candellux-21-54036":57466267926852,"domeno-533":57451382866244,"domeno-1334":57451354194244,"domeno-1335":57451354325316,"domeno-1332":57451380769092,"domeno-359":57451363303748,"domeno-358":57451363074372,"domeno-360":57451363565892,"domeno-1333":57451380932932,"domeno-365":57451364057412,"domeno-364":57451363828036,"domeno-367":57451364614468,"domeno-366":57451364286788,"domeno-369":57451365040452,"domeno-368":57451364811076,"domeno-1053":57451379589444,"domeno-1054":57451379786052,"domeno-1375":57451357798724,"domeno-1373":57451357438276,"domeno-1374":57451357602116,"domeno-1372":57451357274436,"domeno-598":57451354718532,"domeno-1243":57451369136452,"domeno-1244":57451369300292,"domeno-1250":57451370053956,"domeno-601":57451355308356,"domeno-1657":57451365859652,"domeno-1658":57451366056260,"domeno-1640":57451363762500,"emibig-7477":57418891952452,"emibig-7783":57418917019972,"emibig-8046":57418923016516,"emibig-7478":57418892771652,"emibig-7479":57418893787460,"emibig-6845":57418908696900,"emibig-6846":57418909483332,"emibig-6844":57418908008772,"emibig-5552":57418900439364,"emibig-5544":57418893885764,"emibig-5540":57418890740036,"emibig-5548":57418896933188,"emibig-6169":57418874159428,"emibig-6168":57418873372996,"emibig-8252":57418905551172,"emibig-8254":57418906960196,"emibig-8250":57418904109380,"emibig-8253":57418906272068,"emibig-8251":57418904797508,"emibig-7688":57418902470980,"emibig-7690":57418904502596,"emibig-7689":57418903617860,"emibig-7659":57418882187588,"emibig-7660":57418883039556,"emibig-7661":57418884284740,"emibig-7663":57418885824836,"emibig-7664":57418886644036,"emibig-7662":57418885005636,"emibig-7922":57418892247364,"emibig-7932":57418899390788,"idealed-12-0011-01":57412099768644,"idealed-12-0011-00":57412100391236,"idealed-12-0012-00":57412101931332,"idealed-12-0013-00":57412103274820,"idealed-12-0014-01":57412098392388,"idealed-12-0014-00":57412099047748,"idealed-12-0151-00":57412003299652,"idealed-12-0153-00":57412004839748,"idealed-12-0154-00":57412002480452,"idealed-12-0041-01":57412011655492,"idealed-12-0041-00":57412012310852,"idealed-12-0042-01":57412013031748,"idealed-12-0042-00":57412013752644,"idealed-12-0043-01":57412014539076,"idealed-12-0043-00":57412015194436,"idealed-12-0044-01":57412010049860,"idealed-12-0044-00":57412010869060,"idealed-12-0051-01":57412020764996,"idealed-12-0051-00":57412015817028,"idealed-12-0052-01":57412021354820,"idealed-12-0052-00":57412014997828,"idealed-12-0053-01":57412022272324,"idealed-12-0054-01":57412019159364,"idealed-12-0054-00":57412019913028,"idealed-12-0074-00":57412033544516,"idealed-12-0944-01":57412036559172,"idealed-12-0954-01":57412037280068,"idealed-12-0081-01":57412060512580,"idealed-12-0081-00":57412061528388,"idealed-12-0084-01":57412058972484,"idealed-12-0084-00":57412059758916,"idealed-12-0091-01":57412069916996,"idealed-12-0091-00":57412070605124,"idealed-12-0092-01":57412071227716,"idealed-12-0092-00":57412071948612,"idealed-12-0093-01":57412072636740,"idealed-12-0093-00":57412073390404,"idealed-12-0094-01":57412068278596,"idealed-12-0094-00":57412069097796,"idealed-13-0110-02":57412012507460,"idealed-13-0120-02":57412130111812,"idealed-13-0140-02":57412131160388,"idealed-13-0160-02":57412132241732,"idealed-13-0170-02":57412132569412,"domeno-1326":57451379818820,"domeno-1327":57451379949892,"idealed-id-0180":57412021682500,"idealed-id-0115":57412085055812,"idealed-id-0148":57412065657156,"idealed-id-0114":57412084236612,"idealed-id-0149":57412111958340,"idealed-id-0182":57412023091524,"idealed-id-0123":57412048617796,"idealed-id-0146":57412064313668,"idealed-id-0113":57412083482948,"idealed-id-0155":57412100325700,"domeno-1328":57451380080964,"idealed-id-0147":57412064969028,"domeno-1416":57451363041604,"domeno-1415":57451362910532,"idealed-id-4100":57412108878148,"domeno-1714":57451368874308,"domeno-1715":57451369070916,"domeno-1701":57451368284484,"domeno-1702":57451368448324,"domeno-1395":57451361141060,"idealed-id-2083":57412104651076,"idealed-id-0232":57412077486404,"idealed-id-0231":57412093149508,"idealed-v0300-050":57412102324548};
+const WS_BY_ID = Object.fromEntries(WS.concat(WS_ACC).map(p => [p.id, p]));
 const PCAT = { pendant: 'Lampy wiszące', plafon: 'Plafony LED', spot: 'Oczka sufitowe', sconce: 'Kinkiety', floorlamp: 'Lampy podłogowe', tape: 'Taśmy LED', profile: 'Profile LED', psu: 'Zasilacze LED' };
 const PDEF = { pendant: 'emibig-3962', plafon: 'idealed-id-4601-00', spot: 'idealed-id-1010', sconce: 'domeno-1374', floorlamp: 'emibig-7477', tape: 'domeno-1248', profile: 'idealed-10-0011-20', psu: 'idealed-id-3325' };
 for (const [c, id] of Object.entries(PDEF)) if (!WS_BY_ID[id]) PDEF[c] = (WS.find(p => p.c === c) || {}).id;
@@ -697,6 +984,12 @@ T('plafon', { cat: 'Oświetlenie (wlaczswiatlo.pl)', name: 'Plafon LED', aliases
 T('spot', { cat: 'Oświetlenie (wlaczswiatlo.pl)', name: 'Oczko sufitowe', aliases: ['oczko', 'spot', 'oczka', 'halogen', 'oprawa wpuszczana'], mount: 'ceiling', params: { prod: PRD('spot') }, foot: () => [120, 120], build: buildSpot, desc: 'Oprawa sufitowa z wlaczswiatlo.pl.' });
 T('sconce', { cat: 'Oświetlenie (wlaczswiatlo.pl)', name: 'Kinkiet', aliases: ['kinkiet', 'kinkiety', 'lampa nad lustro', 'lampa scienna'], mount: 'wall', params: { prod: PRD('sconce'), y: R_(1900, 1200, 2400, 10, 'Wysokość montażu') }, foot: p => [sconceLen(p), 100], build: buildSconce, flat: true, desc: 'Kinkiet z wlaczswiatlo.pl.' });
 T('shelf', { cat: 'Ogólne', name: 'Półka ścienna', aliases: ['polka', 'polki', 'polke'], mount: 'wall', price: 300, params: { w: R_(800, 300, 2000, 10, 'Długość'), y: R_(1300, 300, 2200, 10, 'Wysokość') }, foot: p => [p.w, 220], build: buildShelf, flat: true, desc: 'Półka ścienna.' });
+// --- podstawowe meble (dodatkowe)
+T('chair', { cat: 'Salon', name: 'Krzesło', aliases: ['krzeslo', 'krzesla', 'krzeslo jadalniane'], mount: 'floor', price: 450, params: { w: R_(450, 400, 550, 10, 'Szerokość') }, foot: () => [460, 520], build: buildChair, desc: 'Krzesło tapicerowane na drewnianych nogach.' });
+T('sidetable', { cat: 'Salon', name: 'Stolik boczny', aliases: ['stolik boczny', 'stolika bocznego', 'stolik pomocniczy', 'stoliczek'], mount: 'floor', price: 380, params: { d: R_(450, 300, 700, 10, 'Średnica'), h: R_(520, 400, 700, 10, 'Wysokość') }, foot: p => [p.d, p.d], build: buildSideTable, desc: 'Okrągły stolik pomocniczy przy sofie lub fotelu.' });
+T('pouf', { cat: 'Salon', name: 'Pufa', aliases: ['pufa', 'pufe', 'puf', 'podnozek'], mount: 'floor', price: 320, params: { d: R_(450, 350, 700, 10, 'Średnica') }, foot: p => [p.d, p.d], build: buildPouf, desc: 'Okrągła pufa tapicerowana.' });
+T('nightstand', { cat: 'Sypialnia', name: 'Szafka nocna', aliases: ['szafka nocna', 'szafke nocna', 'szafki nocne', 'szafki nocnej', 'stolik nocny', 'szafeczka nocna', 'szafeczke nocna'], mount: 'wall', price: 420, params: { w: R_(450, 350, 700, 10, 'Szerokość'), h: R_(500, 400, 700, 10, 'Wysokość'), lamp: SEL('tak', ['tak', 'nie'], 'Lampka') }, foot: p => [p.w, 400], build: buildNightstand, desc: 'Szafka nocna z szufladą na nóżkach.' });
+T('bench', { cat: 'Przedpokój', name: 'Ławka', aliases: ['lawka', 'lawke', 'siedzisko'], mount: 'wall', price: 650, params: { w: R_(1000, 600, 2000, 10, 'Długość') }, foot: p => [p.w, 400], build: buildBench, desc: 'Ławka z tapicerowanym siedziskiem.' });
 
 const WALLS = ['back', 'right', 'front', 'left'];
 const WALL_PL = { back: 'górna', right: 'prawa', front: 'dolna', left: 'lewa', floor: 'podłoga', ceiling: 'sufit' };
@@ -1030,7 +1323,7 @@ function applyStyle(st) {
   Object.assign(S.mat, s.mat);
   for (const r of S.rooms) { if (ROOM_TYPES[r.type].dry && r.type !== 'kuchnia' && r.type !== 'przedpokoj') { r.floor = s.floor; r.walls = s.walls; } else if (!ROOM_TYPES[r.type].dry) { r.floor = s.bath[0]; r.walls = s.bath[1]; } }
 }
-function freshState() { return { name: 'Moje mieszkanie', H: 2650, T: 120, mat: { metal: 'czarny', wood: 'dab', textile: 'len', ceramic: 'biala-mat', glass: 'bezbarwne' }, light: { temp: 3000, power: 1 }, prices: {}, custom: [], ledCfg: { tape: PDEF.tape, profile: PDEF.profile, reserve: 10, margin: 20 }, rooms: [], items: [] }; }
+function freshState() { return { name: 'Moje mieszkanie', H: 2650, T: 120, mat: { metal: 'czarny', wood: 'dab', textile: 'len', ceramic: 'biala-mat', glass: 'bezbarwne' }, light: { temp: 3000, power: 1 }, prices: {}, custom: [], ledCfg: { tape: PDEF.tape, profile: PDEF.profile, reserve: 10, margin: 20 }, shop: { done: {}, cable: true, opt: false }, rooms: [], items: [] }; }
 
 function sanitize(raw) {
   const s = freshState(); if (!raw || typeof raw !== 'object') return s;
@@ -1048,6 +1341,7 @@ function sanitize(raw) {
   try {
   if (raw.prices && typeof raw.prices === 'object') for (const [k, v] of Object.entries(raw.prices)) if ((SURF[k] || TYPES[k] || prodById(k)) && Number.isFinite(+v)) s.prices[k] = clamp(+v, 0, 1e6);
   const lc = raw.ledCfg || {}; s.ledCfg = { tape: validProd(lc.tape, 'tape') ? lc.tape : PDEF.tape, profile: lc.profile === '' ? '' : validProd(lc.profile, 'profile') ? lc.profile : PDEF.profile, reserve: Number.isFinite(+lc.reserve) ? clamp(+lc.reserve, 0, 50) : 10, margin: Number.isFinite(+lc.margin) ? clamp(+lc.margin, 0, 50) : 20 };
+  const sh = raw.shop || {}; s.shop = { done: Object.fromEntries(Object.keys(sh.done && typeof sh.done === 'object' ? sh.done : {}).filter(k => /^[a-z0-9-]{1,130}$/i.test(k)).slice(0, 800).map(k => [k, true])), cable: sh.cable !== false, opt: !!sh.opt };
   const idMap = {};
   for (const r of Array.isArray(raw.rooms) ? raw.rooms.slice(0, 40) : []) {
     if (!r || !ROOM_TYPES[r.type]) continue; const rt = ROOM_TYPES[r.type];
@@ -1093,26 +1387,6 @@ function buildWindow(p) {
   if (p.y > 100) g.add(box(p.w + 60, 25, T / 2 + 60, FIX.white, 0, p.y - 12, (T / 2 + 60) / 2 - T / 2 + 10));
   return g;
 }
-function buildSofa(p, c) {
-  const g = new THREE.Group(), m = c.M.textile, w = p.w, d = p.depth, arm = 160;
-  g.add(box(w, 200, d, m, 0, 200, d / 2));
-  for (const x of [-w / 2 + 60, w / 2 - 60]) for (const z of [60, d - 60]) g.add(at(cyl(18, 100, c.M.metal, 8), x, 50, z));
-  g.add(box(w, 420, 220, m, 0, 300 + 210, 110));
-  g.add(box(arm, 300, d, m, -w / 2 + arm / 2, 300 + 150, d / 2), box(arm, 300, d, m, w / 2 - arm / 2, 300 + 150, d / 2));
-  const n = w > 2100 ? 3 : 2, cw = (w - 2 * arm) / n;
-  for (let i = 0; i < n; i++) { const x = -w / 2 + arm + cw * (i + .5); g.add(box(cw - 14, 130, d - 260, m, x, 365, 240 + (d - 260) / 2)); g.add(box(cw - 30, 380, 140, m, x, 540, 290)); }
-  if (p.shape !== 'prosta') { const sgn = p.shape === 'narożna lewa' ? -1 : 1, cwid = Math.min(900, w * .4);
-    const x = sgn * (w / 2 - cwid / 2); g.add(box(cwid, 200, 1650 - d, m, x, 200, d + (1650 - d) / 2), box(cwid - 2 * 15, 130, 1650 - d, m, x, 365, d + (1650 - d) / 2));
-    g.add(box(arm, 300, 1650 - d, m, sgn * (w / 2 - arm / 2), 450, d + (1650 - d) / 2)); }
-  return g;
-}
-function buildArmchair(p, c) { const g = new THREE.Group(), m = c.M.textile, w = p.w;
-  g.add(box(w, 260, w, m, 0, 230, w / 2), box(w, 420, 180, m, 0, 560, 90), box(130, 280, w, m, -w / 2 + 65, 500, w / 2), box(130, 280, w, m, w / 2 - 65, 500, w / 2));
-  for (const x of [-w / 2 + 60, w / 2 - 60]) for (const z of [60, w - 60]) g.add(at(cyl(16, 100, c.M.wood, 8), x, 50, z)); return g; }
-function buildCoffee(p, c) { const g = new THREE.Group(), h = 400;
-  if (p.shape === 'okrągły') { g.add(at(cyl(p.w / 2, 30, c.M.wood, 40), 0, h - 15, p.w / 2), at(cyl(40, h - 30, c.M.metal, 12), 0, (h - 30) / 2, p.w / 2), at(cyl(220, 15, c.M.metal, 30), 0, 8, p.w / 2)); }
-  else { g.add(box(p.w, 30, p.depth, c.M.wood, 0, h - 15, p.depth / 2)); for (const x of [-p.w / 2 + 50, p.w / 2 - 50]) for (const z of [50, p.depth - 50]) g.add(at(cyl(14, h - 30, c.M.metal, 8), x, (h - 30) / 2, z)); g.add(box(p.w - 100, 20, p.depth - 100, c.M.wood, 0, 130, p.depth / 2)); }
-  return g; }
 function buildTv(p, c) { const g = new THREE.Group(), h = 450;
   g.add(box(p.w, h, 420, c.M.wood, 0, 200 + h / 2, 210));
   for (let i = 1; i < 3; i++) g.add(box(4, h - 20, 4, FIX.dark, -p.w / 2 + p.w * i / 3, 200 + h / 2, 421));
@@ -1134,9 +1408,104 @@ function buildSideboard(p, c) { const g = new THREE.Group(), h = p.h;
 function buildRug(p, c) { const g = new THREE.Group(); const m = c.M.rug;
   const r = box(p.w, 10, p.depth, m, 0, 5, p.depth / 2); r.userData.noCast = true; g.add(r);
   const b = box(p.w - 160, 11, p.depth - 160, c.M.textile, 0, 5.5, p.depth / 2); b.userData.noCast = true; b.material = c.M.rugInner; g.add(b); return g; }
-function chair(c, x, z, ry) { const g = new THREE.Group(); g.add(box(440, 40, 440, c.M.wood, 0, 450, 0), box(440, 420, 30, c.M.wood, 0, 680, -205));
-  for (const a of [-180, 180]) for (const b of [-180, 180]) g.add(at(cyl(14, 450, c.M.metal, 8), a, 225, b));
-  g.position.set(mm(x), 0, mm(z)); g.rotation.y = ry; return g; }
+/* ---- meble podstawowe v2: zaokrąglone bryły, nóżki, poduchy ---- */
+function rbox(w, h, d, r, mat, x, y, z, seg = 3) {
+  const W = mm(w), Hh = mm(h), D = mm(d), R = Math.min(mm(r), W / 2 - 1e-4, Hh / 2 - 1e-4, D / 2 - 1e-4);
+  const g = new RoundedBoxGeometry(W, Hh, D, seg, Math.max(R, 1e-4)), uv = g.attributes.uv, nr = g.attributes.normal;
+  for (let i = 0; i < uv.count; i++) { const ax = Math.abs(nr.getX(i)), ay = Math.abs(nr.getY(i)), az = Math.abs(nr.getZ(i));
+    const [su, sv] = ax >= ay && ax >= az ? [D, Hh] : ay >= az ? [W, D] : [W, Hh]; uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv); }
+  const m = new THREE.Mesh(g, mat); m.position.set(mm(x), mm(y), mm(z)); return m;
+}
+const leg = (c, x, z, h, r = 16, mat) => at(cyl(r, h, mat || c.M.wood, 10, r * .7), x, h / 2, z);
+function buildSofa(p, c) {
+  const g = new THREE.Group(), m = c.M.textile, w = p.w, d = p.depth, arm = 150, base = 120, legH = 110;
+  for (const x of [-w / 2 + 70, w / 2 - 70]) for (const z of [70, d - 70]) g.add(leg(c, x, z, legH, 14, c.M.metal));
+  g.add(rbox(w, 180, d, 30, m, 0, legH + 90, d / 2));                                   // rama
+  g.add(rbox(w - 2 * arm + 20, 330, 200, 60, m, 0, legH + 180 + 150, 110));             // oparcie
+  for (const s of [-1, 1]) g.add(rbox(arm, 330, d, 60, m, s * (w / 2 - arm / 2), legH + 165, d / 2)); // boki
+  const n = w > 2100 ? 3 : 2, cw = (w - 2 * arm) / n;
+  for (let i = 0; i < n; i++) { const x = -w / 2 + arm + cw * (i + .5);
+    g.add(rbox(cw - 12, 150, d - 230, 55, m, x, legH + 180 + 70, 220 + (d - 230) / 2));   // siedziska
+    const bc = rbox(cw - 30, 420, 170, 75, m, x, legH + 180 + 150 + 170, 270); bc.rotation.x = -.16; g.add(bc); } // poduchy oparcia
+  if (p.shape !== 'prosta') { const sgn = p.shape === 'narożna lewa' ? -1 : 1, cwid = Math.min(900, w * .4), L = 1650 - d, x = sgn * (w / 2 - cwid / 2);
+    g.add(rbox(cwid, 180, L + 40, 30, m, x, legH + 90, d + L / 2 - 20), rbox(cwid - 2 * 20 - arm, 150, L, 55, m, x - sgn * arm / 2, legH + 180 + 70, d + L / 2 - 10));
+    g.add(rbox(arm, 330, L + 40, 60, m, sgn * (w / 2 - arm / 2), legH + 165, d + L / 2 - 20));
+    g.add(leg(c, x, d + L - 70, legH, 14, c.M.metal), leg(c, sgn * (w / 2 - 70), d + L - 70, legH, 14, c.M.metal)); }
+  // dwie poduszki dekoracyjne
+  for (const s of [-1, 1]) { const pl = rbox(420, 400, 130, 60, FIX.mattress, s * (w / 2 - arm - 260), legH + 180 + 150 + 120, 330); pl.rotation.set(-.22, s * .12, 0); g.add(pl); }
+  return g;
+}
+function buildArmchair(p, c) {
+  const g = new THREE.Group(), m = c.M.textile, w = p.w, legH = 140;
+  for (const x of [-w / 2 + 70, w / 2 - 70]) for (const z of [70, w - 70]) g.add(leg(c, x, z, legH, 16));
+  g.add(rbox(w, 160, w, 40, m, 0, legH + 80, w / 2), rbox(w - 220, 130, w - 220, 50, m, 0, legH + 160 + 55, w / 2 + 70));
+  const back = rbox(w, 460, 170, 70, m, 0, legH + 160 + 230, 95); back.rotation.x = -.12; g.add(back);
+  for (const s of [-1, 1]) g.add(rbox(120, 300, w - 40, 55, m, s * (w / 2 - 60), legH + 160 + 120, w / 2 + 10));
+  return g;
+}
+function buildCoffee(p, c) {
+  const g = new THREE.Group(), h = 400;
+  if (p.shape === 'okrągły') { g.add(at(cyl(p.w / 2, 30, c.M.wood, 48), 0, h - 15, p.w / 2), at(cyl(p.w / 2 - 60, 20, c.M.wood, 40), 0, 120, p.w / 2));
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3; g.add(leg(c, Math.cos(a) * (p.w / 2 - 70), p.w / 2 + Math.sin(a) * (p.w / 2 - 70), h - 30, 18)); } }
+  else { g.add(rbox(p.w, 34, p.depth, 14, c.M.wood, 0, h - 17, p.depth / 2), rbox(p.w - 140, 18, p.depth - 140, 6, c.M.wood, 0, 140, p.depth / 2));
+    for (const x of [-p.w / 2 + 60, p.w / 2 - 60]) for (const z of [60, p.depth - 60]) g.add(leg(c, x, z, h - 34, 18)); }
+  return g;
+}
+function chair(c, x, z, ry) {
+  const g = new THREE.Group();
+  g.add(rbox(440, 45, 430, 18, c.M.textile, 0, 452, 10), rbox(420, 30, 420, 10, c.M.wood, 0, 418, 10));
+  const b = rbox(420, 300, 28, 12, c.M.wood, 0, 700, -195); b.rotation.x = .1; g.add(b);
+  for (const a of [-170, 170]) for (const s of [-170, 170]) { const l = at(cyl(15, 420, c.M.wood, 8, 11), a, 205, s + 10, s < 0 ? -.05 : .05, 0, a < 0 ? .04 : -.04); g.add(l); }
+  for (const a of [-170, 170]) g.add(at(cyl(13, 330, c.M.wood, 8), a, 590, -185, .1));
+  g.position.set(mm(x), 0, mm(z)); g.rotation.y = ry; return g;
+}
+function buildChair(p, c) { const g = new THREE.Group(); g.add(chair(c, 0, 230, 0)); return g; }
+function buildBed(p, c) {
+  const g = new THREE.Group(), bw = +p.size * 10, L = 2050, m = c.M.textile, legH = 80;
+  for (const x of [-bw / 2 - 10, bw / 2 + 10]) for (const z of [140, L - 10]) g.add(leg(c, x, z, legH, 20));
+  g.add(rbox(bw + 80, 260, L, 40, m, 0, legH + 130, L / 2 + 40));                                   // rama tapicerowana
+  g.add(rbox(bw, 220, L - 80, 60, FIX.mattress, 0, legH + 260 + 100, L / 2 + 70));                    // materac
+  g.add(rbox(bw + 50, 70, L * .66, 30, c.M.rug, 0, legH + 260 + 200 + 20, L * .66 + 40));            // kołdra
+  g.add(rbox(bw + 52, 40, 260, 18, FIX.mattress, 0, legH + 260 + 200 + 50, L * .34 + 40 + 130));     // wywinięcie
+  for (const x of (bw > 1100 ? [-bw / 4, bw / 4] : [0])) { const pw = rbox(Math.min(620, bw / 2 - 60), 150, 400, 70, FIX.mattress, x, legH + 260 + 200 + 70, 300); pw.rotation.x = -.35; g.add(pw); }
+  g.add(rbox(bw + 140, 1100, 100, 40, m, 0, 550, 50));                                                // zagłówek
+  for (let i = 0; i < Math.round((bw + 100) / 260); i++) g.add(box(4, 760, 4, FIX.dark, -bw / 2 - 50 + (i + .5) * (bw + 100) / Math.round((bw + 100) / 260), 650, 101));
+  if (p.stands === 'tak') for (const s of [-1, 1]) g.add(nightstand(c, s * (bw / 2 + 70 + 250), 450, 500, true));
+  return g;
+}
+function nightstand(c, x, w, h, lamp) {
+  const g = new THREE.Group(), d = 400;
+  for (const lx of [-w / 2 + 40, w / 2 - 40]) for (const z of [40, d - 40]) g.add(leg(c, lx, z, 150, 12, c.M.metal));
+  g.add(rbox(w, h - 150, d, 14, c.M.wood, 0, 150 + (h - 150) / 2, d / 2), box(w - 40, 4, 4, FIX.dark, 0, 150 + (h - 150) * .55, d + 1), box(90, 10, 14, c.M.metal, 0, 150 + (h - 150) * .78, d + 6));
+  if (lamp) { g.add(at(cyl(60, 20, c.M.metal, 20), 0, h + 10, 200), at(cyl(10, 240, c.M.metal, 8), 0, h + 140, 200), at(cyl(110, 170, FIX.shade, 24, 80), 0, h + 300, 200)); }
+  g.position.x = mm(x); return g;
+}
+function buildNightstand(p, c) { const g = new THREE.Group(); g.add(nightstand(c, 0, p.w, p.h, p.lamp === 'tak')); return g; }
+function buildPouf(p, c) { const g = new THREE.Group(), r = p.d / 2;
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(mm(r), mm(r), mm(380), 36), c.M.textile); s.position.set(0, mm(190), mm(r)); g.add(s);
+  const t = new THREE.Mesh(new THREE.TorusGeometry(mm(r - 30), mm(30), 10, 36), c.M.textile); t.rotation.x = H90; t.position.set(0, mm(380), mm(r)); g.add(t);
+  g.add(at(cyl(r - 30, 30, c.M.textile, 36), 0, 395, r)); return g; }
+function buildBench(p, c) { const g = new THREE.Group(), d = 380;
+  g.add(rbox(p.w, 50, d, 16, c.M.textile, 0, 455, d / 2 + 20), rbox(p.w, 30, d, 8, c.M.wood, 0, 415, d / 2 + 20), rbox(p.w - 40, 20, d - 60, 6, c.M.wood, 0, 140, d / 2 + 20));
+  for (const x of [-p.w / 2 + 50, p.w / 2 - 50]) for (const z of [70, d - 30]) g.add(leg(c, x, z, 400, 15, c.M.metal));
+  return g; }
+function buildSideTable(p, c) { const g = new THREE.Group(), r = p.d / 2;
+  g.add(at(cyl(r, 24, c.M.wood, 40), 0, p.h - 12, r), at(cyl(14, p.h - 24, c.M.metal, 10), 0, (p.h - 24) / 2, r), at(cyl(r * .6, 14, c.M.metal, 30), 0, 7, r));
+  return g; }
+function buildDesk(p, c) {
+  const g = new THREE.Group(), d = p.depth;
+  g.add(rbox(p.w, 30, d, 8, c.M.wood, 0, 735, d / 2));
+  for (const x of [-p.w / 2 + 40, p.w / 2 - 40]) { g.add(box(40, 720, 40, c.M.metal, x, 360, 50), box(40, 720, 40, c.M.metal, x, 360, d - 50), box(40, 40, d - 100, c.M.metal, x, 40, d / 2)); }
+  g.add(rbox(380, 150, d - 80, 8, c.M.wood, p.w / 2 - 260, 640, d / 2));                         // szuflada
+  g.add(box(520, 320, 25, FIX.black, 0, 1010, 120), box(510, 300, 2, FIX.screen, 0, 1010, 133), box(60, 220, 60, c.M.metal, 0, 850, 110), box(220, 10, 160, c.M.metal, 0, 755, 110));
+  g.add(box(420, 15, 140, FIX.dark, 0, 758, 330));                                                // klawiatura
+  const ch = new THREE.Group();
+  ch.add(rbox(480, 80, 470, 30, c.M.textile, 0, 480, 0), rbox(450, 520, 80, 35, c.M.textile, 0, 820, 230), at(cyl(22, 360, c.M.metal, 8), 0, 260, 0));
+  for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5, b = new THREE.Group(); b.add(box(300, 30, 40, c.M.metal, 150, 60, 0)); b.rotation.y = a; ch.add(b); ch.add(sphere(28, FIX.dark, Math.cos(a) * 300, 28, -Math.sin(a) * 300, 8)); }
+  for (const s of [-1, 1]) ch.add(box(40, 30, 280, c.M.metal, s * 250, 660, 40));
+  ch.position.set(0, 0, mm(d + 250)); ch.rotation.y = Math.PI; g.add(ch);
+  return g;
+}
 function buildDining(p, c) { const g = new THREE.Group(), h = 750, d = p.depth, zc = d / 2 + 450;
   if (p.shape === 'okrągły') { g.add(at(cyl(p.w / 2, 35, c.M.wood, 48), 0, h - 17, zc), at(cyl(50, h - 35, c.M.metal, 12), 0, (h - 35) / 2, zc), at(cyl(250, 15, c.M.metal, 30), 0, 8, zc)); }
   else { g.add(box(p.w, 35, d, c.M.wood, 0, h - 17, zc)); for (const x of [-p.w / 2 + 70, p.w / 2 - 70]) for (const z of [zc - d / 2 + 70, zc + d / 2 - 70]) g.add(box(60, h - 35, 60, c.M.wood, x, (h - 35) / 2, z)); }
@@ -1171,24 +1540,12 @@ function buildIsland(p, c) { const g = new THREE.Group(), d = p.depth, zc = d / 
   g.add(box(p.w, 860, d, c.M.wood, 0, 430, zc), box(p.w + 60, 40, d + (p.stools !== '0' ? 300 : 40), FIX.stone, 0, 880, zc + (p.stools !== '0' ? 130 : 0)));
   const n = +p.stools; for (let i = 0; i < n; i++) { const x = -p.w / 2 + p.w * (i + .5) / n; g.add(at(cyl(180, 50, c.M.textile, 20), x, 650, d + 320), at(cyl(20, 630, c.M.metal, 8), x, 315, d + 320), at(cyl(160, 12, c.M.metal, 20), x, 6, d + 320)); }
   return g; }
-function buildBed(p, c) { const g = new THREE.Group(), bw = +p.size * 10, L = 2050, m = c.M.textile;
-  g.add(box(bw + 80, 300, L, m, 0, 150 + 40, L / 2 + 40), box(bw, 230, L - 60, FIX.mattress, 0, 300 + 40 + 115, L / 2 + 60));
-  g.add(box(bw + 40, 70, L * .68, c.M.rug, 0, 570 + 35, L * .66 + 40));
-  for (const x of (bw > 1100 ? [-bw / 4, bw / 4] : [0])) g.add(box(Math.min(600, bw / 2 - 60), 140, 380, FIX.mattress, x, 640, 260));
-  g.add(box(bw + 120, 1150, 90, m, 0, 575, 45));
-  if (p.stands === 'tak') for (const s of [-1, 1]) { const x = s * (bw / 2 + 60 + 260); g.add(box(450, 480, 400, c.M.wood, x, 240 + 60, 200)); g.add(at(cyl(90, 220, FIX.shade, 16, 60), x, 700, 200)); }
-  return g; }
 function buildWardrobe(p, c) { const g = new THREE.Group(), fm = p.front === 'lustro' ? FIX.mirror : p.front === 'biały' ? woodMat('lakier-bialy') : c.M.wood;
   g.add(box(p.w, p.h, p.depth - 20, c.M.wood, 0, p.h / 2, (p.depth - 20) / 2), box(p.w - 20, p.h - 120, 20, fm, 0, (p.h + 100) / 2, p.depth - 10));
   const n = p.doors === 'przesuwne' ? Math.max(2, Math.round(p.w / 1000)) : Math.max(2, Math.round(p.w / 500));
   for (let i = 1; i < n; i++) g.add(box(6, p.h - 120, 6, FIX.dark, -p.w / 2 + p.w * i / n, (p.h + 100) / 2, p.depth + 2));
   if (p.doors === 'skrzydłowe') for (let i = 0; i < n; i++) g.add(box(14, 300, 18, c.M.metal, -p.w / 2 + p.w * (i + (i % 2 ? .12 : .88)) / n, 1100, p.depth + 10));
   return g; }
-function buildDesk(p, c) { const g = new THREE.Group(), d = p.depth;
-  g.add(box(p.w, 30, d, c.M.wood, 0, 735, d / 2)); for (const x of [-p.w / 2 + 40, p.w / 2 - 40]) g.add(box(40, 720, d - 60, c.M.metal, x, 360, d / 2));
-  const ch = new THREE.Group(); ch.add(at(cyl(240, 70, c.M.textile, 20), 0, 470, 0), box(420, 480, 60, c.M.textile, 0, 760, 220), at(cyl(22, 380, c.M.metal, 8), 0, 240, 0), at(cyl(280, 20, c.M.metal, 5), 0, 40, 0));
-  ch.position.set(0, 0, mm(d + 250)); ch.rotation.y = Math.PI; g.add(ch);
-  g.add(box(520, 320, 25, FIX.black, 0, 1000, 120)); return g; }
 function buildToilet(p, c) {
   const g = new THREE.Group(), M = c.M, hw = mm(p.w / 2), back = mm(p.depth * .42), ry = mm(p.depth) - back;
   const outline = (s) => { s.moveTo(-hw, 0); s.lineTo(-hw, back); s.absellipse(0, back, hw, ry, Math.PI, 0, true); s.lineTo(hw, 0); s.closePath(); return s; };
@@ -1648,6 +2005,10 @@ function findRoom(text) {
   let best = null, bl = 0;
   for (const r of S.rooms) { const n = norm(r.name); if (t === n) return r; if (t.includes(n) && n.length > bl) { best = r; bl = n.length; } }
   if (best) return best;
+  // odmiana nazw: „salonie”, „przedpokoju”, „łazience” → pokój o nazwie zaczynającej się tym samym rdzeniem
+  const words = t.split(' ').filter(w => w.length >= 5);
+  for (const r of S.rooms) { const stem = norm(r.name).split(' ')[0]; if (stem.length >= 3 && words.some(w => w.slice(0, 5) === stem.slice(0, 5) || (stem.length < 5 && w.startsWith(stem)))) { if (!best || r.id === curRoom) best = r; } }
+  if (best) return best;
   for (const r of S.rooms) for (const al of ROOM_TYPES[r.type].aliases) { const a = norm(al); if ((t === a || t.startsWith(a + ' ') || t.endsWith(' ' + a) || t.includes(' ' + a + ' ')) && a.length > bl) { best = r; bl = a.length; } }
   return best;
 }
@@ -1990,6 +2351,91 @@ function exportCSV() {
 }
 
 /* =========================================================================
+   13b. LISTA ZAKUPÓW — tylko oświetlenie, zasilacze i dodatki niezbędne (wlaczswiatlo.pl)
+   Ilości liczone z projektu: oprawy z planu, taśmy/profile/zasilacze z kalkulatora LED,
+   dodatki (zaślepki, uchwyty, złączki, żarówki, przewód) z liczby odcinków, narożników i zasileń.
+   ========================================================================= */
+const FIX_TYPES = ['pendant', 'plafon', 'spot', 'sconce', 'floorlamp'];
+const SHOP_GROUPS = { fix: 'Oprawy oświetleniowe', bulb: 'Źródła światła (żarówki)', led: 'Taśmy i profile LED', psu: 'Zasilacze LED', acc: 'Dodatki montażowe', opt: 'Opcjonalnie: sterowanie' };
+const accOf = sub => WS_ACC.filter(a => a.sub === sub);
+function tapeKind(t) { const n = t.n || ''; if (/neon/i.test(n)) return 'neon'; if (/^domeno-/.test(t.id) && /cob/i.test(n)) return 'dcob'; const m = n.match(/(\d+)\s*mm/i), w = m ? +m[1] : 8; return w <= 5 ? '5' : w >= 10 ? '10' : '8'; }
+function profFam(p) { const m = (p?.n || '').match(/Profil\s+([A-Z])\b/); return m ? m[1] : null; }
+const profCol = p => /biał/i.test(p.n) ? 1 : /czarn/i.test(p.n) ? 2 : /inox/i.test(p.n) ? 3 : 4;
+/* Gwint i liczba żarówek dla oprawy bez zintegrowanego LED. guess = rozpoznane po producencie, nie po nazwie */
+function socketOf(p) {
+  const n = p.n || '', m = n.match(/\b(E27|E14|GU10|G9|GX53)\b/i);
+  let cnt = p.q || 1; const lp = n.match(/\bLP(\d)\b/); if (lp) cnt = +lp[1]; const xm = n.match(/(\d)\s*x\s*(E27|E14|GU10|G9)/i); if (xm) cnt = +xm[1];
+  if (m) return { sock: m[1].toUpperCase(), n: cnt };
+  if (p.w) return null; // zintegrowany LED
+  if (p.c === 'spot' && /^Oprawk?a/i.test(n)) return { sock: 'GU10', n: /podw/i.test(n) ? 2 : /potr/i.test(n) ? 3 : 1 };
+  if (/^emibig-/.test(p.id)) return { sock: 'E27', n: cnt, guess: true };
+  return null;
+}
+function pickBulb(sock, k) { const c = accOf('bulb').filter(b => b.sock === sock); return c.sort((a, b) => Math.abs(a.k - k) - Math.abs(b.k - k) || a.p - b.p)[0] || null; }
+function pickCap(fam, col, hole) {
+  const c = accOf('cap').filter(a => a.fam === fam); if (!c.length) return null;
+  return c.find(a => a.col === col && a.hole === hole) || c.find(a => a.col === col) || c.find(a => a.col === 4 && a.hole === hole) || c.find(a => a.hole === hole) || c[0];
+}
+const pickConn = (tk, kind) => accOf('conn').find(a => a.tk === tk && a.kind === kind) || null;
+function shopList() {
+  const lines = [], notes = [], sh = S.shop || {};
+  const add = (grp, p, n, unit, why) => { if (!p || !(n > 0)) return; const k = grp + '|' + p.id; let l = lines.find(x => x.k === k);
+    if (!l) { l = { k, grp, p, n: 0, unit, why: [] }; lines.push(l); } l.n += n; if (why && !l.why.includes(why)) l.why.push(why); };
+  // 1. oprawy z projektu + żarówki
+  const bulbs = {}, kBulb = S.light?.temp || 3000; let guessed = false;
+  for (const it of S.items) { if (!FIX_TYPES.includes(it.type)) continue; const p = prodById(withDefaults(it).prod); if (!p) continue;
+    add('fix', p, 1, 'szt.', roomById(it.room)?.name);
+    const s = socketOf(p); if (s) { bulbs[s.sock] = bulbs[s.sock] || { n: 0, from: new Set() }; bulbs[s.sock].n += s.n; bulbs[s.sock].from.add(p.n.split(/\s+/).slice(0, 2).join(' ')); if (s.guess) guessed = true; } }
+  for (const [sock, b] of Object.entries(bulbs)) { const p = pickBulb(sock, kBulb);
+    if (p) add('bulb', p, b.n, 'szt.', `gwint ${sock}: ${[...b.from].slice(0, 3).join(', ')}${b.from.size > 3 ? '…' : ''}`);
+    else notes.push(`Oprawy z gwintem ${sock} wymagają żarówek, których nie ma w katalogu — dobierz je na wlaczswiatlo.pl (Źródła światła).`); }
+  if (guessed) notes.push('Lampy Emibig sprzedawane są bez żarówek — przyjęto gwint E27. Sprawdź gwint na karcie produktu.');
+  // 2. taśma, profil, zasilacze
+  const L = ledCalc();
+  for (const l of L.lines) add(l.p.c === 'psu' ? 'psu' : 'led', l.p, l.n, l.unit, l.p.c === 'tape' ? `${L.len.toFixed(1)} m + ${S.ledCfg.reserve}% zapasu` : l.p.c === 'profile' ? `${L.rooms.reduce((s, x) => s + x.runs.length, 0)} odcinków` : L.rooms.filter(x => x.psu?.p.id === l.p.id).map(x => x.r.name).join(', '));
+  // 3. dodatki montażowe
+  if (L.rooms.length) {
+    const tk = tapeKind(L.tape), prof = L.prof, fam = profFam(prof); let seg = 0, feeds = 0, corners = 0, joins = 0, clips = 0;
+    for (const x of L.rooms) { const cove = x.runs.some(q => q.zone === 'cove'), s = x.runs.filter(q => q.zone !== 'cove').length + (cove ? 1 : 0);
+      seg += s; feeds += Math.max(x.feeds, s); corners += cove ? 3 : 0;
+      if (L.tape.l >= 5) joins += Math.max(0, Math.ceil(x.m / L.tape.l - 1e-6) - s); }
+    if (prof && prof.s !== 'wpuszczany') clips = L.rooms.reduce((s, x) => s + x.bars, 0) * Math.max(2, Math.ceil(prof.l * 2));
+    const feedC = pickConn(tk, 'feed'), joinC = pickConn(tk, 'join'), cornC = pickConn(tk, 'corner');
+    if (feedC) add('acc', feedC, feeds, 'szt.', `1 na każde zasilanie (${feeds})`);
+    if (cornC && corners) add('acc', cornC, corners, 'szt.', 'narożniki obwodu sufitu');
+    if (joinC && joins) add('acc', joinC, joins, 'szt.', 'łączenie rolek taśmy');
+    if (tk === 'neon') { const e = pickConn('neon', 'endcap'); if (e) add('acc', e, seg, 'szt.', 'koniec każdego odcinka'); }
+    if (!feedC) notes.push('Do tej taśmy dobierz złączki zasilające na wlaczswiatlo.pl (Akcesoria LED → Złączki).');
+    if (prof) { const col = profCol(prof), cf = pickCap(fam, col, 1), cp = pickCap(fam, col, 0);
+      if (cf && cp && cf.id !== cp.id) { add('acc', cf, seg, 'szt.', 'z otworem — strona zasilania'); add('acc', cp, seg, 'szt.', 'pełna — koniec odcinka'); }
+      else if (cf || cp) add('acc', cf || cp, seg * 2, 'szt.', '2 na każdy odcinek profilu');
+      else notes.push(`Zaślepki do profilu ${fam || ''} dobierz na wlaczswiatlo.pl (Akcesoria LED → Zaślepki).`);
+      if (clips) { const c = accOf('clip').find(a => a.fam.split(' ').includes(fam)); if (c) add('acc', c, clips, 'szt.', `co ok. 50 cm (${clips})`); else notes.push('Uchwyty montażowe do tego profilu dobierz w sklepie.'); }
+      if (prof.s === 'wpuszczany') notes.push('Profil wpuszczany montuje się w wyfrezowanym rowku na klej — uchwyty nie są potrzebne.'); }
+    if (sh.cable !== false) { const c = accOf('cable')[0]; if (c) add('acc', c, 1, 'rolka 100 m', 'doprowadzenie 24 V od zasilacza do taśmy'); }
+    if (sh.opt) { const d = WS_ACC.find(a => a.id === 'idealed-id-0232') || accOf('dim')[0]; if (d) for (const x of L.rooms) add('opt', d, Math.max(1, Math.ceil(x.power / 100)), 'szt.', x.r.name); }
+  }
+  for (const l of lines) { l.price = priceOf(l.p.id); l.cost = l.n * l.price; l.done = !!(sh.done || {})[l.p.id]; l.v = WS_VAR[l.p.id]; }
+  const order = Object.keys(SHOP_GROUPS); lines.sort((a, b) => order.indexOf(a.grp) - order.indexOf(b.grp) || b.cost - a.cost);
+  const sum = g => lines.filter(l => !g || l.grp === g).reduce((s, l) => s + l.cost, 0);
+  return { lines, notes, total: sum(), left: lines.filter(l => !l.done).reduce((s, l) => s + l.cost, 0), sum, led: L };
+}
+/* Koszyk Shopify: https://sklep/cart/wariant:ilość,wariant:ilość */
+function cartUrl(lines) { const parts = lines.filter(l => l.v && !l.done).map(l => `${l.v}:${Math.max(1, Math.round(l.n))}`); return parts.length ? 'https://www.wlaczswiatlo.pl/cart/' + parts.join(',') : null; }
+function shopText(sl) {
+  const out = [`Lista zakupów — ${S.name}`, `Oświetlenie, zasilacze i dodatki z wlaczswiatlo.pl (ceny z ${WS_DATE})`, ''];
+  for (const [g, name] of Object.entries(SHOP_GROUPS)) { const ls = sl.lines.filter(l => l.grp === g); if (!ls.length) continue; out.push(name.toUpperCase());
+    for (const l of ls) out.push(`${l.done ? '[x]' : '[ ]'} ${l.n} × ${l.p.n} (${l.unit}) — ${fmtPLN2(l.cost)}  ${prodUrl(l.p)}`); out.push(''); }
+  out.push(`RAZEM: ${fmtPLN2(sl.total)}`); if (sl.notes.length) { out.push('', 'Uwagi:'); for (const n of sl.notes) out.push('- ' + n); }
+  return out.join('\n');
+}
+const fmtPLN2 = v => v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+function exportShopCSV() { const sl = shopList(), rows = [['Grupa', 'Produkt', 'Ilość', 'Jedn.', 'Cena [zł]', 'Wartość [zł]', 'Do czego', 'Link', 'Kupione']];
+  for (const l of sl.lines) rows.push([SHOP_GROUPS[l.grp], l.p.n, l.n, l.unit, l.price.toFixed(2), l.cost.toFixed(2), l.why.join('; '), prodUrl(l.p), l.done ? 'tak' : '']);
+  rows.push(['RAZEM', '', '', '', '', sl.total.toFixed(2), '', '', '']);
+  saveFile(`${slug(S.name)}-lista-zakupow.csv`, '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n'), 'text/csv'); }
+
+/* =========================================================================
    14. PLIKI / PROJEKTY
    ========================================================================= */
 async function saveFile(filename, data, mime) {
@@ -2264,7 +2710,7 @@ function parseRoomList(text) {
 function buildFromList(list, { append, furnishAll }) {
   if (!list.length) throw 'Nie rozpoznałem żadnego pomieszczenia. Przykład: „Salon 4,2 x 5,1”.';
   snapshot();
-  if (!append) { const keep = { name: S.name, H: S.H, T: S.T, mat: S.mat, light: S.light, prices: S.prices, custom: S.custom, ledCfg: S.ledCfg }; S = { ...freshState(), ...keep }; }
+  if (!append) { const keep = { name: S.name, H: S.H, T: S.T, mat: S.mat, light: S.light, prices: S.prices, custom: S.custom, ledCfg: S.ledCfg, shop: S.shop }; S = { ...freshState(), ...keep }; }
   const T = S.T, added = [], hasPos = list.every(r => r.x != null);
   const b0 = S.rooms.length ? aptBounds() : [0, 0, 0, 0];
   const sum = list.reduce((s, r) => s + (r.w + T) * (r.l + T), 0), rowW = Math.max(Math.sqrt(sum) * 1.35, ...list.map(r => r.w + T));
@@ -2316,6 +2762,229 @@ $('bUnderlayDel').addEventListener('click', () => { UL.img = null; UL.src = ''; 
 for (const k of ['ulW', 'ulX', 'ulZ']) $(k).addEventListener('input', e => { UL[{ ulW: 'w', ulX: 'x', ulZ: 'z' }[k]] = +e.target.value || 0; if (UL.w < 500) UL.w = 500; drawPlan(); saveUL(); });
 $('ulOp').addEventListener('input', e => { UL.op = +e.target.value; $('ulOpOut').textContent = Math.round(UL.op * 100) + '%'; drawPlan(); saveUL(); });
 renderUL();
+
+/* =========================================================================
+   15d. PROJEKT ZE ZDJĘCIA / SKANU / PDF (także szkic odręczny)
+   Plik → obraz (PDF: 1. strona przez pdf.js) → podkład planu 2D.
+   W claude.ai Claude odczytuje z obrazu pomieszczenia, wymiary i układ → mieszkanie.
+   ========================================================================= */
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfjsP = null;
+function loadPdfJs() {
+  if (!pdfjsP) pdfjsP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js';
+    s.onload = () => { const lib = window.pdfjsLib; if (!lib) return rej(new Error('pdf.js')); lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(lib); };
+    s.onerror = () => { pdfjsP = null; rej(new Error('Nie udało się wczytać czytnika PDF.')); }; document.head.appendChild(s); });
+  return pdfjsP;
+}
+async function fileToCanvas(f, maxSide = 2200) {
+  const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+  if (isPdf) { const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, pg = await doc.getPage(1);
+    const v0 = pg.getViewport({ scale: 1 }), sc = Math.min(4, maxSide / Math.max(v0.width, v0.height)), vp = pg.getViewport({ scale: sc });
+    const c = canvas(Math.round(vp.width), Math.round(vp.height)), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: g, viewport: vp }).promise; return { c, pages: doc.numPages }; }
+  if (!/^image\/(png|jpe?g|webp|gif|bmp)$/i.test(f.type) && !/\.(png|jpe?g|webp)$/i.test(f.name)) throw new Error('Obsługiwane pliki: PNG, JPG, PDF.');
+  const url = URL.createObjectURL(f);
+  try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Nie mogę odczytać obrazu.')); i.src = url; });
+    const sc = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight)), c = canvas(Math.round(im.naturalWidth * sc), Math.round(im.naturalHeight * sc)), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return { c, pages: 1 }; }
+  finally { URL.revokeObjectURL(url); }
+}
+function scaled(c, maxSide) { const s = Math.min(1, maxSide / Math.max(c.width, c.height)); if (s === 1) return c; const o = canvas(Math.round(c.width * s), Math.round(c.height * s)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o; }
+const toBlob = (c, q = .88) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
+let sampleCaps = null;
+async function canReadImages() { if (!sampleFn?.limits) return false; try { sampleCaps = sampleCaps || await sampleFn.limits(); } catch (e) { return false; } return !!sampleCaps?.images; }
+function planPrompt(hint) {
+  return `Na obrazie jest rzut mieszkania: projekt architekta, skan, zdjęcie lub szkic odręczny. Odczytaj z niego pomieszczenia.
+Zasady:
+- Układ współrzędnych w milimetrach: x w prawo, z w dół obrazu, (0,0) = lewy górny róg obrysu mieszkania.
+- Dla każdego pomieszczenia podaj prostokąt: x, z (lewy górny róg w osiach ścian) oraz w, l (szerokość i długość W ŚWIETLE, w mm).
+- Wymiary bierz z opisów na rysunku (np. „3,40”, „340”, „3400”, „12,5 m²”). Gdy brak wymiarów, oszacuj z proporcji${hint ? ` przyjmując, że całe mieszkanie ma ok. ${hint} mm szerokości` : ' (typowy pokój 3–4 m, łazienka ok. 2×2,5 m)'}.
+- Pomieszczenia o kształcie litery L podziel na dwa prostokąty o tej samej nazwie z dopiskiem „cz. 2”.
+- type to jeden z: ${Object.keys(ROOM_TYPES).join(', ')}.
+- doors: pary nazw pomieszczeń połączonych drzwiami; windows: nazwa pomieszczenia i ściana (back = góra obrazu, front = dół, left, right).
+- Pisz krótko w polu note, co było nieczytelne.
+Zwróć WYŁĄCZNIE JSON:
+{"width_mm":liczba,"depth_mm":liczba,"rooms":[{"name":"Salon","type":"salon","x":0,"z":0,"w":4200,"l":5100}],"doors":[["Salon","Przedpokój"]],"windows":[{"room":"Salon","wall":"back"}],"note":"…"}`;
+}
+function cleanPlanJSON(j) {
+  const rooms = []; if (!j || !Array.isArray(j.rooms)) throw 'Claude nie rozpoznał pomieszczeń na obrazie.';
+  for (const r of j.rooms.slice(0, 40)) { const n = +r.w, l = +r.l, x = +r.x, z = +r.z; if (!(n >= 500 && l >= 500 && n <= 30000 && l <= 30000)) continue;
+    const name = String(r.name || 'Pomieszczenie').replace(/[<>]/g, '').slice(0, 40), type = ROOM_TYPES[r.type] ? r.type : (findRoomType(name) || 'sypialnia');
+    rooms.push({ name, type, w: snap(n), l: snap(l), x: Number.isFinite(x) ? snap(clamp(x, -5000, 60000)) : null, z: Number.isFinite(z) ? snap(clamp(z, -5000, 60000)) : null }); }
+  if (!rooms.length) throw 'Nie udało się odczytać wymiarów pomieszczeń. Dopisz listę wymiarów poniżej.';
+  if (rooms.some(r => r.x == null)) rooms.forEach(r => { r.x = null; r.z = null; });
+  return { rooms, doors: Array.isArray(j.doors) ? j.doors.filter(d => Array.isArray(d) && d.length === 2).slice(0, 40) : [], windows: Array.isArray(j.windows) ? j.windows.slice(0, 40) : [], note: String(j.note || '').slice(0, 300), width: +j.width_mm || 0 };
+}
+function planStatus(t, cls = '') { const el = $('planStatus'); el.textContent = t; el.className = 'planstatus ' + cls; }
+async function importPlanFile(f) {
+  if (!f) return; if (f.size > 40 * 1024 * 1024) { planStatus('Plik jest za duży (maks. 40 MB).', 'err'); return; }
+  $('planDrop').classList.add('busy'); planStatus(`Wczytuję ${f.name}…`);
+  try {
+    const { c, pages } = await fileToCanvas(f);
+    const prev = scaled(c, 1600); UL.src = prev.toDataURL('image/jpeg', .82); UL.op = .55; $('planThumb').src = UL.src; $('planThumb').hidden = false;
+    const b = S.rooms.length ? aptBounds() : [0, 0, 12000, 9000]; const hint = +$('planWidth').value || 0;
+    UL.w = hint || Math.round((b[2] - b[0]) || 12000); UL.x = 0; UL.z = 0; renderUL(); loadULImage(UL.src, false); saveUL();
+    const extra = pages > 1 ? ` (PDF: ${pages} str., odczytuję pierwszą)` : '';
+    if (!(await canReadImages())) { planStatus(`Wgrano jako podkład${extra}. Automatyczne odczytanie działa w Claude (claude.ai) — tutaj odrysuj pokoje na planie 2D albo wpisz listę wymiarów poniżej.`, 'ok'); setMode('2d'); toast('Podkład z projektu gotowy', 'ok'); return; }
+    planStatus(`Claude czyta rysunek${extra}… zwykle 20–60 s.`); setBusy(true);
+    const lim = sampleCaps.images, img = await toBlob(scaled(c, 1568), .85);
+    if (lim.maxBytes && img.size > lim.maxBytes) throw 'Obraz po kompresji jest za duży dla Claude. Zmniejsz go i spróbuj ponownie.';
+    const j = await sampleFn.json(planPrompt(hint), { images: [img], modelTier: 'complex', cache: false });
+    const res = cleanPlanJSON(j);
+    const out = buildFromList(res.rooms, { append: false, furnishAll: $('planFurnish').checked });
+    for (const [a, bName] of res.doors) { const ra = S.rooms.find(r => norm(r.name) === norm(a)), rb = S.rooms.find(r => norm(r.name) === norm(bName)); if (ra && rb && sharedWall(ra, rb)) try { run(`drzwi p${S.rooms.indexOf(ra) + 1} p${S.rooms.indexOf(rb) + 1}`, { echo: false }); } catch (e) {} }
+    const bb = aptBounds(); UL.w = Math.round(res.width > 1000 ? res.width : bb[2] - bb[0]); UL.x = bb[0]; UL.z = bb[1]; renderUL(); saveUL(); setMode('2d'); drawPlan();
+    planStatus(`Odczytano ${res.rooms.length} pomieszczeń. ${res.note ? 'Uwagi Claude: ' + res.note + ' ' : ''}Sprawdź wymiary na planie 2D — podkład pokazuje oryginał.`, 'ok');
+    msg(out, 'ok'); toast(`Odczytano ${res.rooms.length} pomieszczeń z projektu`, 'ok');
+  } catch (e) { const m = typeof e === 'string' ? e : e?.code === 'not_granted' ? 'Nie udzielono zgody na użycie Claude — plik jest podkładem, odrysuj pokoje ręcznie.' : (e?.message || 'Nie udało się odczytać pliku.'); planStatus(m, 'err'); if (typeof e !== 'string') console.error(e); }
+  finally { setBusy(false); $('planDrop').classList.remove('busy'); }
+}
+$('planFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; importPlanFile(f); });
+$('planDrop').addEventListener('click', e => { if (!e.target.closest('input,button,label')) $('planFile').click(); });
+$('planDrop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('planFile').click(); } });
+for (const ev of ['dragenter', 'dragover']) $('planDrop').addEventListener(ev, e => { e.preventDefault(); $('planDrop').classList.add('over'); });
+for (const ev of ['dragleave', 'drop']) $('planDrop').addEventListener(ev, e => { e.preventDefault(); $('planDrop').classList.remove('over'); });
+$('planDrop').addEventListener('drop', e => importPlanFile(e.dataTransfer.files[0]));
+// upuszczenie pliku na widok 3D/2D też działa
+viewport.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+viewport.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (!f) return; e.preventDefault(); showTab('rooms'); importPlanFile(f); });
+if (UL.src) { $('planThumb').src = UL.src; $('planThumb').hidden = false; }
+
+/* =========================================================================
+   15e. INTERFEJS v2: powiadomienia, podpowiedzi komend, lista zakupów, szybkie meble
+   ========================================================================= */
+function toast(t, cls = '') { const el = document.createElement('div'); el.className = 'toast ' + cls; el.textContent = t; $('toasts').appendChild(el); setTimeout(() => el.remove(), cls === 'err' ? 5200 : 3200); while ($('toasts').childElementCount > 3) $('toasts').firstChild.remove(); }
+{ const _msg = msg; msg = (t, cls = '') => { _msg(t, cls); if (cls === 'err') toast(t, 'err'); }; }
+// stan zapisu
+{ const _p = persist; persist = () => { _p(); const d = new Date(); $('saveState').textContent = `Zapisano ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }; }
+// nazwa projektu edytowana w miejscu
+$('title').addEventListener('click', () => { const h = $('title'); if (h.isContentEditable) return; h.contentEditable = 'plaintext-only'; h.focus(); document.getSelection().selectAllChildren(h); });
+$('title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } else if (e.key === 'Escape') { e.target.textContent = S.name; e.target.blur(); } });
+$('title').addEventListener('blur', e => { const h = e.target; h.contentEditable = 'false'; const v = h.textContent.trim().slice(0, 80); if (v && v !== S.name) commit(() => S.name = v); else h.textContent = S.name; });
+// nawigacja
+$('bShop').addEventListener('click', () => showTab('shop'));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.goto)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showTab('rooms');
+  if (b.dataset.go === 'plan') $('planFile').click(); else { $('foldList').open = true; $('importText').focus(); $('foldList').scrollIntoView({ block: 'start', behavior: 'smooth' }); } }));
+{ const _st = showTab; showTab = name => { _st(name); try { localStorage.setItem('mieszkanie.tab', name); } catch (e) {} if (name === 'shop') renderShop(); const b = document.querySelector(`.tabs button[data-tab="${name}"]`); b?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }; }
+// klik w zakładkę idzie przez starą funkcję — przepnij na nową
+document.querySelectorAll('.tabs button').forEach(b => { const nb = b.cloneNode(true); b.replaceWith(nb); nb.addEventListener('click', () => showTab(nb.dataset.tab)); });
+// numery mebli: tylko w wybranym pokoju / wszystkie / ukryte
+let mkMode = 'room'; try { mkMode = localStorage.getItem('mieszkanie.mk') || 'room'; } catch (e) {}
+function syncMarkers() {
+  labelsEl.classList.toggle('mk-room', mkMode === 'room' && !!curRoom); labelsEl.classList.toggle('nomarkers', mkMode === 'none');
+  for (const [id, o] of itemObjs) { const it = S.items.find(i => i.id === id); o.el?.classList.toggle('out', !!it && it.room !== curRoom); }
+  $('mkLabel').textContent = { room: 'Pokój', all: 'Wszystkie', none: 'Ukryte' }[mkMode]; $('bMarkers').classList.toggle('on', mkMode !== 'none');
+}
+$('bMarkers').addEventListener('click', () => { mkMode = { room: 'all', all: 'none', none: 'room' }[mkMode]; try { localStorage.setItem('mieszkanie.mk', mkMode); } catch (e) {} syncMarkers(); toast('Numery mebli: ' + { room: 'tylko w wybranym pokoju', all: 'wszystkie', none: 'ukryte' }[mkMode]); });
+$('bLabels').addEventListener('click', () => $('bLabels').classList.toggle('on', !labelsEl.classList.contains('nolabels')));
+function selInfo() {
+  const it = sel?.kind === 'item' ? S.items.find(i => i.id === sel.id) : null, r = roomById(curRoom);
+  $('selInfo').textContent = it ? `${S.items.indexOf(it) + 1}. ${TYPES[it.type].name}${it.prod && prodById(it.prod) ? ' — ' + prodById(it.prod).n : ''}` : r ? `${r.name} · ${roomArea(r).toFixed(1)} m²` : '';
+}
+{ const _rb = rebuild3d; rebuild3d = (...a) => { const o = _rb(...a); syncMarkers(); return o; }; }
+{ const _sel = select; select = (s, o) => { _sel(s, o); syncMarkers(); selInfo(); }; }
+{ const _rh = renderHeader; renderHeader = () => { _rh(); selInfo(); const sl = shopList(); $('shopCount').textContent = sl.lines.length; $('meta').querySelectorAll('.chip').forEach(c => { if (/^LED/.test(c.textContent)) c.classList.add('led'); }); if (document.querySelector('.panel.on')?.dataset.panel === 'shop') renderShop(sl); }; }
+// przeciąganie plików nad widok
+let dragN = 0;
+viewport.addEventListener('dragenter', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { dragN++; viewport.classList.add('dragging'); } });
+viewport.addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; viewport.classList.remove('dragging'); } });
+viewport.addEventListener('drop', () => { dragN = 0; viewport.classList.remove('dragging'); });
+
+// --- podpowiedzi komend
+const SUGS = COMMANDS.map(c => ({ u: c.u.split(' | ')[0], d: c.d, k: norm(c.u + ' ' + c.n.join(' ')) }));
+let sugI = -1, sugList = [];
+function renderSug() {
+  const v = norm($('cmd').value), ul = $('cmdSug');
+  if (!v || v.length < 1) { ul.hidden = true; sugList = []; return; }
+  const head = v.split(' ')[0];
+  sugList = SUGS.filter(s => s.k.split(/[ |\[\]]+/).some(w => w.startsWith(head)) || s.k.includes(v)).slice(0, 8);
+  if (!sugList.length || (sugList.length === 1 && norm(sugList[0].u) === v)) { ul.hidden = true; return; }
+  sugI = Math.min(sugI, sugList.length - 1);
+  ul.innerHTML = sugList.map((s, i) => `<li role="option" data-i="${i}" aria-selected="${i === sugI}"><code>${esc(s.u)}</code><span>${esc(s.d)}</span></li>`).join(''); ul.hidden = false;
+}
+const fillSug = i => { const s = sugList[i]; if (!s) return; $('cmd').value = s.u.replace(/\s*[\[<].*$/, '').replace(/\s*\.\.\.$/, '') + ' '; $('cmdSug').hidden = true; sugI = -1; $('cmd').focus(); };
+$('cmd').addEventListener('input', () => { sugI = -1; renderSug(); });
+$('cmd').addEventListener('keydown', e => {
+  const open = !$('cmdSug').hidden;
+  if (e.key === 'Tab' && open) { e.preventDefault(); e.stopImmediatePropagation(); fillSug(Math.max(0, sugI)); }
+  else if (open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); e.stopImmediatePropagation(); sugI = (sugI + (e.key === 'ArrowDown' ? 1 : -1) + sugList.length) % sugList.length; renderSug(); }
+  else if (open && e.key === 'Enter' && sugI >= 0) { e.preventDefault(); e.stopImmediatePropagation(); fillSug(sugI); }
+  else if (e.key === 'Escape') { $('cmdSug').hidden = true; }
+  else if (e.key === 'Enter') $('cmdSug').hidden = true;
+}, true);
+$('cmdSug').addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); fillSug(+li.dataset.i); } });
+$('cmd').addEventListener('blur', () => setTimeout(() => { $('cmdSug').hidden = true; }, 120));
+// skróty
+$('bKeys').addEventListener('click', () => $('keys').showModal());
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('cmd').focus(); $('cmd').select(); return; }
+  if (e.target.matches('input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"]')) return;
+  if (e.key === '?') { e.preventDefault(); $('keys').showModal(); }
+  else if (e.key.toLowerCase() === 'z' && !e.ctrlKey && !e.metaKey) showTab('shop');
+});
+
+// --- szybkie meble (podstawowe dla typu pomieszczenia) + wyszukiwarka katalogu
+const QUICK = {
+  salon: ['sofa', 'armchair', 'coffee', 'tv', 'rug', 'sidetable', 'bookshelf', 'pouf', 'floorlamp', 'plant'],
+  aneks: ['sofa', 'coffee', 'tv', 'dining', 'kitchen', 'fridge', 'island', 'rug', 'chair', 'pendant'],
+  kuchnia: ['kitchen', 'fridge', 'island', 'dining', 'chair', 'pendant', 'shelf'],
+  sypialnia: ['bed', 'nightstand', 'wardrobe', 'dresser', 'rug', 'armchair', 'desk', 'sconce'],
+  dzieciecy: ['bed', 'nightstand', 'desk', 'wardrobe', 'bookshelf', 'rug', 'pouf', 'plafon'],
+  gabinet: ['desk', 'bookshelf', 'armchair', 'sidetable', 'sideboard', 'floorlamp', 'plant'],
+  lazienka: ['vanity', 'mirror', 'toilet', 'shower', 'bathtub', 'washer', 'towelrad', 'sconce'],
+  wc: ['toilet', 'vanity', 'mirror', 'spot'],
+  przedpokoj: ['shoe', 'coat', 'bench', 'wardrobe', 'mirror', 'spot'],
+  garderoba: ['wardrobe', 'pouf', 'mirror', 'spot'],
+  pralnia: ['washer', 'shelf', 'spot'],
+};
+function addTypeHere(k) { const r = roomById(curRoom) || S.rooms[0]; if (!r) return msg('Najpierw dodaj pomieszczenie.', 'err'); run(`dodaj ${TYPES[k].aliases[0]} w p${S.rooms.indexOf(r) + 1}`); }
+function renderQuick() {
+  const r = roomById(curRoom) || S.rooms[0], el = $('furnQuick'); if (!el) return;
+  const list = (QUICK[r?.type] || QUICK.salon).filter(k => TYPES[k]);
+  el.innerHTML = list.map(k => { const t = TYPES[k], p = withDefaults({ type: k }), [fw, fd] = t.foot(p), pr = t.price ? fmtPLN(t.price) : 'wlaczswiatlo.pl';
+    return `<button class="qcard" type="button" data-k="${k}" title="${esc(t.desc)}"><b><span class="plus">+</span> ${esc(t.name)}</b><span>${Math.round(fw / 10)}×${Math.round(fd / 10)} cm · ${esc(pr)}</span></button>`; }).join('');
+  el.querySelectorAll('.qcard').forEach(b => b.addEventListener('click', () => addTypeHere(b.dataset.k)));
+}
+{ const _ri = renderItems; renderItems = () => { _ri(); renderQuick(); }; }
+$('catSearch').addEventListener('input', e => { const q = norm(e.target.value);
+  document.querySelectorAll('#catalog .catgroup').forEach(g => { let any = false; g.querySelectorAll('.btn').forEach(b => { const hit = !q || norm(b.textContent + ' ' + b.title).includes(q); b.classList.toggle('hide', !hit); any = any || hit; }); g.classList.toggle('hide', !any); }); });
+
+// --- lista zakupów
+function renderShop(sl = shopList()) {
+  S.shop = S.shop || { done: {}, cable: true, opt: false };
+  $('shopDate').textContent = WS_DATE; $('shopCable').checked = S.shop.cable !== false; $('shopOpt').checked = !!S.shop.opt;
+  const nFix = sl.lines.filter(l => l.grp === 'fix').reduce((s, l) => s + l.n, 0), left = sl.lines.filter(l => !l.done).length;
+  $('shopKpis').innerHTML = `<div class="kpi hl"><div class="l">Razem</div><div class="v">${fmtPLN(sl.total)}</div></div><div class="kpi"><div class="l">Pozostało do kupienia</div><div class="v">${fmtPLN(sl.left)}</div></div><div class="kpi"><div class="l">Pozycji / opraw</div><div class="v">${sl.lines.length} / ${nFix}</div></div>`;
+  const url = cartUrl(sl.lines), a = $('shopCart'); if (url) { a.href = url; a.removeAttribute('aria-disabled'); } else { a.href = '#'; a.setAttribute('aria-disabled', 'true'); }
+  a.title = url ? `Otwiera koszyk wlaczswiatlo.pl z ${left} pozycjami (bez odhaczonych).` : 'Brak pozycji do dodania.';
+  const box = $('shopList');
+  if (!sl.lines.length) { box.innerHTML = `<div class="empty"><b>Lista jest pusta</b>Dodaj oprawy w zakładce Meble lub Światło albo włącz taśmę LED w kalkulatorze.</div>`; $('shopNotes').innerHTML = ''; return; }
+  box.innerHTML = Object.entries(SHOP_GROUPS).map(([g, name]) => { const ls = sl.lines.filter(l => l.grp === g); if (!ls.length) return '';
+    return `<div class="shopgrp"><div class="gh"><span>${esc(name)}</span><b>${fmtPLN(sl.sum(g))}</b></div>${ls.map(l => { const im = prodImg(l.p);
+      return `<div class="sline${l.done ? ' done' : ''}"><input type="checkbox" data-done="${esc(l.p.id)}" ${l.done ? 'checked' : ''} aria-label="Kupione: ${esc(l.p.n)}">
+        <div class="th" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : '◦'}</div>
+        <div><div class="nm"><a href="${esc(prodUrl(l.p))}" target="_blank" rel="noopener">${esc(l.p.n)}</a>${l.p.na ? '<span class="na">sprawdź dostępność</span>' : ''}</div><div class="why">${esc(l.why.join(' · '))}</div></div>
+        <div class="q"><b>${l.n % 1 ? l.n.toFixed(1) : l.n} × ${esc(l.unit === 'szt.' ? 'szt.' : l.unit)}</b><span>${fmtPLN2(l.price)} · ${fmtPLN(l.cost)}</span></div></div>`; }).join('')}</div>`; }).join('');
+  box.querySelectorAll('[data-done]').forEach(cb => cb.addEventListener('change', () => { S.shop.done = S.shop.done || {}; if (cb.checked) S.shop.done[cb.dataset.done] = true; else delete S.shop.done[cb.dataset.done]; persist(); renderShop(); }));
+  $('shopNotes').innerHTML = sl.notes.map(n => `<div>${esc(n)}</div>`).join('');
+  // obrazki ze sklepu mogą być niedostępne — nic nie psują (tło CSS)
+}
+$('shopCable').addEventListener('change', e => commit(() => { S.shop.cable = e.target.checked; }));
+$('shopOpt').addEventListener('change', e => commit(() => { S.shop.opt = e.target.checked; }));
+$('shopReset').addEventListener('click', () => { S.shop.done = {}; persist(); renderShop(); toast('Wyczyszczono odhaczenia.'); });
+$('shopCsv').addEventListener('click', exportShopCSV);
+$('shopCopy').addEventListener('click', async () => { const t = shopText(shopList()); try { await navigator.clipboard.writeText(t); toast('Skopiowano listę zakupów.', 'ok'); } catch (e) { $('cmd').value = ''; saveFile(`${slug(S.name)}-lista-zakupow.txt`, t, 'text/plain'); } });
+$('shopPrint').addEventListener('click', () => { const sl = shopList(); let pa = $('printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); }
+  pa.innerHTML = `<h2 style="margin:0 0 4px">Lista zakupów — ${esc(S.name)}</h2><p style="margin:0 0 12px;color:#555">Oświetlenie, zasilacze i dodatki z wlaczswiatlo.pl · ceny z ${esc(WS_DATE)}</p>` +
+    Object.entries(SHOP_GROUPS).map(([g, name]) => { const ls = sl.lines.filter(l => l.grp === g); if (!ls.length) return ''; return `<h3 style="margin:14px 0 4px">${esc(name)}</h3><table><tr><th>✓</th><th>Produkt</th><th class="r">Ilość</th><th class="r">Cena</th><th class="r">Wartość</th></tr>${ls.map(l => `<tr><td>${l.done ? '☑' : '☐'}</td><td>${esc(l.p.n)}<br><small>${esc(prodUrl(l.p))}</small></td><td class="r">${l.n} ${esc(l.unit)}</td><td class="r">${fmtPLN2(l.price)}</td><td class="r">${fmtPLN2(l.cost)}</td></tr>`).join('')}</table>`; }).join('') +
+    `<p style="font-size:13pt;margin-top:14px"><b>Razem: ${fmtPLN2(sl.total)}</b></p>${sl.notes.map(n => `<p style="color:#555;margin:2px 0">• ${esc(n)}</p>`).join('')}`;
+  window.print(); });
+// komenda „zakupy” / „lista zakupów”
+COMMANDS.unshift({ n: ['zakupy', 'koszyk', 'zakup'], u: 'zakupy | lista zakupów', d: 'Lista zakupów: oświetlenie, zasilacze i dodatki (wlaczswiatlo.pl).', run: () => { showTab('shop'); const sl = shopList(); return `Lista zakupów: ${sl.lines.length} pozycji, ${fmtPLN(sl.total)}.`; } });
+{ const lc = COMMANDS.find(c => c.n[0] === 'lista'); if (lc) { const _r = lc.run; lc.run = (a, raw) => /^zakup/.test(a) ? COMMANDS[0].run() : _r(a, raw); } }
+SUGS.unshift({ u: 'zakupy', d: COMMANDS[0].d, k: 'zakupy lista zakupow koszyk' });
+syncMarkers();
 
 /* =========================================================================
    16. START
