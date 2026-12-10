@@ -46,7 +46,7 @@
   main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 420px; }
   #viewport { position: relative; min-height: 0; overflow: hidden; background: var(--scene); }
   #viewport canvas { display: block; touch-action: none; }
-  #viewport #plan { position: absolute; inset: 0; display: none; background: var(--plan); cursor: default; }
+  #viewport #plan { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: var(--plan); cursor: default; }
   #viewport.mode2d #plan { display: block; }
   #viewport.mode2d #labels, #viewport.mode2d #glcanvas { visibility: hidden; }
   #labels { position: absolute; inset: 0; pointer-events: none; }
@@ -331,6 +331,29 @@
     #printArea table { width: 100%; border-collapse: collapse; } #printArea td, #printArea th { border-bottom: 1px solid #ccc; padding: 4px; text-align: left; } #printArea .r { text-align: right; }
   }
   #printArea { display: none; }
+
+  /* v3: obrys, menedżer oświetlenia, linki */
+  .tracebar { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); z-index: 6; width: min(760px, calc(100% - 24px)); background: var(--panel, #fff); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.14); padding: 10px 12px; display: grid; gap: 8px; font-size: 12.5px; }
+  .tracebar[hidden] { display: none; }
+  .tracebar input { width: 96px; padding: 4px 6px; }
+  .tracebar .tb-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .trlist { display: grid; gap: 6px; margin-bottom: 8px; }
+  .trrow { display: grid; grid-template-columns: 24px minmax(0,1fr) minmax(0,1fr) auto auto; gap: 6px; align-items: center; }
+  .trrow .dim { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .lmadd .lmprev { display: flex; gap: 10px; align-items: center; font-size: 12px; margin: 8px 0; }
+  .lmadd .lmprev:empty { display: none; }
+  .lmprev .th, .lmrow .th { width: 44px; height: 44px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #fff center / contain no-repeat; }
+  .lmadd .inl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; } .lmadd .inl input { width: 70px; }
+  .lmgrp { margin: 10px 0 4px; } .lmgrp .gh { display: flex; justify-content: space-between; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line); padding: 4px 0; font-weight: 600; }
+  .lmrow { display: grid; grid-template-columns: 24px 44px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); }
+  .lmrow.on { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+  .lmrow .num { cursor: pointer; }
+  .lmrow .mid select[data-k=prod] { width: 100%; font-weight: 600; font-size: 12.5px; }
+  .lmrow .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; } .lmrow .sub select { font-size: 11.5px; padding: 1px 4px; max-width: 150px; }
+  .lmrow .acts { display: flex; gap: 4px; }
+  .golink { display: block; width: fit-content; margin: 4px 0 0 auto; font-size: 11.5px; font-weight: 600; color: var(--gold, #b8914a); text-decoration: none; border: 1px solid currentColor; border-radius: 6px; padding: 2px 7px; }
+  .golink:hover { background: color-mix(in srgb, var(--gold, #b8914a) 12%, transparent); }
+  @media print { .golink { display: none; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -410,8 +433,9 @@
       <div class="grp"><button class="btn icon" id="bUndo" type="button" title="Cofnij (Ctrl+Z)" aria-label="Cofnij"><svg class="ic"><use href="#i-undo"/></svg></button><button class="btn icon" id="bRedo" type="button" title="Ponów (Ctrl+Y)" aria-label="Ponów"><svg class="ic"><use href="#i-redo"/></svg></button></div>
       <div class="grp"><button class="btn icon on" id="bLabels" type="button" title="Etykiety pomieszczeń" aria-label="Etykiety"><svg class="ic"><use href="#i-tag"/></svg></button><button class="btn" id="bMarkers" type="button" title="Numery mebli: tylko w wybranym pokoju / wszystkie / ukryte"><svg class="ic"><use href="#i-hash"/></svg><span id="mkLabel">Pokój</span></button><button class="btn icon" id="bPng" type="button" title="Zapisz obraz PNG" aria-label="PNG"><svg class="ic"><use href="#i-image"/></svg></button></div>
     </div>
+    <div class="tracebar" id="tracebar" hidden></div>
     <div class="statusbar" id="statusbar"><span id="selInfo"></span><span class="hintbar" id="hintbar"></span></div>
-    <div id="dropHint">Upuść projekt (PNG, JPG, PDF), aby go odczytać</div>
+    <div id="dropHint">Upuść projekt (PNG, JPG, PDF), aby go obrysować</div>
   </div>
   <aside>
     <nav class="tabs" role="tablist" aria-label="Etapy projektu">
@@ -465,8 +489,9 @@
       </div>
       <div class="form two dz-opts">
         <label>Szerokość mieszkania [mm] <small>(opcjonalnie)</small><input type="number" id="planWidth" min="2000" max="60000" step="10" placeholder="np. 11800"></label>
-        <label class="check" style="align-self:end"><input type="checkbox" id="planFurnish" checked> Umebluj po odczytaniu</label>
+        <label class="check" style="align-self:end"><input type="checkbox" id="planFurnish" checked> Umebluj po zbudowaniu</label>
       </div>
+      <div id="traceList"></div>
       <p class="planstatus" id="planStatus"></p>
       <div id="roomEditor"></div>
       <h2>Pomieszczenia</h2>
@@ -534,6 +559,17 @@
     </section>
     <section class="panel" data-panel="light">
       <p class="hint src">Oprawy, taśmy, profile i zasilacze pochodzą wyłącznie z <a href="https://www.wlaczswiatlo.pl" target="_blank" rel="noopener">wlaczswiatlo.pl</a> (ceny ze sklepu, stan na <span id="wsDate"></span>).</p>
+      <h2>Oświetlenie w projekcie <span class="badge" id="lmCount"></span></h2>
+      <div class="card lmadd">
+        <div class="form two">
+          <label>Pomieszczenie<select id="lmRoom"></select></label>
+          <label>Rodzaj<select id="lmCat"></select></label>
+          <label class="span2">Lampa (wlaczswiatlo.pl)<select id="lmProd"></select></label>
+        </div>
+        <div class="lmprev" id="lmPrev"></div>
+        <div class="row"><label class="inl">Ilość <input type="number" id="lmQty" min="1" max="40" value="1"></label><button class="btn primary" id="lmAdd" type="button"><svg class="ic"><use href="#i-plus"/></svg>Dodaj lampę</button></div>
+      </div>
+      <div id="lmList"></div>
       <h2>Kalkulator taśmy LED</h2>
       <div class="form two">
         <label class="span2">Taśma<select id="ledTape"></select></label>
@@ -2148,7 +2184,7 @@ const COMMANDS = [
   { n: ['wyczysc'], u: 'wyczyść', d: 'Usuń wszystkie meble (zostają ściany i stolarka).', run: () => { commit(() => S.items = S.items.filter(i => TYPES[i.type].opening)); return 'Usunięto meble.'; } },
   { n: ['nowy'], u: 'nowy', d: 'Pusty projekt z jednym pomieszczeniem.', run: () => { const s = freshState(); loadState(s, { sanitized: true }); commit(() => { addRoomNear('salon', null, 'right', 4200, 4000); }); return 'Nowy projekt.'; } },
   { n: ['opis', 'ai', 'zaprojektuj', 'stworz', 'wygeneruj'], u: 'opis 3 pokoje 60 m², osobna kuchnia, styl loft', d: 'Generuj mieszkanie z opisu.', run: (a, raw) => { describe(raw.replace(/^\S+\s*/, ''), 'new'); return null; } },
-  { n: ['popraw', 'zmodyfikuj'], u: 'popraw powiększ salon i dodaj wyspę', d: 'Zmień projekt opisem (Claude).', run: (a, raw) => { describe(raw.replace(/^\S+\s*/, ''), 'edit'); return null; } },
+  { n: ['popraw', 'zmodyfikuj'], u: 'popraw powiększ salon i dodaj wyspę', d: 'Zmień projekt opisem.', run: (a, raw) => { describe(raw.replace(/^\S+\s*/, ''), 'edit'); return null; } },
 ];
 let rawArg = '';
 function scopeRooms(a) {
@@ -2179,48 +2215,18 @@ function run(raw, { echo = true } = {}) {
 }
 
 /* =========================================================================
-   12. OPIS → MIESZKANIE (Claude / offline)
+   12. OPIS → MIESZKANIE (lokalnie, bez AI)
    ========================================================================= */
-let sampleFn = null, sampleReady = false;
-(async () => { try { if (window.claude?.use) sampleFn = await window.claude.use('sample'); } catch (e) {} sampleReady = true;
-  const b = document.getElementById('aiBadge'), h = document.getElementById('aiHint');
-  if (sampleFn) { b.textContent = 'Claude'; b.classList.add('ok'); h.textContent = 'Opis przetwarza Claude: napisz swobodnie liczbę pokoi, metraż, układ, styl, życzenia (np. „sypialnia od podwórza, wyspa w kuchni”).'; }
-  else h.textContent = 'Tryb offline: rozpoznaję metraż, liczbę pokoi, osobną kuchnię, WC, garderobę, gabinet, balkon, styl i materiały. Pełne rozumienie opisu działa w Claude (claude.ai).'; })();
+let sampleFn = null, sampleReady = true; // aplikacja działa w pełni lokalnie — bez AI
+document.getElementById('aiBadge').textContent = 'lokalnie';
+document.getElementById('aiHint').textContent = 'Działa bez AI, w przeglądarce: rozpoznaję metraż, liczbę pokoi, osobną kuchnię, WC, garderobę, gabinet, balkon, styl i materiały. Resztę dopracujesz w zakładkach albo komendami.';
 let mic = null; (async () => { try { if (window.claude?.use) mic = await window.claude.use('dictation'); } catch (e) {} if (mic) setupMic(); })();
 let downloadsApi = null; (async () => { try { if (window.claude?.use) downloadsApi = await window.claude.use('downloads'); } catch (e) {} })();
 
-function schemaDoc() {
-  const types = Object.entries(TYPES).map(([k, t]) => `- ${k} (${t.name}; ${t.mount}${t.opening ? ', otwór w ścianie' : ''}): ${Object.entries(t.params).map(([pk, p]) => p.prod ? `${pk}=id produktu (kategoria ${p.prod})` : p.o ? `${pk}∈{${p.o.join('|')}}` : `${pk} ${p.min}-${p.max}`).join(', ') || '—'}`).join('\n');
-  const mats = Object.entries(MATCAT).map(([c, m]) => `${c}: ${m.list.join(', ')}`).join('\n');
-  const prods = Object.keys(PCAT).map(c => `${c}: ${prodsOf(c).filter((p, i) => i < 14 || c === 'tape').map(p => `${p.id}=${p.n} (${Math.round(p.p)} zł)`).join('; ')}`).join('\n');
-  return `FORMAT (JSON): {"name": str, "H": wysokość mm, "T": grubość ścian mm (120),
-"mat": {"metal","wood","textile","ceramic","glass"}, "light": {"temp": 2700|3000|4000, "power": 0.3-2},
-"rooms": [{"id": str, "name": str, "type": ${Object.keys(ROOM_TYPES).join('|')}, "x","z","w","l": mm, "floor": id, "walls": id, "accent": {"wall","mat"}|null}],
-"items": [{"type", "room": id pomieszczenia, "wall": "back|right|front|left" (mount wall) | "floor" | "ceiling", "a": mm (wall), "x","z": mm od narożnika pokoju, "rot": stopnie (floor), ...parametry}]}
-GEOMETRIA: pomieszczenia to prostokąty w układzie planu (x w prawo, z w dół; back = ściana górna z=room.z, front = dolna z=room.z+l, left x=room.x, right x=room.x+w). x,z,w,l wyznaczają OSIE ścian; sąsiednie pomieszczenia muszą dzielić krawędź DOKŁADNIE (np. pokój A x=0,w=4000 i pokój B x=4000). Nie nakładaj pomieszczeń. Powierzchnia netto = (w-T)*(l-T).
-Elementy wall: "a" = środek elementu wzdłuż ściany mierzony od lewego/górnego narożnika pokoju (dla back/front od x pokoju, dla left/right od z pokoju). Mebel stoi tyłem do ściany. Elementy floor: x,z środek względem narożnika pokoju; rot 0 = front w stronę +z (dół planu), 90 = w prawo (+x), 180 = w górę, 270 = w lewo.
-Drzwi (door) między pokojami umieść w JEDNYM z pokoi na wspólnej ścianie — wycinają ścianę po obu stronach. Każde pomieszczenie musi mieć drzwi. Okna (window, balcony) tylko na ścianach zewnętrznych. Dokładnie jedne drzwi wejściowe (entrance) na ścianie zewnętrznej przedpokoju.
-TYPY ELEMENTÓW:\n${types}\nMATERIAŁY:\n${mats}
-OŚWIETLENIE: wyłącznie produkty ze sklepu wlaczswiatlo.pl. Parametr "prod" elementów pendant/plafon/spot/sconce/floorlamp to id produktu z listy (wybór dopasuj do stylu):\n${prods}
-TAŚMY LED: "ledCfg": {"tape": id taśmy, "profile": id profilu lub "", "reserve": % zapasu, "margin": % rezerwy zasilacza}; w pokoju "led": {"cove": sufit/gzyms, "floor": cokół, "kitchen": pod szafkami, "extra": mm}.
-ZASADY: zachowaj przejścia min. 700 mm, nie zastawiaj drzwi i okien wysokimi meblami, łóżko wezgłowiem do ściany, kanapa przodem do TV, lampy pendant nad stołem i w centrum pokoi, oczka (spot) w łazience i przedpokoju, grzejnik pod oknem.`;
-}
-async function describe(text, modeD) {
+function describe(text, modeD) {
   text = String(text || '').trim(); if (!text) { msg('Wpisz opis mieszkania.', 'err'); return; }
   log(`opis (${modeD === 'edit' ? 'zmiana' : 'nowe'}): ${text}`, 'in');
-  if (!sampleReady) await new Promise(r => setTimeout(r, 400));
-  if (!sampleFn || modeD === 'offline') { const out = offlineDescribe(text, modeD); msg(out, 'ok'); log(out, 'ok'); return; }
-  setBusy(true);
-  try {
-    const cur = { ...clone(S), items: S.items.map(i => { const c = { ...i }; delete c.id; return c; }) };
-    const prompt = `Jesteś architektem wnętrz. Na podstawie polecenia zwróć KOMPLETNY stan projektu mieszkania jako JSON (wyłącznie JSON).\n${schemaDoc()}\n\nOBECNY STAN:\n${JSON.stringify(cur)}\n\nTRYB: ${modeD === 'edit' ? 'ZMIANA — zmodyfikuj obecny projekt zgodnie z poleceniem, resztę zachowaj.' : 'NOWE MIESZKANIE — zaprojektuj od zera (układ pomieszczeń, stolarka, pełne umeblowanie, materiały).'}\nDodaj pole "notes": 1–2 zdania po polsku o decyzjach.\n\nPOLECENIE:\n${text}`;
-    const res = await sampleFn.json(prompt, { modelTier: 'default', cache: false });
-    if (!res || !Array.isArray(res.rooms) || !res.rooms.length) throw { message: 'odpowiedź bez pomieszczeń' };
-    loadState(res); const m = (typeof res.notes === 'string' && res.notes) || 'Projekt gotowy.'; msg(m, 'ok'); log(m, 'ok');
-  } catch (e) {
-    if (e?.code === 'not_granted') { sampleFn = null; const out = offlineDescribe(text, modeD); msg('Bez zgody na Claude — użyto trybu offline. ' + out, 'err'); }
-    else { const m = e?.code === 'rate_limited' ? 'Limit zapytań — spróbuj za chwilę.' : `Nie udało się (${e?.message || e?.code || 'błąd'}). Spróbuj ponownie lub użyj komend.`; msg(m, 'err'); log(m, 'err'); }
-  } finally { setBusy(false); }
+  const out = offlineDescribe(text, modeD); msg(out, 'ok'); log(out, 'ok');
 }
 function parseSpec(t) {
   const spec = {};
@@ -2766,7 +2772,7 @@ renderUL();
 /* =========================================================================
    15d. PROJEKT ZE ZDJĘCIA / SKANU / PDF (także szkic odręczny)
    Plik → obraz (PDF: 1. strona przez pdf.js) → podkład planu 2D.
-   W claude.ai Claude odczytuje z obrazu pomieszczenia, wymiary i układ → mieszkanie.
+   Wgrany rzut staje się podkładem; pomieszczenia obrysowuje użytkownik (bez AI).
    ========================================================================= */
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 let pdfjsP = null;
@@ -2791,30 +2797,6 @@ async function fileToCanvas(f, maxSide = 2200) {
 }
 function scaled(c, maxSide) { const s = Math.min(1, maxSide / Math.max(c.width, c.height)); if (s === 1) return c; const o = canvas(Math.round(c.width * s), Math.round(c.height * s)); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); return o; }
 const toBlob = (c, q = .88) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
-let sampleCaps = null;
-async function canReadImages() { if (!sampleFn?.limits) return false; try { sampleCaps = sampleCaps || await sampleFn.limits(); } catch (e) { return false; } return !!sampleCaps?.images; }
-function planPrompt(hint) {
-  return `Na obrazie jest rzut mieszkania: projekt architekta, skan, zdjęcie lub szkic odręczny. Odczytaj z niego pomieszczenia.
-Zasady:
-- Układ współrzędnych w milimetrach: x w prawo, z w dół obrazu, (0,0) = lewy górny róg obrysu mieszkania.
-- Dla każdego pomieszczenia podaj prostokąt: x, z (lewy górny róg w osiach ścian) oraz w, l (szerokość i długość W ŚWIETLE, w mm).
-- Wymiary bierz z opisów na rysunku (np. „3,40”, „340”, „3400”, „12,5 m²”). Gdy brak wymiarów, oszacuj z proporcji${hint ? ` przyjmując, że całe mieszkanie ma ok. ${hint} mm szerokości` : ' (typowy pokój 3–4 m, łazienka ok. 2×2,5 m)'}.
-- Pomieszczenia o kształcie litery L podziel na dwa prostokąty o tej samej nazwie z dopiskiem „cz. 2”.
-- type to jeden z: ${Object.keys(ROOM_TYPES).join(', ')}.
-- doors: pary nazw pomieszczeń połączonych drzwiami; windows: nazwa pomieszczenia i ściana (back = góra obrazu, front = dół, left, right).
-- Pisz krótko w polu note, co było nieczytelne.
-Zwróć WYŁĄCZNIE JSON:
-{"width_mm":liczba,"depth_mm":liczba,"rooms":[{"name":"Salon","type":"salon","x":0,"z":0,"w":4200,"l":5100}],"doors":[["Salon","Przedpokój"]],"windows":[{"room":"Salon","wall":"back"}],"note":"…"}`;
-}
-function cleanPlanJSON(j) {
-  const rooms = []; if (!j || !Array.isArray(j.rooms)) throw 'Claude nie rozpoznał pomieszczeń na obrazie.';
-  for (const r of j.rooms.slice(0, 40)) { const n = +r.w, l = +r.l, x = +r.x, z = +r.z; if (!(n >= 500 && l >= 500 && n <= 30000 && l <= 30000)) continue;
-    const name = String(r.name || 'Pomieszczenie').replace(/[<>]/g, '').slice(0, 40), type = ROOM_TYPES[r.type] ? r.type : (findRoomType(name) || 'sypialnia');
-    rooms.push({ name, type, w: snap(n), l: snap(l), x: Number.isFinite(x) ? snap(clamp(x, -5000, 60000)) : null, z: Number.isFinite(z) ? snap(clamp(z, -5000, 60000)) : null }); }
-  if (!rooms.length) throw 'Nie udało się odczytać wymiarów pomieszczeń. Dopisz listę wymiarów poniżej.';
-  if (rooms.some(r => r.x == null)) rooms.forEach(r => { r.x = null; r.z = null; });
-  return { rooms, doors: Array.isArray(j.doors) ? j.doors.filter(d => Array.isArray(d) && d.length === 2).slice(0, 40) : [], windows: Array.isArray(j.windows) ? j.windows.slice(0, 40) : [], note: String(j.note || '').slice(0, 300), width: +j.width_mm || 0 };
-}
 function planStatus(t, cls = '') { const el = $('planStatus'); el.textContent = t; el.className = 'planstatus ' + cls; }
 async function importPlanFile(f) {
   if (!f) return; if (f.size > 40 * 1024 * 1024) { planStatus('Plik jest za duży (maks. 40 MB).', 'err'); return; }
@@ -2825,18 +2807,9 @@ async function importPlanFile(f) {
     const b = S.rooms.length ? aptBounds() : [0, 0, 12000, 9000]; const hint = +$('planWidth').value || 0;
     UL.w = hint || Math.round((b[2] - b[0]) || 12000); UL.x = 0; UL.z = 0; renderUL(); loadULImage(UL.src, false); saveUL();
     const extra = pages > 1 ? ` (PDF: ${pages} str., odczytuję pierwszą)` : '';
-    if (!(await canReadImages())) { planStatus(`Wgrano jako podkład${extra}. Automatyczne odczytanie działa w Claude (claude.ai) — tutaj odrysuj pokoje na planie 2D albo wpisz listę wymiarów poniżej.`, 'ok'); setMode('2d'); toast('Podkład z projektu gotowy', 'ok'); return; }
-    planStatus(`Claude czyta rysunek${extra}… zwykle 20–60 s.`); setBusy(true);
-    const lim = sampleCaps.images, img = await toBlob(scaled(c, 1568), .85);
-    if (lim.maxBytes && img.size > lim.maxBytes) throw 'Obraz po kompresji jest za duży dla Claude. Zmniejsz go i spróbuj ponownie.';
-    const j = await sampleFn.json(planPrompt(hint), { images: [img], modelTier: 'complex', cache: false });
-    const res = cleanPlanJSON(j);
-    const out = buildFromList(res.rooms, { append: false, furnishAll: $('planFurnish').checked });
-    for (const [a, bName] of res.doors) { const ra = S.rooms.find(r => norm(r.name) === norm(a)), rb = S.rooms.find(r => norm(r.name) === norm(bName)); if (ra && rb && sharedWall(ra, rb)) try { run(`drzwi p${S.rooms.indexOf(ra) + 1} p${S.rooms.indexOf(rb) + 1}`, { echo: false }); } catch (e) {} }
-    const bb = aptBounds(); UL.w = Math.round(res.width > 1000 ? res.width : bb[2] - bb[0]); UL.x = bb[0]; UL.z = bb[1]; renderUL(); saveUL(); setMode('2d'); drawPlan();
-    planStatus(`Odczytano ${res.rooms.length} pomieszczeń. ${res.note ? 'Uwagi Claude: ' + res.note + ' ' : ''}Sprawdź wymiary na planie 2D — podkład pokazuje oryginał.`, 'ok');
-    msg(out, 'ok'); toast(`Odczytano ${res.rooms.length} pomieszczeń z projektu`, 'ok');
-  } catch (e) { const m = typeof e === 'string' ? e : e?.code === 'not_granted' ? 'Nie udzielono zgody na użycie Claude — plik jest podkładem, odrysuj pokoje ręcznie.' : (e?.message || 'Nie udało się odczytać pliku.'); planStatus(m, 'err'); if (typeof e !== 'string') console.error(e); }
+    TR.rects = []; TR.calibrated = !!hint; planStatus(`Wgrano projekt${extra}. Teraz obrysuj pomieszczenia: 1) ustaw skalę — kliknij dwa końce opisanej ściany i wpisz jej długość, 2) przeciągnij prostokąt w każdym pokoju, 3) „Zbuduj”.`, 'ok');
+    renderTraceList(); toast('Projekt wgrany — obrysuj pomieszczenia', 'ok'); trStart(hint ? 'draw' : 'cal'); fitPlan(); drawPlan();
+  } catch (e) { const m = typeof e === 'string' ? e : (e?.message || 'Nie udało się odczytać pliku.'); planStatus(m, 'err'); if (typeof e !== 'string') console.error(e); }
   finally { setBusy(false); $('planDrop').classList.remove('busy'); }
 }
 $('planFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; importPlanFile(f); });
@@ -2965,7 +2938,7 @@ function renderShop(sl = shopList()) {
       return `<div class="sline${l.done ? ' done' : ''}"><input type="checkbox" data-done="${esc(l.p.id)}" ${l.done ? 'checked' : ''} aria-label="Kupione: ${esc(l.p.n)}">
         <div class="th" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : '◦'}</div>
         <div><div class="nm"><a href="${esc(prodUrl(l.p))}" target="_blank" rel="noopener">${esc(l.p.n)}</a>${l.p.na ? '<span class="na">sprawdź dostępność</span>' : ''}</div><div class="why">${esc(l.why.join(' · '))}</div></div>
-        <div class="q"><b>${l.n % 1 ? l.n.toFixed(1) : l.n} × ${esc(l.unit === 'szt.' ? 'szt.' : l.unit)}</b><span>${fmtPLN2(l.price)} · ${fmtPLN(l.cost)}</span></div></div>`; }).join('')}</div>`; }).join('');
+        <div class="q"><b>${l.n % 1 ? l.n.toFixed(1) : l.n} × ${esc(l.unit === 'szt.' ? 'szt.' : l.unit)}</b><span>${fmtPLN2(l.price)} · ${fmtPLN(l.cost)}</span><a class="golink" href="${esc(prodUrl(l.p))}" target="_blank" rel="noopener">Zobacz w sklepie ↗</a></div></div>`; }).join('')}</div>`; }).join('');
   box.querySelectorAll('[data-done]').forEach(cb => cb.addEventListener('change', () => { S.shop.done = S.shop.done || {}; if (cb.checked) S.shop.done[cb.dataset.done] = true; else delete S.shop.done[cb.dataset.done]; persist(); renderShop(); }));
   $('shopNotes').innerHTML = sl.notes.map(n => `<div>${esc(n)}</div>`).join('');
   // obrazki ze sklepu mogą być niedostępne — nic nie psują (tło CSS)
@@ -2985,6 +2958,171 @@ COMMANDS.unshift({ n: ['zakupy', 'koszyk', 'zakup'], u: 'zakupy | lista zakupów
 { const lc = COMMANDS.find(c => c.n[0] === 'lista'); if (lc) { const _r = lc.run; lc.run = (a, raw) => /^zakup/.test(a) ? COMMANDS[0].run() : _r(a, raw); } }
 SUGS.unshift({ u: 'zakupy', d: COMMANDS[0].d, k: 'zakupy lista zakupow koszyk' });
 syncMarkers();
+
+/* =========================================================================
+   15f. OBRYS PLANU (bez AI), MENEDŻER OŚWIETLENIA, NUMERY
+   ========================================================================= */
+// ---------- obrys pomieszczeń na wgranym rzucie ----------
+const TR = { mode: null, rects: [], cal: [], drag: null, hover: null };
+function trStart(mode) {
+  if (!UL.img && !UL.src && mode) { planStatus('Najpierw wgraj projekt (PNG, JPG lub PDF).', 'err'); return; }
+  TR.mode = mode; TR.cal = []; TR.drag = null; setMode('2d'); trBar(); drawPlan();
+}
+function trBar() {
+  const bar = $('tracebar'); bar.hidden = !TR.mode; if (!TR.mode) return;
+  const n = TR.rects.length;
+  const info = TR.mode === 'cal'
+    ? (TR.cal.length < 2 ? `<b>Skala, krok ${TR.cal.length + 1}/2:</b> kliknij ${TR.cal.length ? 'koniec' : 'początek'} odcinka o znanej długości (np. ściany z opisanym wymiarem).`
+      : `<b>Skala:</b> wpisz prawdziwą długość odcinka <input type="number" id="trLen" min="300" max="60000" step="10" placeholder="mm"> mm <button class="btn small primary" id="trLenOk" type="button">Ustaw</button>`)
+    : `<b>Obrys:</b> przeciągnij prostokąt po wewnętrznych krawędziach ścian każdego pomieszczenia. Kółko — zoom, prawy przycisk — przesuń.`;
+  bar.innerHTML = `<div class="tb-info">${info}</div><div class="tb-acts">
+    <button class="btn small${TR.mode === 'cal' ? ' on' : ''}" data-t="cal" type="button">1. Skala</button>
+    <button class="btn small${TR.mode === 'draw' ? ' on' : ''}" data-t="draw" type="button">2. Rysuj pokoje</button>
+    <button class="btn small primary" data-t="build" type="button" ${n ? '' : 'disabled'}>3. Zbuduj (${n})</button>
+    <button class="btn small" data-t="undo" type="button" ${n ? '' : 'disabled'} title="Usuń ostatni prostokąt">Cofnij</button>
+    <button class="btn small" data-t="close" type="button" title="Zakończ obrys">✕</button></div>`;
+  bar.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = b.dataset.t;
+    if (t === 'cal' || t === 'draw') trStart(t); else if (t === 'build') trBuild(); else if (t === 'undo') { TR.rects.pop(); trSync(); } else { TR.mode = null; trBar(); drawPlan(); } });
+  const ok = $('trLenOk'); if (ok) { const inp = $('trLen'); inp.focus(); const go = () => trCalibrate(+inp.value); ok.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); }; }
+}
+function trCalibrate(real) {
+  if (!(real >= 300)) { toast('Podaj długość w mm (min. 300).', 'err'); return; }
+  const [a, b] = TR.cal, d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 1) return;
+  const k = real / d, ax = a[0], az = a[1];
+  UL.x = Math.round(ax - (ax - UL.x) * k); UL.z = Math.round(az - (az - UL.z) * k); UL.w = Math.round(UL.w * k);
+  for (const r of TR.rects) { r.x = ax - (ax - r.x) * k; r.z = az - (az - r.z) * k; r.w *= k; r.l *= k; }
+  renderUL(); saveUL(); TR.cal = []; TR.calibrated = true; toast(`Skala ustawiona: szerokość rysunku ${(UL.w / 1000).toFixed(2)} m.`, 'ok'); trStart('draw'); fitPlan(); drawPlan();
+}
+function trTypeGuess(i) { return i === 0 ? 'salon' : 'sypialnia'; }
+function trAdd(x0, z0, x1, z1) {
+  const x = Math.min(x0, x1), z = Math.min(z0, z1), w = Math.abs(x1 - x0), l = Math.abs(z1 - z0);
+  if (w < 700 || l < 700) { toast('Za mały prostokąt (min. 0,7 m).', 'err'); return; }
+  const type = trTypeGuess(TR.rects.length);
+  TR.rects.push({ x: snap(x, 10), z: snap(z, 10), w: snap(w, 10), l: snap(l, 10), type, name: '', id: uid('t') }); trSync();
+}
+function trSync() { trBar(); renderTraceList(); drawPlan(); }
+function renderTraceList() {
+  const box = $('traceList'); if (!box) return;
+  if (!TR.rects.length) { box.innerHTML = UL.img ? `<p class="hint">Obrysuj pomieszczenia na planie 2D (pasek nad planem). Najpierw ustaw skalę: kliknij dwa końce opisanej ściany i wpisz jej długość.</p><div class="row"><button class="btn small primary" type="button" id="trGo">Obrysuj pomieszczenia</button></div>` : ''; const g = $('trGo'); if (g) g.onclick = () => trStart(UL.w && TR.calibrated ? 'draw' : 'cal'); return; }
+  const opts = Object.entries(ROOM_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  box.innerHTML = `<h2>Obrysowane pomieszczenia</h2><div class="trlist">${TR.rects.map((r, i) => `<div class="trrow" data-i="${i}"><span class="num">${i + 1}</span><input type="text" data-k="name" value="${esc(r.name)}" placeholder="${esc(ROOM_TYPES[r.type].name)}"><select data-k="type">${opts}</select><span class="dim">${(r.w / 1000).toFixed(2)} × ${(r.l / 1000).toFixed(2)} m</span><button class="btn small danger" data-k="del" type="button" title="Usuń">×</button></div>`).join('')}</div>
+    <div class="row"><button class="btn primary" type="button" id="trBuild2">Zbuduj mieszkanie z obrysu</button><button class="btn" type="button" id="trMore">Rysuj dalej</button></div>`;
+  box.querySelectorAll('.trrow').forEach(row => { const r = TR.rects[+row.dataset.i]; row.querySelector('select').value = r.type;
+    row.querySelector('select').onchange = e => { r.type = e.target.value; renderTraceList(); drawPlan(); };
+    row.querySelector('input').oninput = e => { r.name = e.target.value.slice(0, 40); drawPlan(); };
+    row.querySelector('[data-k=del]').onclick = () => { TR.rects.splice(+row.dataset.i, 1); trSync(); }; });
+  $('trBuild2').onclick = trBuild; $('trMore').onclick = () => trStart('draw');
+}
+function trBuild() {
+  if (!TR.rects.length) return; const T = S.T;
+  // prostokąt = krawędzie wewnętrzne; oś ściany = pół grubości na zewnątrz, sąsiednie krawędzie scalamy
+  const R = TR.rects.map(r => ({ ...r, x0: r.x - T / 2, z0: r.z - T / 2, x1: r.x + r.w + T / 2, z1: r.z + r.l + T / 2 }));
+  const TOL = 450;
+  for (const [a0, a1] of [['x0', 'x1'], ['z0', 'z1']]) {
+    const edges = []; for (const r of R) { edges.push([r, a0]); edges.push([r, a1]); }
+    for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) { const [ra, ka] = edges[i], [rb, kb] = edges[j]; if (ra === rb) continue;
+      if (Math.abs(ra[ka] - rb[kb]) < TOL && ka !== kb) { const m = snap((ra[ka] + rb[kb]) / 2, 10); ra[ka] = m; rb[kb] = m; } }
+  }
+  const list = R.map(r => ({ name: r.name.trim() || ROOM_TYPES[r.type].name, type: r.type, x: Math.round(r.x0), z: Math.round(r.z0), w: Math.max(500, Math.round(r.x1 - r.x0 - T)), l: Math.max(500, Math.round(r.z1 - r.z0 - T)) }));
+  try { const out = buildFromList(list, { append: false, furnishAll: $('planFurnish').checked }); TR.rects = []; TR.mode = null; trBar(); renderTraceList(); setMode('2d'); drawPlan(); msg(out, 'ok'); toast(`Zbudowano ${list.length} pomieszczeń z obrysu`, 'ok'); planStatus('Mieszkanie zbudowane z obrysu. Popraw drzwi i okna na planie 2D lub komendami.', 'ok'); }
+  catch (e) { msg(typeof e === 'string' ? e : e.message, 'err'); }
+}
+// obsługa myszy na planie w trybie obrysu (przed zwykłą obsługą)
+plan.addEventListener('pointerdown', e => {
+  if (!TR.mode || e.button !== 0) return; e.stopImmediatePropagation(); e.preventDefault();
+  const p = s2w(e.offsetX, e.offsetY);
+  if (TR.mode === 'cal') { if (TR.cal.length >= 2) TR.cal = []; TR.cal.push(p); trBar(); drawPlan(); return; }
+  plan.setPointerCapture(e.pointerId); TR.drag = { a: p, b: p };
+}, true);
+plan.addEventListener('pointermove', e => {
+  if (!TR.mode) return; const p = s2w(e.offsetX, e.offsetY); TR.hover = p;
+  if (TR.drag) { e.stopImmediatePropagation(); TR.drag.b = p; drawPlan(); return; }
+  if (!e.buttons) { e.stopImmediatePropagation(); plan.style.cursor = 'crosshair'; if (TR.mode === 'cal' && TR.cal.length === 1) drawPlan(); }
+}, true);
+plan.addEventListener('pointerup', e => { if (!TR.mode || !TR.drag) return; e.stopImmediatePropagation(); const { a, b } = TR.drag; TR.drag = null; trAdd(a[0], a[1], b[0], b[1]); }, true);
+window.addEventListener('keydown', e => { if (TR.mode && e.key === 'Escape') { TR.mode = null; TR.drag = null; trBar(); drawPlan(); } });
+{ const _dp = drawPlan; drawPlan = () => { _dp(); if (!TR.mode && !TR.rects.length) return; const g = pctx;
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (TR.mode && UL.img) { // w trybie obrysu: przygaś projekt, pokaż wyraźnie rysunek
+    g.fillStyle = cssVar('--plan'); g.globalAlpha = .88; g.fillRect(0, 0, plan.clientWidth, plan.clientHeight);
+    const [px, py] = w2s(UL.x, UL.z), wpx = UL.w * PV.s; g.globalAlpha = .9; g.drawImage(UL.img, px, py, wpx, wpx * UL.img.height / UL.img.width); g.globalAlpha = 1; }
+  const box = (x, z, w, l, label, live) => { const [px, py] = w2s(x, z), pw = w * PV.s, ph = l * PV.s;
+    g.fillStyle = live ? 'rgba(184,145,74,.18)' : 'rgba(184,145,74,.13)'; g.fillRect(px, py, pw, ph);
+    g.strokeStyle = '#b8914a'; g.lineWidth = 2; g.setLineDash(live ? [6, 4] : []); g.strokeRect(px, py, pw, ph); g.setLineDash([]);
+    g.fillStyle = '#7a5a1e'; g.font = '600 12px Inter, sans-serif'; if (label) g.fillText(label, px + pw / 2, py + ph / 2 - 8);
+    g.font = '500 11px Inter, sans-serif'; g.fillText(`${(w / 1000).toFixed(2)} × ${(l / 1000).toFixed(2)} m`, px + pw / 2, py + ph / 2 + (label ? 8 : 0)); };
+  TR.rects.forEach((r, i) => box(r.x, r.z, r.w, r.l, `${i + 1}. ${r.name || ROOM_TYPES[r.type].name}`));
+  if (TR.drag) { const { a, b } = TR.drag; box(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), '', true); }
+  if (TR.mode === 'cal') { const pts = TR.cal.length === 1 && TR.hover ? [TR.cal[0], TR.hover] : TR.cal;
+    g.strokeStyle = '#c0392b'; g.fillStyle = '#c0392b'; g.lineWidth = 2;
+    if (pts.length === 2) { const [p0, p1] = pts.map(p => w2s(...p)); g.beginPath(); g.moveTo(...p0); g.lineTo(...p1); g.stroke(); }
+    for (const p of pts.slice(0, TR.cal.length)) { const [x, y] = w2s(...p); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } }
+  g.restore(); }; }
+
+// ---------- menedżer oświetlenia ----------
+const LM_CATS = Object.keys(FIXTURE_TYPE);
+const lmState = { room: '', cat: 'pendant', prod: '', qty: 1 };
+const isFixture = it => !!FIXTURE_TYPE[it.type];
+const fixProd = it => prodById(withDefaults(it).prod) || null;
+function lmGrid(r, n) { const T2 = S.T / 2, iw = r.w - S.T, il = r.l - S.T; const cols = Math.max(1, Math.round(Math.sqrt(n * iw / il))), rows = Math.ceil(n / cols); const out = [];
+  for (let i = 0; i < n; i++) { const c = i % cols, rr = Math.floor(i / cols), inRow = rr === rows - 1 ? n - cols * (rows - 1) : cols; out.push([Math.round(T2 + iw * ((c + .5) / inRow)), Math.round(T2 + il * ((rr + .5) / rows))]); } return out; }
+function lmRegrid(roomId, type) { const r = roomById(roomId); const its = S.items.filter(i => i.room === roomId && i.type === type); if (!r || !its.length || TYPES[type].mount === 'wall') return; const g = lmGrid(r, its.length); its.forEach((it, k) => { it.x = g[k][0]; it.z = g[k][1]; }); }
+function lmAdd() {
+  const r = roomById(lmState.room) || roomById(curRoom) || S.rooms[0]; if (!r) return msg('Najpierw dodaj pomieszczenie.', 'err');
+  const type = FIXTURE_TYPE[lmState.cat], p = prodById(lmState.prod) || prodsOf(lmState.cat)[0], n = clamp(Math.round(lmState.qty) || 1, 1, 40); if (!p) return;
+  let last; commit(() => { for (let k = 0; k < n; k++) { const place = type === 'floorlamp' ? { x: k % 2 ? r.w - 500 : 500, z: k > 1 ? r.l - 500 : 500 } : { prefer: 'center' }; last = addItem(type, r.id, place, { prod: p.id }); }
+    if (TYPES[type].mount === 'ceiling') lmRegrid(r.id, type); });
+  if (last) select({ kind: 'item', id: last.id }, { quiet: true }); toast(`Dodano ${n} × ${p.n} → ${r.name}`, 'ok');
+}
+function renderLM() {
+  const rs = $('lmRoom'); if (!rs) return;
+  if (!roomById(lmState.room)) lmState.room = curRoom || S.rooms[0]?.id || '';
+  rs.innerHTML = S.rooms.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''); rs.value = lmState.room;
+  $('lmCat').innerHTML = LM_CATS.map(c => `<option value="${c}">${esc(PCAT[c])}</option>`).join(''); $('lmCat').value = lmState.cat;
+  const plist = prodsOf(lmState.cat); if (!plist.some(p => p.id === lmState.prod)) lmState.prod = plist[0]?.id || '';
+  $('lmProd').innerHTML = plist.map(p => `<option value="${esc(p.id)}">${esc(p.n)} — ${fmtPLN(p.p)}</option>`).join(''); $('lmProd').value = lmState.prod;
+  const pp = prodById(lmState.prod); $('lmPrev').innerHTML = pp ? `<div class="th"${pp.i ? ` style="background-image:url('${esc(prodImg(pp))}')"` : ''}></div><div><b>${esc(pp.n)}</b><br><span>${fmtPLN(pp.p)}</span> · <a href="${esc(prodUrl(pp))}" target="_blank" rel="noopener">karta produktu ↗</a></div>` : '';
+  $('lmQty').value = lmState.qty;
+  const fx = S.items.map((it, i) => [it, i]).filter(([it]) => isFixture(it));
+  $('lmCount').textContent = fx.length ? `${fx.length} szt.` : '';
+  const box = $('lmList');
+  if (!fx.length) { box.innerHTML = '<div class="empty"><b>Brak opraw</b>Dodaj pierwszą lampę formularzem powyżej albo kliknij „Dodaj” w katalogu niżej.</div>'; return; }
+  const roomOpts = S.rooms.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  box.innerHTML = S.rooms.map(r => { const its = fx.filter(([it]) => it.room === r.id); if (!its.length) return '';
+    const sum = its.reduce((s, [it]) => s + (fixProd(it)?.p || 0), 0), ceilTypes = [...new Set(its.map(([it]) => it.type).filter(t => TYPES[t].mount === 'ceiling'))];
+    return `<div class="lmgrp" data-r="${r.id}"><div class="gh"><span>${esc(r.name)} · ${its.length} szt.</span><b>${fmtPLN(sum)}</b></div>${its.map(([it, i]) => { const p = fixProd(it), cat = TYPES[it.type].params.prod.prod, seld = sel?.kind === 'item' && sel.id === it.id;
+      return `<div class="lmrow${seld ? ' on' : ''}" data-id="${it.id}"><span class="num" title="Zaznacz">${i + 1}</span><div class="th"${p?.i ? ` style="background-image:url('${esc(prodImg(p))}')"` : ''}></div>
+        <div class="mid"><select data-k="prod" aria-label="Produkt">${prodsOf(cat).map(q => `<option value="${esc(q.id)}"${q.id === p?.id ? ' selected' : ''}>${esc(q.n)} — ${fmtPLN(q.p)}</option>`).join('')}</select>
+        <div class="sub">${esc(PCAT[cat])} · <select data-k="room" aria-label="Pomieszczenie">${roomOpts.replace(`value="${it.room}"`, `value="${it.room}" selected`)}</select>${p ? ` · <a href="${esc(prodUrl(p))}" target="_blank" rel="noopener">sklep ↗</a>` : ''}</div></div>
+        <div class="acts"><button class="btn small icon" data-k="dup" type="button" title="Dodaj kolejną taką samą">+</button><button class="btn small icon danger" data-k="del" type="button" title="Usuń">×</button></div></div>`; }).join('')}
+      ${ceilTypes.length ? `<div class="row" style="margin:6px 0 2px">${ceilTypes.map(t => `<button class="btn small" data-grid="${t}" type="button">Rozmieść równo: ${esc(TYPES[t].name.toLowerCase())}</button>`).join('')}<button class="btn small danger" data-clear type="button">Usuń oświetlenie z pokoju</button></div>` : `<div class="row" style="margin:6px 0 2px"><button class="btn small danger" data-clear type="button">Usuń oświetlenie z pokoju</button></div>`}</div>`; }).join('');
+  box.querySelectorAll('.lmrow').forEach(row => { const id = row.dataset.id, get = () => S.items.find(i => i.id === id);
+    row.querySelector('.num').onclick = () => select({ kind: 'item', id });
+    row.querySelector('[data-k=prod]').onchange = e => { commit(() => get().prod = e.target.value); toast('Zmieniono oprawę: ' + prodById(e.target.value).n, 'ok'); };
+    row.querySelector('[data-k=room]').onchange = e => { const nr = roomById(e.target.value); commit(() => { const it = get(); it.room = nr.id; if (TYPES[it.type].mount === 'wall') it.a = Math.round(wallLen(nr, it.wall) / 2); else { it.x = Math.round(nr.w / 2); it.z = Math.round(nr.l / 2); } }); toast('Przeniesiono do: ' + nr.name, 'ok'); };
+    row.querySelector('[data-k=dup]').onclick = () => { const it = get(), r = roomById(it.room); let c; commit(() => { c = addItem(it.type, r.id, { prefer: 'center' }, { prod: withDefaults(it).prod }); if (TYPES[it.type].mount === 'ceiling') lmRegrid(r.id, it.type); }); if (c) select({ kind: 'item', id: c.id }, { quiet: true }); };
+    row.querySelector('[data-k=del]').onclick = () => { if (sel?.id === id) sel = null; commit(() => { S.items = S.items.filter(i => i.id !== id); }); toast('Usunięto oprawę'); }; });
+  box.querySelectorAll('.lmgrp').forEach(g => { const rid = g.dataset.r;
+    g.querySelectorAll('[data-grid]').forEach(b => b.onclick = () => { commit(() => lmRegrid(rid, b.dataset.grid)); toast('Rozmieszczono równomiernie', 'ok'); });
+    g.querySelector('[data-clear]').onclick = () => { const n = S.items.filter(i => i.room === rid && isFixture(i)).length; commit(() => { S.items = S.items.filter(i => !(i.room === rid && isFixture(i))); }); sel = null; toast(`Usunięto ${n} opraw z pomieszczenia`); }; });
+}
+$('lmRoom').addEventListener('change', e => { lmState.room = e.target.value; });
+$('lmCat').addEventListener('change', e => { lmState.cat = e.target.value; lmState.prod = ''; renderLM(); });
+$('lmProd').addEventListener('change', e => { lmState.prod = e.target.value; renderLM(); });
+$('lmQty').addEventListener('change', e => { lmState.qty = clamp(+e.target.value || 1, 1, 40); });
+$('lmAdd').addEventListener('click', lmAdd);
+{ const _rl = renderLight; renderLight = () => { _rl(); renderLM(); }; }
+{ const _ri = renderItems; renderItems = () => { _ri(); if (document.querySelector('.panel.on')?.dataset.panel === 'light') renderLM(); }; }
+
+// ---------- numery: prosty wyłącznik ----------
+function setMarkers(on, all) { mkMode = on ? (all ? 'all' : 'room') : 'none'; try { localStorage.setItem('mieszkanie.mk', mkMode); } catch (e) {} syncMarkers(); }
+{ const old = $('bMarkers'), nb = old.cloneNode(true); old.replaceWith(nb);
+  nb.addEventListener('click', () => { setMarkers(mkMode === 'none'); toast(mkMode === 'none' ? 'Numery ukryte (N — pokaż)' : 'Numery widoczne (N — ukryj)'); }); }
+{ const _sm = syncMarkers; syncMarkers = () => { _sm(); const on = mkMode !== 'none'; $('mkLabel').textContent = on ? 'Numery' : 'Bez numerów'; $('bMarkers').classList.toggle('on', on); $('bMarkers').setAttribute('aria-pressed', String(on)); $('bMarkers').title = on ? 'Ukryj numery na podglądzie (N)' : 'Pokaż numery na podglądzie (N)'; }; }
+window.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"]')) return; if (e.key.toLowerCase() === 'n') { setMarkers(mkMode === 'none'); toast(mkMode === 'none' ? 'Numery ukryte' : 'Numery widoczne'); } });
+COMMANDS.unshift({ n: ['numery', 'ukryj', 'pokaz'], u: 'ukryj numery | pokaż numery [wszystkie]', d: 'Ukrywa lub pokazuje numery elementów na podglądzie.', run: (a, raw) => { const t = norm(raw || a); if (!/numer/.test(t)) throw 'Użyj: „ukryj numery” lub „pokaż numery”.'; const hide = /ukryj|wylacz|schowaj/.test(t); setMarkers(!hide, /wszyst/.test(t)); return hide ? 'Numery ukryte.' : 'Numery widoczne.'; } });
+SUGS.unshift({ u: 'ukryj numery', d: 'Chowa numery elementów na podglądzie (skrót N).', k: 'ukryj numery schowaj cyfry' }, { u: 'pokaż numery', d: 'Pokazuje numery elementów.', k: 'pokaz numery cyfry' });
+syncMarkers(); renderTraceList();
 
 /* =========================================================================
    16. START
